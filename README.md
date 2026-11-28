@@ -9,12 +9,12 @@ Official modules, maintained by the Sonara project, live in [Open-Sonara/Sonara-
 Point Sonara at the index:
 
 ```bash
-SONARA_MODULE_REGISTRY_URL=https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/registry.json
+SONARA_COMMUNITY_MODULES_URL=https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/registry.json
 ```
 
 **What administrators see:** the directory, under **Administration → Modules**. Installing a release downloads its manifest, checks the checksum, and registers the module switched off, with its permissions waiting for review. Sonara never installs or updates anything by itself, and it never pulls or runs containers: you run the module's image yourself.
 
-**Signing:** once the index is signed (see [Signing](#signing)), also set `SONARA_MODULE_REGISTRY_PUBLIC_KEY`. Sonara then refuses a changed or unsigned index. Until then, the directory shows as **unverified**.
+**Signing:** once the index is signed (see [Signing](#signing)), also set `SONARA_COMMUNITY_MODULES_PUBLIC_KEY`. Sonara then refuses a changed or unsigned index. Until then, the directory shows as **unverified**.
 
 The full format and Sonara's rules are in [Sonara's docs/MODULES.md](https://github.com/Open-Sonara/Sonara-Docs/blob/main/MODULES.md#community-module-directory).
 
