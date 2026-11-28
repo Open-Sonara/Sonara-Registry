@@ -16,7 +16,7 @@ SONARA_MODULE_REGISTRY_URL=https://raw.githubusercontent.com/Open-Sonara/Sonara-
 
 **Signing:** once the index is signed (see [Signing](#signing)), also set `SONARA_MODULE_REGISTRY_PUBLIC_KEY`. Sonara then refuses a changed or unsigned index. Until then, the directory shows as **unverified**.
 
-The full format and Sonara's rules are in [Sonara's docs/MODULES.md](https://github.com/Open-Sonara/Sonara/blob/main/docs/MODULES.md#community-module-directory).
+The full format and Sonara's rules are in [Sonara's docs/MODULES.md](https://github.com/Open-Sonara/Sonara-Docs/blob/main/MODULES.md#community-module-directory).
 
 ## Submitting a module
 
