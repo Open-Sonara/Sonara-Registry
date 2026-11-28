@@ -1,0 +1,25 @@
+{
+  "id": "io.github.open-sonara.nocturne-layout",
+  "type": "template",
+  "kind": "layout",
+  "name": "Nocturne layout",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "MIT",
+  "description": "The simple sidebar (main pages, then your playlists), Now Playing open on the right and the player along the bottom. Pairs with the Nocturne theme.",
+  "minimum_sonara_version": "1.0.0",
+  "content": {
+    "left": {
+      "style": "simple",
+      "mode": "standard",
+      "width": 240
+    },
+    "right": {
+      "open": true,
+      "view": "now_playing",
+      "width": 280
+    },
+    "player": "bar",
+    "density": "comfortable"
+  }
+}

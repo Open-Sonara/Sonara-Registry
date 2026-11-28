@@ -1,0 +1,26 @@
+{
+  "type": "template",
+  "kind": "layout",
+  "id": "io.github.open-sonara.nocturne-layout",
+  "name": "Nocturne layout",
+  "description": "The simple sidebar (main pages, then your playlists), Now Playing open on the right and the player along the bottom. Pairs with the Nocturne theme.",
+  "author": "Zoey Hart",
+  "license": "MIT",
+  "repository": "https://github.com/Open-Sonara/Sonara-Registry",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Registry/tree/main/templates/nocturne-layout",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/nocturne-layout/releases/1.0.0/template.json",
+      "manifest_sha256": "62a6376d2df71484b891361c80edd57b2d9ec8d0e36c7011249e1ab6e54bb14c",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.0.0",
+      "manifest_signature": "/BM7KH+DJ4KL0AwOjzSJAzcDfUbEGP7m7IHGfkoE4kvmbUmiE1pig9fv1RAN4hgxvJe+m8G/ItJNkVt7VrCkDw=="
+    }
+  ],
+  "official_signature": "HOawt69DPokOj5FF6PMl4KQEHdjFen/SwMHsChvS5bxXvYVbfjolgQp2/zxY7Eie0LqVnqzbMzjce7gTds4ZDQ=="
+}

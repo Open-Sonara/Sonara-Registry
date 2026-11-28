@@ -84,6 +84,31 @@
     },
     {
       "type": "theme",
+      "id": "io.github.open-sonara.nocturne",
+      "name": "Nocturne",
+      "description": "Ink-black with a violet glow over the page and a soft lavender accent. Pairs with the Nocturne layout template (simple sidebar, Now Playing on the right). Dark only.",
+      "author": "Zoey Hart",
+      "license": "MIT",
+      "repository": "https://github.com/Open-Sonara/Sonara-Themes",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Themes/tree/main/themes/nocturne",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Themes/main/themes/nocturne/releases/1.0.0/theme.json",
+          "manifest_sha256": "173ac66090c4696cf33a259085041a551e76e3d6838f0cffeefcb7ffe8d51dc6",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.0.0",
+          "manifest_signature": "LQvONjS5FROJkbQZCP5cgKNkbf17Q4iYnOqUZ7tSjU+dkY67lRyTYl6Y4thyG2cOv8zsPrZaiJ0JFb6YL10GCA=="
+        }
+      ],
+      "official_signature": "ghzh5wi6DkkKDpFZVkL1+XdHvcl8YRVskQSvCPOXrp5Nr5xOzaju3fU06eOaSGuKE0p9xCK4nKZCDwJV3ojSCg=="
+    },
+    {
+      "type": "theme",
       "id": "io.github.open-sonara.paper",
       "name": "Paper",
       "description": "Warm off-white pages and ink-like text with a terracotta accent, and a sepia night mode.",
@@ -157,6 +182,32 @@
         }
       ],
       "official_signature": "x2c/SNtuEGiyNPg+nwVLq7WWslorHcd/UnhzPDBNnDyjvryx+vEKmEzZTDS31ObCCg8vonC4tg6scS/KixCxAA=="
+    },
+    {
+      "type": "template",
+      "kind": "layout",
+      "id": "io.github.open-sonara.nocturne-layout",
+      "name": "Nocturne layout",
+      "description": "The simple sidebar (main pages, then your playlists), Now Playing open on the right and the player along the bottom. Pairs with the Nocturne theme.",
+      "author": "Zoey Hart",
+      "license": "MIT",
+      "repository": "https://github.com/Open-Sonara/Sonara-Registry",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Registry/tree/main/templates/nocturne-layout",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/nocturne-layout/releases/1.0.0/template.json",
+          "manifest_sha256": "62a6376d2df71484b891361c80edd57b2d9ec8d0e36c7011249e1ab6e54bb14c",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.0.0",
+          "manifest_signature": "/BM7KH+DJ4KL0AwOjzSJAzcDfUbEGP7m7IHGfkoE4kvmbUmiE1pig9fv1RAN4hgxvJe+m8G/ItJNkVt7VrCkDw=="
+        }
+      ],
+      "official_signature": "HOawt69DPokOj5FF6PMl4KQEHdjFen/SwMHsChvS5bxXvYVbfjolgQp2/zxY7Eie0LqVnqzbMzjce7gTds4ZDQ=="
     },
     {
       "type": "template",

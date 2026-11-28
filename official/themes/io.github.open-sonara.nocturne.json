@@ -1,0 +1,25 @@
+{
+  "type": "theme",
+  "id": "io.github.open-sonara.nocturne",
+  "name": "Nocturne",
+  "description": "Ink-black with a violet glow over the page and a soft lavender accent. Pairs with the Nocturne layout template (simple sidebar, Now Playing on the right). Dark only.",
+  "author": "Zoey Hart",
+  "license": "MIT",
+  "repository": "https://github.com/Open-Sonara/Sonara-Themes",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Themes/tree/main/themes/nocturne",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Themes/main/themes/nocturne/releases/1.0.0/theme.json",
+      "manifest_sha256": "173ac66090c4696cf33a259085041a551e76e3d6838f0cffeefcb7ffe8d51dc6",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.0.0",
+      "manifest_signature": "LQvONjS5FROJkbQZCP5cgKNkbf17Q4iYnOqUZ7tSjU+dkY67lRyTYl6Y4thyG2cOv8zsPrZaiJ0JFb6YL10GCA=="
+    }
+  ],
+  "official_signature": "ghzh5wi6DkkKDpFZVkL1+XdHvcl8YRVskQSvCPOXrp5Nr5xOzaju3fU06eOaSGuKE0p9xCK4nKZCDwJV3ojSCg=="
+}
