@@ -69,7 +69,7 @@ def check_entry(where: str, entry: Any) -> list[str]:
         problems.append(f"{where}.name: required")
     if entry.get("official"):
         problems.append(
-            f"{where}.official: community entries are never official (official modules live in sonara-modules)"
+            f"{where}.official: community entries are never official (official modules live in Sonara-Modules)"
         )
     for key in ("repository", "documentation", "homepage"):
         if entry.get(key) is not None and not HTTPS.fullmatch(str(entry[key])):

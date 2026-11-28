@@ -2,14 +2,14 @@
 
 The directory of **community** modules for [Sonara](https://github.com/Open-Sonara/Sonara). Each module lives in its author's own repository. This repository only lists them in [`registry.json`](registry.json), with their releases, checksums and review status, so Sonara administrators can find and install them.
 
-Official modules, maintained by the Sonara project, live in [Open-Sonara/sonara-modules](https://github.com/Open-Sonara/sonara-modules).
+Official modules, maintained by the Sonara project, live in [Open-Sonara/Sonara-Modules](https://github.com/Open-Sonara/Sonara-Modules).
 
 ## Using it in Sonara
 
 Point Sonara at the index:
 
 ```bash
-SONARA_MODULE_REGISTRY_URL=https://raw.githubusercontent.com/Open-Sonara/sonara-registry/main/registry.json
+SONARA_MODULE_REGISTRY_URL=https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/registry.json
 ```
 
 **What administrators see:** the directory, under **Administration → Modules**. Installing a release downloads its manifest, checks the checksum, and registers the module switched off, with its permissions waiting for review. Sonara never installs or updates anything by itself, and it never pulls or runs containers: you run the module's image yourself.
