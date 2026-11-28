@@ -1,0 +1,25 @@
+{
+  "type": "theme",
+  "id": "io.github.open-sonara.paper",
+  "name": "Paper",
+  "description": "Warm off-white pages and ink-like text with a terracotta accent, and a sepia night mode.",
+  "author": "Zoey Hart",
+  "license": "MIT",
+  "repository": "https://github.com/Open-Sonara/Sonara-Themes",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Themes/tree/main/themes/paper",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Themes/main/themes/paper/releases/1.0.0/theme.json",
+      "manifest_sha256": "03ec9b51e2c8541e7f7b97ec947fce1a08494a7dd2a209a89529d3db25cb3a86",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.0.0",
+      "manifest_signature": "snbMBLNm6+FtU1/PgXmQeW0veE45A8jFBvFDQ/wWAyw/1onSliuehizAuda/145+RwJQlhExXcZ8Zu5qoAXJAg=="
+    }
+  ],
+  "official_signature": "qo0b2a5Gm4aNhijGNBdp6hDU4omlAPSBegLG5ZnBOjoZ9SkX8Uq9KlBCYofaGmbXDGAfzJ0A8iFFuWB4xYwJCg=="
+}

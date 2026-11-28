@@ -1,0 +1,26 @@
+{
+  "type": "template",
+  "kind": "organization",
+  "id": "io.github.open-sonara.year-folders",
+  "name": "Albums by year",
+  "description": "Folders by album artist, then the album with its year in front: Artist/2019 - Album/01 - Title.",
+  "author": "Zoey Hart",
+  "license": "MIT",
+  "repository": "https://github.com/Open-Sonara/Sonara-Registry",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Registry/tree/main/templates/year-folders",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/year-folders/releases/1.0.0/template.json",
+      "manifest_sha256": "100d3a08d1850e8da38fc7eafd1f0e90c87e8709bc8dede6b2d38defec7f52a2",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.0.0",
+      "manifest_signature": "K6eToXiN5vBoJQyUPMeVFGSINDXTmcHAh0LilG9uoaP4sbmmXHsfBnF8DeoB+cSYDixvuNvViBmD9w/IIEmODA=="
+    }
+  ],
+  "official_signature": "XGuZ4R34R+dsDJYEFR6+HY35Kc/QfIzx6RCTfXsPhiYIE0SOqm0zuRVBUGfg2gJU4kqBR7e9O/ua5Kr1OwOOCA=="
+}

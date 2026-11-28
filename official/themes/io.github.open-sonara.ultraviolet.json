@@ -1,0 +1,25 @@
+{
+  "type": "theme",
+  "id": "io.github.open-sonara.ultraviolet",
+  "name": "Ultraviolet",
+  "description": "Near-black with a vivid ultraviolet accent (#ab01e9 in light mode, a brighter shade in dark mode so it stays readable).",
+  "author": "Zoey Hart",
+  "license": "MIT",
+  "repository": "https://github.com/Open-Sonara/Sonara-Themes",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Themes/tree/main/themes/ultraviolet",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Themes/main/themes/ultraviolet/releases/1.0.0/theme.json",
+      "manifest_sha256": "f289365505a171bbd689d8d61c622ebb1eb7dd915bfe3088a8bda20ecf2fd204",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.0.0",
+      "manifest_signature": "Q4KRcwh3ZDg0LVPo1qOefoamNxOMDwAjCU7LjRSQEKrYACHpxDrrGoC68Jk8CNmdZhBN3WTnmGf6BCz6GvcUAQ=="
+    }
+  ],
+  "official_signature": "7Wtthwn79DzPkTFS5FfTcjau1wvMpPyd+D8K7Q1sPZDNkI5gcWVz0vIqhMcdoOsHf+XKZoyswMOoLE87b10bBQ=="
+}

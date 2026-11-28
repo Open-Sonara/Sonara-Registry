@@ -1,0 +1,24 @@
+{
+  "id": "io.github.open-sonara.fresh-unplayed",
+  "type": "template",
+  "kind": "smart_playlist",
+  "name": "Fresh and unplayed",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "MIT",
+  "description": "Music added in the last 30 days that you haven't played yet, newest first.",
+  "minimum_sonara_version": "1.0.0",
+  "content": {
+    "description": "Added in the last 30 days, not played yet.",
+    "rules": {
+      "match": "all",
+      "rules": [
+        { "field": "added", "op": "in_last", "value": 30 },
+        { "field": "play_count", "op": "eq", "value": 0 }
+      ]
+    },
+    "sort": "added",
+    "sort_direction": "desc",
+    "limit_tracks": 200
+  }
+}

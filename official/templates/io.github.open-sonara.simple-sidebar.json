@@ -1,0 +1,26 @@
+{
+  "type": "template",
+  "kind": "layout",
+  "id": "io.github.open-sonara.simple-sidebar",
+  "name": "Simple sidebar",
+  "description": "The main pages and a plain list of your playlists on the left, the right panel closed.",
+  "author": "Zoey Hart",
+  "license": "MIT",
+  "repository": "https://github.com/Open-Sonara/Sonara-Registry",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Registry/tree/main/templates/simple-sidebar",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/simple-sidebar/releases/1.0.0/template.json",
+      "manifest_sha256": "a936239ee13ee00b5fa95b4a7542fa8d213877878134f7d67d8c113f69b5a436",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.0.0",
+      "manifest_signature": "PGjZxpYpu0d9Omka9KQYfcZbpapMKbQ6zXjGkwSu94br+3hTENIiMbdPvyfneKQXrVkb8URe5fKw4O6x7okZAA=="
+    }
+  ],
+  "official_signature": "XaqiVVlPKTvvKQ9pBQmrjyo75jDMTgdfveyHD/uCfYQx9pxGyYYALIilqcZWlvvuDjWuyKiSylhQkicrjvhSDA=="
+}

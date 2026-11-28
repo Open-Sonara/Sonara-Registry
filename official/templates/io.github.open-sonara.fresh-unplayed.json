@@ -1,0 +1,26 @@
+{
+  "type": "template",
+  "kind": "smart_playlist",
+  "id": "io.github.open-sonara.fresh-unplayed",
+  "name": "Fresh and unplayed",
+  "description": "Music added in the last 30 days that you haven't played yet, newest first.",
+  "author": "Zoey Hart",
+  "license": "MIT",
+  "repository": "https://github.com/Open-Sonara/Sonara-Registry",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Registry/tree/main/templates/fresh-unplayed",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/fresh-unplayed/releases/1.0.0/template.json",
+      "manifest_sha256": "826c839ae099b791ddfbdfe3620b5230d8db7536be8cb3557eeea65ab79ba915",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.0.0",
+      "manifest_signature": "+0f0YhW1q8NkFqHXDzW/BHD/UdcLtd33b/GXtkDSOUjSkwnCPSn3Z98IZ+qlbESfmBpH9mK1Jcyuq0R1ah4kCg=="
+    }
+  ],
+  "official_signature": "x2c/SNtuEGiyNPg+nwVLq7WWslorHcd/UnhzPDBNnDyjvryx+vEKmEzZTDS31ObCCg8vonC4tg6scS/KixCxAA=="
+}

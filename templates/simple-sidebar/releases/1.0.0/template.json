@@ -1,0 +1,21 @@
+{
+  "id": "io.github.open-sonara.simple-sidebar",
+  "type": "template",
+  "kind": "layout",
+  "name": "Simple sidebar",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "MIT",
+  "description": "The main pages and a plain list of your playlists on the left, the right panel closed.",
+  "minimum_sonara_version": "1.0.0",
+  "content": {
+    "left": {
+      "style": "simple",
+      "mode": "standard",
+      "width": 240
+    },
+    "right": {
+      "open": false
+    }
+  }
+}

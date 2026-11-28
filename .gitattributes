@@ -1,0 +1,5 @@
+registry.json -text
+registry.json.sig -text
+community.json -text
+official/** -text
+templates/*/releases/** -text

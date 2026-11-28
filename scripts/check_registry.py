@@ -1,4 +1,4 @@
-"""Check registry.json the way Sonara reads it, before it's merged or signed.
+"""Check registry.json (registry_version 2: modules, themes, templates) the way Sonara reads it.
 
     python scripts/check_registry.py                 # format only (offline)
     python scripts/check_registry.py --fetch         # also download every release manifest and verify it
@@ -27,6 +27,8 @@ SEMVER = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:[-+][0-9A-Za-z.-]+)?$")
 SHA256 = re.compile(r"^(sha256:)?[0-9a-f]{64}$")
 HTTPS = re.compile(r"^https://\S{4,500}$")
 REVIEW = {"reviewed", "unreviewed", "flagged"}
+TYPES = {"module", "theme", "template"}
+TEMPLATE_KINDS = {"layout", "smart_playlist", "widget", "organization", "inbox_rules"}
 # Module categories are capability names (docs/module-protocol-v1.json in Open-Sonara/Sonara).
 CATEGORIES = {"discovery_provider", "metadata_provider", "external_service", "music_video_provider",
               "recognition_provider", "acquisition_provider", "library_scanner", "filesystem_integration",
@@ -63,22 +65,26 @@ def check_entry(where: str, entry: Any) -> list[str]:
     if not isinstance(entry, dict):
         return [f"{where}: not an object"]
     problems = []
+    kind = entry.get("type", "module")
+    official = "official_signature" in entry
+    if kind not in TYPES:
+        problems.append(f"{where}.type: module, theme or template")
+    if kind == "template" and entry.get("kind") not in TEMPLATE_KINDS:
+        problems.append(f"{where}.kind: one of {', '.join(sorted(TEMPLATE_KINDS))}")
     if not ID.fullmatch(str(entry.get("id", ""))) or len(str(entry.get("id"))) > 64:
         problems.append(f"{where}.id: a reverse-DNS style id like community.example.scanner")
     if not str(entry.get("name", "")).strip():
         problems.append(f"{where}.name: required")
     if entry.get("official"):
-        problems.append(
-            f"{where}.official: community entries are never official (official modules live in Sonara-Modules)"
-        )
+        problems.append(f"{where}.official: an entry is official only through its official_signature")
     for key in ("repository", "documentation", "homepage"):
         if entry.get(key) is not None and not HTTPS.fullmatch(str(entry[key])):
             problems.append(f"{where}.{key}: an https address")
-    if not entry.get("repository"):
-        problems.append(f"{where}.repository: community modules need a public source repository")
+    if not entry.get("repository") and not official:
+        problems.append(f"{where}.repository: community entries need a public source repository")
     if not entry.get("license"):
         problems.append(f"{where}.license: an SPDX license id, such as MIT")
-    unknown = [c for c in entry.get("categories") or [] if c not in CATEGORIES]
+    unknown = [c for c in entry.get("categories") or [] if c not in CATEGORIES] if kind == "module" else []
     if unknown:
         problems.append(f"{where}.categories: unknown {', '.join(map(str, unknown))}")
     review = entry.get("security_review") or {}
@@ -102,27 +108,26 @@ def check_index(index: Any) -> list[str]:
     if not isinstance(index, dict):
         return ["registry.json must be a JSON object"]
     problems = []
-    if index.get("registry_version") != 1:
-        problems.append("registry_version must be 1")
-    modules = index.get("modules")
-    if not isinstance(modules, list):
-        return [*problems, "modules must be a list"]
-    seen: set[str] = set()
-    for n, entry in enumerate(modules):
-        where = f"modules[{n}]"
+    if index.get("registry_version") != 2:
+        problems.append("registry_version must be 2")
+    entries = index.get("entries")
+    if not isinstance(entries, list):
+        return [*problems, "entries must be a list"]
+    seen: set[tuple[str, str]] = set()
+    for n, entry in enumerate(entries):
+        where = f"entries[{n}]"
         problems += check_entry(where, entry)
-        module_id = entry.get("id") if isinstance(entry, dict) else None
-        if module_id in seen:
-            problems.append(f"{where}: {module_id} is listed twice")
-        if isinstance(module_id, str):
-            seen.add(module_id)
+        key = (str(entry.get("type", "module")), str(entry.get("id"))) if isinstance(entry, dict) else ("", "")
+        if key in seen:
+            problems.append(f"{where}: {key[1]} is listed twice")
+        seen.add(key)
     return problems
 
 
 def fetch_releases(index: dict[str, Any]) -> list[str]:
-    """Download each release manifest; check its checksum and that it is the module and version listed."""
+    """Download each release manifest; check its checksum and that it is the entry and version listed."""
     problems = []
-    for entry in index.get("modules") or []:
+    for entry in index.get("entries") or []:
         for release in entry.get("releases") or []:
             where = f"{entry.get('id')} {release.get('version')}"
             try:
@@ -183,7 +188,7 @@ def main(argv: list[str] | None = None) -> int:
         problems += verify_signature(raw, args.public_key)
     for problem in problems:
         print(problem, file=sys.stderr)
-    print(f"{len(index.get('modules') or [])} modules, {len(problems)} problems")
+    print(f"{len(index.get('entries') or [])} entries, {len(problems)} problems")
     return 1 if problems else 0
 
 

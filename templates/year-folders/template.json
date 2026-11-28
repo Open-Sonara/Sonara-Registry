@@ -1,0 +1,14 @@
+{
+  "id": "io.github.open-sonara.year-folders",
+  "type": "template",
+  "kind": "organization",
+  "name": "Albums by year",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "MIT",
+  "description": "Folders by album artist, then the album with its year in front: Artist/2019 - Album/01 - Title.",
+  "minimum_sonara_version": "1.0.0",
+  "content": {
+    "template": "{album_artist}/{year} - {album}/{disc_track} - {title}"
+  }
+}
