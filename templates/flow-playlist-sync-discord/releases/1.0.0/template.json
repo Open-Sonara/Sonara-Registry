@@ -1,0 +1,97 @@
+{
+  "id": "io.github.open-sonara.flow.playlist-sync-discord",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Discord summary after a playlist sync",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When a monitored playlist finishes synchronizing, post a summary to a Discord webhook you set up in Settings → Notifications.",
+  "minimum_sonara_version": "1.2.0",
+  "tags": [
+    "notifications",
+    "discord",
+    "subscriptions"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Discord summary after a playlist sync",
+    "description": "When a monitored playlist finishes synchronizing, post a summary to a Discord webhook you set up in Settings → Notifications.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.2.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "synced",
+          "type": "trigger.playlist.sync_completed",
+          "label": "Playlist synced",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "filter": {
+              "any": [
+                {
+                  "field": "expr:trigger.added",
+                  "op": "gt",
+                  "value": 0
+                },
+                {
+                  "field": "expr:trigger.removed",
+                  "op": "gt",
+                  "value": 0
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "discord",
+          "type": "action.notify.discord",
+          "label": "Post to Discord",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "webhook_id": null,
+            "title": "Synced {{trigger.subscription.name}}",
+            "body": "{{trigger.added}} added, {{trigger.removed}} removed, {{trigger.queued}} queued for download."
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "synced",
+          "source_port": "out",
+          "target": "discord",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "discord",
+        "field": "webhook_id"
+      }
+    ]
+  }
+}

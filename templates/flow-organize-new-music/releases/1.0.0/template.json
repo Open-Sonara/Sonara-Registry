@@ -1,0 +1,190 @@
+{
+  "id": "io.github.open-sonara.flow.organize-new-music",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Organize new music",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When a track arrives through the Inbox or a download: identify the recording, fill in its details from the metadata providers, and file it into the library's folder layout. Possible duplicates go to manual review instead of being filed.",
+  "minimum_sonara_version": "1.2.0",
+  "tags": [
+    "library",
+    "organization",
+    "inbox"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Organize new music",
+    "description": "When a track arrives through the Inbox or a download: identify the recording, fill in its details from the metadata providers, and file it into the library's folder layout. Possible duplicates go to manual review instead of being filed.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.2.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "imported",
+          "type": "trigger.track.imported",
+          "label": "Track imported",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "identify",
+          "type": "action.library.identify",
+          "label": "Identify the recording",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "enrich",
+          "type": "action.library.enrich",
+          "label": "Fill in its details",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "duplicate",
+          "type": "logic.if",
+          "label": "Possible duplicate?",
+          "position": {
+            "x": 900,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "all": [
+                {
+                  "field": "track.has_duplicates",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "review",
+          "type": "action.notify.request_review",
+          "label": "Ask for a review",
+          "position": {
+            "x": 1200,
+            "y": -160
+          },
+          "config": {
+            "reason": "Possible duplicate of a track already in the library: {{track.title}} by {{track.artist}}"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "organize",
+          "type": "action.library.organize",
+          "label": "File it into the library",
+          "position": {
+            "x": 1200,
+            "y": 160
+          },
+          "config": {
+            "confirm_permanent": false
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "imported",
+          "source_port": "out",
+          "target": "identify",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "identify",
+          "source_port": "out",
+          "target": "enrich",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "enrich",
+          "source_port": "out",
+          "target": "duplicate",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "duplicate",
+          "source_port": "true",
+          "target": "review",
+          "target_port": "in"
+        },
+        {
+          "id": "e5",
+          "source": "duplicate",
+          "source_port": "false",
+          "target": "organize",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Organizing moves files only inside libraries Sonara manages, with your folder template (Settings → Library); nothing is deleted. It stays off until you tick “I understand this moves the file” on that step. Identification uses the recognition services you enabled.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 360,
+            "h": 120
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {
+      "retry": {
+        "attempts": 2,
+        "backoff_s": 60
+      }
+    },
+    "requires": {
+      "permissions": [
+        "library.manage",
+        "library.view",
+        "metadata.edit"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "organize",
+        "field": "confirm_permanent"
+      }
+    ]
+  }
+}

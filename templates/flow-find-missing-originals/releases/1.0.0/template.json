@@ -1,0 +1,212 @@
+{
+  "id": "io.github.open-sonara.flow.find-missing-originals",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Find missing originals",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When a cover, remix or nightcore version is imported and its original isn't in the library: search the enabled music services for the original and, after you approve, request it from an authorized source.",
+  "minimum_sonara_version": "1.2.0",
+  "tags": [
+    "discovery",
+    "acquisition",
+    "versions"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Find missing originals",
+    "description": "When a cover, remix or nightcore version is imported and its original isn't in the library: search the enabled music services for the original and, after you approve, request it from an authorized source.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.2.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "missing",
+          "type": "trigger.track.original_missing",
+          "label": "Original missing",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "find",
+          "type": "action.discover.find_original",
+          "label": "Find the original",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "found",
+          "type": "logic.if",
+          "label": "Found a candidate?",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "all": [
+                {
+                  "field": "expr:nodes.find.count",
+                  "op": "gt",
+                  "value": 0
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "approve",
+          "type": "logic.approval",
+          "label": "Download it?",
+          "position": {
+            "x": 900,
+            "y": -160
+          },
+          "config": {
+            "message": "Download “{{nodes.find.items[0].title}}” by {{nodes.find.items[0].artist}}, the original of “{{track.title}}”?",
+            "approvers": "users",
+            "users": [
+              "{{user.id}}"
+            ],
+            "timeout": 604800
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "queue",
+          "type": "action.acquisition.queue",
+          "label": "Request the original",
+          "position": {
+            "x": 1200,
+            "y": -160
+          },
+          "config": {
+            "mode": "search",
+            "recording_id": "{{nodes.find.items[0].recording_id}}",
+            "title": "{{nodes.find.items[0].title}}",
+            "artist": "{{nodes.find.items[0].artist}}"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "requested",
+          "type": "action.notify.in_app",
+          "label": "Tell me",
+          "position": {
+            "x": 1500,
+            "y": -160
+          },
+          "config": {
+            "title": "Requested the original of {{track.title}}",
+            "body": "{{nodes.find.items[0].title}} by {{nodes.find.items[0].artist}} is on its way."
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "none",
+          "type": "action.notify.in_app",
+          "label": "Nothing found",
+          "position": {
+            "x": 900,
+            "y": 160
+          },
+          "config": {
+            "title": "No original found for {{track.title}}",
+            "body": "The music services didn't know the original of {{track.title}} by {{track.artist}}."
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "missing",
+          "source_port": "out",
+          "target": "find",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "find",
+          "source_port": "out",
+          "target": "found",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "found",
+          "source_port": "true",
+          "target": "approve",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "approve",
+          "source_port": "approved",
+          "target": "queue",
+          "target_port": "in"
+        },
+        {
+          "id": "e5",
+          "source": "queue",
+          "source_port": "out",
+          "target": "requested",
+          "target_port": "in"
+        },
+        {
+          "id": "e6",
+          "source": "found",
+          "source_port": "false",
+          "target": "none",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Downloads only ever come from your authorized sources, and count against the workflow's daily acquisition limit.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 360,
+            "h": 120
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "acquisition.request",
+        "library.stream"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

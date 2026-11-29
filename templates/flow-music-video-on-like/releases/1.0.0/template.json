@@ -1,0 +1,183 @@
+{
+  "id": "io.github.open-sonara.flow.music-video-on-like",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Find the music video of tracks you like",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When you like a track that has no music video yet, search for its official video (suggestions wait in Videos → Review) and, if you approve, download the best match from an authorized source.",
+  "minimum_sonara_version": "1.2.0",
+  "tags": [
+    "videos",
+    "discovery",
+    "acquisition"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Find the music video of tracks you like",
+    "description": "When you like a track that has no music video yet, search for its official video (suggestions wait in Videos → Review) and, if you approve, download the best match from an authorized source.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.2.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "liked",
+          "type": "trigger.track.liked",
+          "label": "Track liked",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "missing",
+          "type": "logic.if",
+          "label": "No video yet?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "all": [
+                {
+                  "field": "track.has_music_video",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "videos",
+          "type": "action.discover.find_videos",
+          "label": "Find music videos",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "found",
+          "type": "logic.if",
+          "label": "Found one?",
+          "position": {
+            "x": 900,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "all": [
+                {
+                  "field": "expr:nodes.videos.count",
+                  "op": "gt",
+                  "value": 0
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "approve",
+          "type": "logic.approval",
+          "label": "Download it?",
+          "position": {
+            "x": 1200,
+            "y": 0
+          },
+          "config": {
+            "message": "Download the music video “{{nodes.videos.items[0].title}}” for {{track.title}}?",
+            "approvers": "users",
+            "users": [
+              "{{user.id}}"
+            ],
+            "timeout": 604800
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "queue",
+          "type": "action.acquisition.queue",
+          "label": "Download the video",
+          "position": {
+            "x": 1500,
+            "y": 0
+          },
+          "config": {
+            "mode": "url",
+            "media": "video",
+            "url": "{{nodes.videos.items[0].url}}"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "liked",
+          "source_port": "out",
+          "target": "missing",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "missing",
+          "source_port": "true",
+          "target": "videos",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "videos",
+          "source_port": "out",
+          "target": "found",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "found",
+          "source_port": "true",
+          "target": "approve",
+          "target_port": "in"
+        },
+        {
+          "id": "e5",
+          "source": "approve",
+          "source_port": "approved",
+          "target": "queue",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "acquisition.request",
+        "metadata.edit"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

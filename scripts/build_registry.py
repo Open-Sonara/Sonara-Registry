@@ -4,12 +4,18 @@
     python scripts/build_registry.py --release-template NAME    # freeze templates/NAME/template.json as a release
     python scripts/build_registry.py --key PATH                 # also sign official templates and the index
     python scripts/build_registry.py --check                    # fail when out of date or badly signed
+    python scripts/build_registry.py --workflows ../Sonara-Templates   # copy in the official workflow templates
 
 Where entries come from:
 
 * ``official/{modules,themes,templates}/<id>.json`` — official entries, each with an ``official_signature`` made with
   the official key over the entry's canonical JSON. Sonara-Modules and Sonara-Themes export theirs here
   (``--export``); the official templates are built from ``templates/`` in this repository.
+* Official **workflow templates** (Sonara Flow) are maintained in Open-Sonara/Sonara-Templates. ``--workflows`` copies
+  the ones its ``templates.json`` lists from a local checkout into ``templates/flow-<name>/``: each workflow file
+  becomes the ``content`` of a ``kind: workflow`` template, and a release is frozen for every new ``version`` (a
+  changed file whose version wasn't bumped stops the build). From there they are released and signed like the other
+  official templates, so Sonara downloads them from this repository with their checksums and signatures.
 * ``entries/<id>.json`` — community submissions, one file per entry (``type``: module, theme or template). They are
   never official.
 
@@ -32,7 +38,9 @@ ROOT = Path(__file__).resolve().parent.parent
 REPO = "https://github.com/Open-Sonara/Sonara-Registry"
 RAW = "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main"
 TYPES = {"modules": "module", "themes": "theme", "templates": "template"}
-TEMPLATE_KINDS = {"layout", "smart_playlist", "widget", "organization", "inbox_rules"}
+TEMPLATE_KINDS = {"layout", "smart_playlist", "widget", "organization", "inbox_rules", "workflow"}
+WORKFLOWS_REPO = "https://github.com/Open-Sonara/Sonara-Templates"
+WORKFLOW_LICENSE = "AGPL-3.0-or-later"
 
 
 def canonical(entry: dict[str, Any]) -> bytes:
@@ -97,6 +105,49 @@ def release_template(name: str) -> Path:
     return target
 
 
+def import_workflows(source: Path) -> list[str]:
+    """Copy the official workflow templates of a Sonara-Templates checkout into templates/flow-<name>/, freezing a
+    release for each new version. Returns the releases written."""
+    from check_registry import check_workflow
+
+    listing = json.loads((source / "templates.json").read_text(encoding="utf-8"))
+    written: list[str] = []
+    seen: set[str] = set()
+    for item in listing.get("templates") or []:
+        file = str(item["file"])
+        flow = json.loads((source / file).read_text(encoding="utf-8"))
+        problems = check_workflow(file, flow)
+        if not str(item.get("id", "")).startswith("io.github.open-sonara."):
+            problems.append(f"{file}: official template ids start with io.github.open-sonara.")
+        if item["id"] in seen:
+            problems.append(f"{file}: {item['id']} is listed twice")
+        if len(str(flow.get("name", ""))) > 100 or len(str(flow.get("description") or "")) > 1000:
+            problems.append(f"{file}: a template's name is at most 100 characters, its description 1000")
+        if problems:
+            raise SystemExit("\n".join(problems))
+        seen.add(item["id"])
+        name = Path(file).name.removesuffix(".sonara-flow.json")
+        data = {"id": item["id"], "type": "template", "kind": "workflow", "name": flow["name"],
+                "version": flow.get("version") or "1.0.0", "author": flow.get("author") or "",
+                "license": WORKFLOW_LICENSE, "description": flow.get("description") or "",
+                "minimum_sonara_version": flow.get("min_sonara") or "1.0.0", "tags": list(item.get("tags") or []),
+                "content": flow}  # fmt: skip
+        folder = ROOT / "templates" / f"flow-{name}"
+        folder.mkdir(parents=True, exist_ok=True)
+        if not (folder / "template.json").exists() or (folder / "template.json").read_bytes() != dump(data):
+            (folder / "template.json").write_bytes(dump(data))
+        release = folder / "releases" / data["version"] / "template.json"
+        if release.exists():
+            if json.loads(release.read_text(encoding="utf-8")) != data:
+                raise SystemExit(f"{file} changed but its version is still {data['version']}: bump \"version\" in "
+                                 "the workflow file")  # fmt: skip
+            continue
+        release.parent.mkdir(parents=True, exist_ok=True)
+        release.write_bytes(dump(data))
+        written.append(release.relative_to(ROOT).as_posix())
+    return written
+
+
 def template_entries(key: Any) -> None:
     """official/templates/<id>.json for every released template (signatures kept while nothing changed)."""
     for folder in sorted(p.parent for p in (ROOT / "templates").glob("*/template.json")):
@@ -130,14 +181,25 @@ def template_entries(key: Any) -> None:
                  "license": latest.get("license", ""), "repository": REPO,
                  "documentation": f"{REPO}/tree/main/templates/{folder.name}",
                  "security_review": {"status": "reviewed", "reviewer": "Sonara maintainers"}, "releases": releases}  # fmt: skip
+        if latest["kind"] == "workflow":  # maintained in Sonara-Templates; what it needs is shown before use
+            entry["repository"] = WORKFLOWS_REPO
+            entry["documentation"] = (
+                f"{WORKFLOWS_REPO}/blob/main/workflows/{folder.name.removeprefix('flow-')}.sonara-flow.json"
+            )
+            entry["categories"] = list(latest.get("tags") or [])
+            requires = latest["content"].get("requires") or {}
+            entry["requires"] = {"permissions": list(requires.get("permissions") or []),
+                                 "modules": list(requires.get("modules") or [])}  # fmt: skip
         target = ROOT / "official" / "templates" / f"{latest['id']}.json"
         old = json.loads(target.read_text(encoding="utf-8")) if target.exists() else {}
         if old and canonical(old) == canonical(entry) and old.get("official_signature"):
             entry["official_signature"] = old["official_signature"]
         elif key is not None:
             entry["official_signature"] = base64.b64encode(key.sign(canonical(entry))).decode()
-        else:
-            print(f"{target.relative_to(ROOT)} isn't signed yet: run again with --key", file=sys.stderr)
+        else:  # an official entry is never written unsigned: the index keeps the last signed one
+            print(f"{target.relative_to(ROOT)} isn't signed yet (left as it was): run again with --key",
+                  file=sys.stderr)  # fmt: skip
+            continue
         target.parent.mkdir(parents=True, exist_ok=True)
         if not target.exists() or target.read_bytes() != dump(entry):
             target.write_bytes(dump(entry))
@@ -184,7 +246,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--release-template", metavar="NAME", help="freeze templates/NAME/template.json as a release")
     parser.add_argument("--key", type=Path, help="Ed25519 private key (PEM): sign official templates and the index")
     parser.add_argument("--check", action="store_true", help="fail when registry.json is out of date or badly signed")
+    parser.add_argument("--workflows", type=Path, metavar="PATH",
+                        help="a Sonara-Templates checkout: copy in its official workflow templates")  # fmt: skip
     args = parser.parse_args(argv)
+    if args.workflows:
+        for path in import_workflows(args.workflows):
+            print(f"wrote {path}")
     if args.release_template:
         print(f"wrote {release_template(args.release_template).relative_to(ROOT)}")
     key = load_private_key(args.key)

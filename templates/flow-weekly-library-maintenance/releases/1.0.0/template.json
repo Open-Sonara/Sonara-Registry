@@ -1,0 +1,190 @@
+{
+  "id": "io.github.open-sonara.flow.weekly-library-maintenance",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Weekly library maintenance",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Every Sunday night: scan the libraries, check for missing and unreadable files, and send the administrators a library report. Problems also raise an alert.",
+  "minimum_sonara_version": "1.2.0",
+  "tags": [
+    "system",
+    "maintenance",
+    "library"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Weekly library maintenance",
+    "description": "Every Sunday night: scan the libraries, check for missing and unreadable files, and send the administrators a library report. Problems also raise an alert.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.2.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "weekly",
+          "type": "trigger.schedule",
+          "label": "Sundays at 03:00",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "weekly",
+            "days": [
+              "sun"
+            ],
+            "time": "03:00",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "scan",
+          "type": "action.library.scan",
+          "label": "Scan the libraries",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "integrity",
+          "type": "action.system.verify_integrity",
+          "label": "Check the files",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "mode": "library"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "report",
+          "type": "action.system.library_report",
+          "label": "Library report",
+          "position": {
+            "x": 900,
+            "y": 0
+          },
+          "config": {
+            "notify": "admins"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "problems",
+          "type": "logic.if",
+          "label": "Problems found?",
+          "position": {
+            "x": 1200,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "all": [
+                {
+                  "field": "expr:nodes.integrity.ok",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "alert",
+          "type": "action.notify.admin_alert",
+          "label": "Alert administrators",
+          "position": {
+            "x": 1500,
+            "y": 0
+          },
+          "config": {
+            "title": "Library maintenance found problems",
+            "body": "{{nodes.report.summary}}",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "weekly",
+          "source_port": "out",
+          "target": "scan",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "scan",
+          "source_port": "out",
+          "target": "integrity",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "integrity",
+          "source_port": "out",
+          "target": "report",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "report",
+          "source_port": "out",
+          "target": "problems",
+          "target_port": "in"
+        },
+        {
+          "id": "e5",
+          "source": "problems",
+          "source_port": "true",
+          "target": "alert",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Set the time zone of the schedule to yours.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 360,
+            "h": 120
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "library.scan",
+        "system.view"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

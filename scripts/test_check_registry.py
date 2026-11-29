@@ -104,3 +104,132 @@ def test_official_entries_must_be_signed(tmp_path: Path, monkeypatch: pytest.Mon
     _, _, problems = build_registry.build()
     assert any("official signature doesn't match" in p for p in problems)
     assert any("never official" in p for p in problems)
+
+
+# --- workflow templates (Sonara Flow) ------------------------------------------------------------------------------
+
+
+def workflow(**extra: object) -> dict:
+    return {
+        "format": "sonara-flow", "format_version": 1, "name": "Gym playlist", "version": "1.0.0", "scope": "personal",
+        "min_sonara": "1.1.0",
+        "graph": {"schema": 1, "nodes": [
+            {"id": "imported", "type": "trigger.track.imported", "config": {}},
+            {"id": "add", "type": "action.playlist.add_track", "config": {"playlist_id": None}},
+        ], "edges": [{"id": "e1", "source": "imported", "source_port": "out", "target": "add", "target_port": "in"}],
+            "groups": [], "notes": [], "variables": []},
+        "options": {}, "requires": {"permissions": ["playlists.create"], "modules": []},
+        "needs_setup": [{"node_id": "add", "field": "playlist_id"}], **extra,
+    }  # fmt: skip
+
+
+def _loop(data: dict) -> None:
+    data["graph"]["nodes"].append({"id": "back", "type": "logic.if", "config": {}})
+    data["graph"]["edges"] += [{"id": "e2", "source": "add", "target": "back"},
+                               {"id": "e3", "source": "back", "target": "add"}]  # fmt: skip
+
+
+def test_workflow_files_are_checked() -> None:
+    from check_registry import check_workflow
+
+    assert check_workflow("w", workflow()) == []
+
+    def problems_of(change) -> list[str]:  # type: ignore[no-untyped-def]
+        data = copy.deepcopy(workflow())
+        change(data)
+        return check_workflow("w", data)
+
+    uuid = "0b7c9d1e-2f3a-4b5c-8d6e-7f8091a2b3c4"
+    assert any("format" in p for p in problems_of(lambda d: d.update(format="n8n")))
+    assert any("unknown keys tags" in p for p in problems_of(lambda d: d.update(tags=["x"])))
+    assert any("scope" in p for p in problems_of(lambda d: d.update(scope="shared")))
+    assert any("no trigger" in p for p in problems_of(lambda d: d["graph"]["nodes"][0].update(type="logic.if")))
+    assert any("form a loop" in p for p in problems_of(_loop))
+    assert any("exist" in p for p in problems_of(lambda d: d["graph"]["edges"][0].update(target="nope")))
+    assert any("into the trigger" in p for p in problems_of(
+        lambda d: d["graph"]["edges"].append({"id": "e9", "source": "add", "target": "imported"})))  # fmt: skip
+    assert any("used twice" in p for p in problems_of(
+        lambda d: d["graph"]["nodes"].append({"id": "add", "type": "logic.if", "config": {}})))  # fmt: skip
+    assert any("UUID" in p for p in problems_of(lambda d: d["graph"]["nodes"][1]["config"].update(playlist_id=uuid)))
+    assert any("encrypted secret" in p for p in problems_of(
+        lambda d: d["graph"]["nodes"][1]["config"].update(token="enc:v1:abc")))  # fmt: skip
+    assert any("needs_setup" in p for p in problems_of(
+        lambda d: d["needs_setup"].append({"node_id": "ghost", "field": "x"})))  # fmt: skip
+    assert any("node type" in p for p in problems_of(lambda d: d["graph"]["nodes"][1].update(type="Bad Type")))
+
+
+def test_workflow_template_manifests_and_entries() -> None:
+    from check_registry import check_template_manifest
+
+    manifest = {"id": "io.github.open-sonara.flow.gym", "type": "template", "kind": "workflow", "name": "Gym",
+                "version": "1.0.0", "content": workflow()}  # fmt: skip
+    assert check_template_manifest("t", manifest) == []
+    assert any("version differ" in p for p in check_template_manifest("t", {**manifest, "version": "2.0.0"}))
+    broken = {**manifest, "content": {**workflow(), "format_version": 3}}
+    assert any("format_version" in p for p in check_template_manifest("t", broken))
+    index = copy.deepcopy(GOOD)
+    index["entries"][1].update(kind="workflow", requires={"permissions": ["playlists.create"], "modules": []})
+    assert check_index(index) == []
+    index["entries"][0]["requires"] = {"permissions": []}
+    assert any("requires: workflow templates only" in p for p in check_index(index))
+
+
+def test_the_committed_templates_are_valid() -> None:
+    from check_registry import check_local_templates
+
+    assert check_local_templates() == []
+
+
+def test_workflow_files_on_the_command_line(tmp_path: Path) -> None:
+    good, bad = tmp_path / "good.sonara-flow.json", tmp_path / "bad.sonara-flow.json"
+    good.write_text(json.dumps(workflow()), encoding="utf-8")
+    bad.write_text(json.dumps({**workflow(), "format_version": 2}), encoding="utf-8")
+    assert main(["--workflow", str(good)]) == 0
+    assert main(["--workflow", str(good), "--workflow", str(bad)]) == 1
+
+
+def test_workflows_are_copied_in_from_sonara_templates(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+    source, root = tmp_path / "Sonara-Templates", tmp_path / "registry"
+    (source / "workflows").mkdir(parents=True)
+    (root / "templates").mkdir(parents=True)
+    file = source / "workflows" / "gym.sonara-flow.json"
+    file.write_text(json.dumps(workflow()), encoding="utf-8")
+    listing = {"templates": [{"file": "workflows/gym.sonara-flow.json", "id": "io.github.open-sonara.flow.gym",
+                              "tags": ["playlists"]}]}  # fmt: skip
+    (source / "templates.json").write_text(json.dumps(listing), encoding="utf-8")
+    monkeypatch.setattr(build_registry, "ROOT", root)
+    assert build_registry.import_workflows(source) == ["templates/flow-gym/releases/1.0.0/template.json"]
+    copied = json.loads((root / "templates" / "flow-gym" / "template.json").read_text(encoding="utf-8"))
+    assert copied["kind"] == "workflow" and copied["content"] == workflow() and copied["tags"] == ["playlists"]
+    assert copied["license"] == "AGPL-3.0-or-later" and copied["minimum_sonara_version"] == "1.1.0"
+    assert build_registry.import_workflows(source) == []  # nothing new
+    file.write_text(json.dumps({**workflow(), "description": "Changed"}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="bump"):
+        build_registry.import_workflows(source)
+    file.write_text(json.dumps({**workflow(), "description": "Changed", "version": "1.1.0"}), encoding="utf-8")
+    assert build_registry.import_workflows(source) == ["templates/flow-gym/releases/1.1.0/template.json"]
+    file.write_text(json.dumps({**workflow(), "format": "other", "version": "1.2.0"}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="format"):
+        build_registry.import_workflows(source)
+
+    # Official entries are never written unsigned; with the key they're signed, with tags and requirements.
+    build_registry.template_entries(None)
+    assert not (root / "official" / "templates").exists()
+    key = Ed25519PrivateKey.generate()
+    pub = key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+    (root / "registry.pub").write_text(base64.b64encode(pub).decode() + "\n", encoding="ascii")
+    build_registry.template_entries(key)
+    path = root / "official" / "templates" / "io.github.open-sonara.flow.gym.json"
+    entry = json.loads(path.read_text(encoding="utf-8"))
+    assert entry["kind"] == "workflow" and entry["categories"] == ["playlists"]
+    assert entry["requires"] == {"permissions": ["playlists.create"], "modules": []}
+    assert entry["repository"] == "https://github.com/Open-Sonara/Sonara-Templates"
+    assert entry["documentation"].endswith("/workflows/gym.sonara-flow.json")
+    assert [r["version"] for r in entry["releases"]] == ["1.1.0", "1.0.0"]
+    assert all(r.get("manifest_signature") for r in entry["releases"])
+    (root / "entries").mkdir()
+    built, _, problems = build_registry.build()
+    assert problems == [] and json.loads(built)["entries"][0]["id"] == "io.github.open-sonara.flow.gym"

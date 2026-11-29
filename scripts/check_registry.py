@@ -1,12 +1,16 @@
 """Check registry.json (registry_version 2: modules, themes, templates) the way Sonara reads it.
 
-    python scripts/check_registry.py                 # format only (offline)
+    python scripts/check_registry.py                 # format only (offline), plus the templates in templates/
     python scripts/check_registry.py --fetch         # also download every release manifest and verify it
     python scripts/check_registry.py --public-key <base64>   # also verify registry.json.sig (needs cryptography)
+    python scripts/check_registry.py --workflow FILE  # check Sonara Flow workflow files (.sonara-flow.json)
 
 Sonara skips entries that break these rules (and reports them), and refuses release manifests whose checksum,
-signature, id or version don't match. This script reports the same problems up front. Standard library only,
-except for signature checks.
+signature, id or version don't match. This script reports the same problems up front. Workflow templates
+(``kind: workflow``, whose ``content`` is a Sonara Flow workflow file) are checked for their format and graph shape
+(:func:`check_workflow`): Sonara checks the node types and their settings against its own catalogue when someone
+uses one (``uv run python -m sonara.services.flow.portable FILE`` in Sonara does the same from the command line).
+Standard library only, except for signature checks.
 """
 
 from __future__ import annotations
@@ -28,12 +32,199 @@ SHA256 = re.compile(r"^(sha256:)?[0-9a-f]{64}$")
 HTTPS = re.compile(r"^https://\S{4,500}$")
 REVIEW = {"reviewed", "unreviewed", "flagged"}
 TYPES = {"module", "theme", "template"}
-TEMPLATE_KINDS = {"layout", "smart_playlist", "widget", "organization", "inbox_rules"}
+TEMPLATE_KINDS = {"layout", "smart_playlist", "widget", "organization", "inbox_rules", "workflow"}
+# Sonara Flow workflow files (format_version 1; the limits are Sonara's graph limits)
+WORKFLOW_KEYS = {"format", "format_version", "name", "description", "version", "author", "min_sonara", "scope",
+                 "graph", "options", "requires", "needs_setup"}  # fmt: skip
+NODE_ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+NODE_TYPE = re.compile(r"^[a-z][a-z0-9_]*(\.[a-z0-9][a-z0-9_-]*)+$")
+UUID = re.compile(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+MAX_NODES, MAX_EDGES, MAX_GRAPH_BYTES, MAX_WORKFLOW_BYTES = 300, 600, 1024 * 1024, 2 * 1024 * 1024
 # Module categories are capability names (docs/module-protocol-v1.json in Open-Sonara/Sonara).
 CATEGORIES = {"discovery_provider", "metadata_provider", "external_service", "music_video_provider",
               "recognition_provider", "acquisition_provider", "library_scanner", "filesystem_integration",
               "storage_integration", "notification_integration", "automation_integration", "ui_extension",
               "audio_analysis", "recommendation_engine", "export_provider", "theme"}  # fmt: skip
+
+
+def _strings(value: Any, depth: int = 0) -> list[str]:
+    if depth > 30:
+        return []
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, list):
+        return [s for item in value for s in _strings(item, depth + 1)]
+    if isinstance(value, dict):
+        return [s for item in value.values() for s in _strings(item, depth + 1)]
+    return []
+
+
+def _cycle(nodes: set[str], edges: list[tuple[str, str]]) -> bool:
+    following: dict[str, list[str]] = {n: [] for n in nodes}
+    for source, target in edges:
+        following[source].append(target)
+    state: dict[str, int] = {}
+    for start in nodes:
+        if state.get(start):
+            continue
+        stack = [(start, iter(following[start]))]
+        state[start] = 1
+        while stack:
+            current, children = stack[-1]
+            child = next(children, None)
+            if child is None:
+                state[current] = 2
+                stack.pop()
+            elif state.get(child) == 1:
+                return True
+            elif not state.get(child):
+                state[child] = 1
+                stack.append((child, iter(following[child])))
+    return False
+
+
+def check_workflow(where: str, flow: Any) -> list[str]:
+    """A Sonara Flow workflow file: its format, and its graph's shape (ids, connections, a trigger, no loops,
+    limits, no secrets or ids of someone's server)."""
+    if not isinstance(flow, dict):
+        return [f"{where}: a workflow file (a JSON object)"]
+    problems = []
+    if flow.get("format") != "sonara-flow":
+        problems.append(f'{where}.format: "sonara-flow"')
+    if flow.get("format_version") != 1:
+        problems.append(f"{where}.format_version: 1")
+    unknown = sorted(set(flow) - WORKFLOW_KEYS)
+    if unknown:
+        problems.append(f"{where}: unknown keys {', '.join(unknown)}")
+    if not isinstance(flow.get("name"), str) or not flow["name"].strip() or len(flow["name"]) > 200:
+        problems.append(f"{where}.name: 1 to 200 characters")
+    if flow.get("scope", "personal") not in ("personal", "system"):
+        problems.append(f"{where}.scope: personal or system")
+    for key in ("version", "min_sonara"):
+        if flow.get(key) is not None and not SEMVER.fullmatch(str(flow[key])):
+            problems.append(f"{where}.{key}: a version like 1.2.3")
+    if not isinstance(flow.get("options", {}), dict):
+        problems.append(f"{where}.options: an object")
+    requires = flow.get("requires", {})
+    if (
+        not isinstance(requires, dict)
+        or not isinstance(requires.get("permissions", []), list)
+        or not all(isinstance(m, dict) and ID.fullmatch(str(m.get("id", ""))) for m in requires.get("modules", []))
+    ):
+        problems.append(f"{where}.requires: {{permissions: [...], modules: [{{id, version}}]}}")
+    try:
+        if len(json.dumps(flow, separators=(",", ":")).encode("utf-8")) > MAX_WORKFLOW_BYTES:
+            problems.append(f"{where}: larger than 2 MB")
+    except (TypeError, ValueError):
+        problems.append(f"{where}: values that aren't JSON")
+    graph = flow.get("graph")
+    if not isinstance(graph, dict):
+        return [*problems, f"{where}.graph: an object"]
+    if graph.get("schema") != 1:
+        problems.append(f"{where}.graph.schema: 1")
+    if len(json.dumps(graph, separators=(",", ":")).encode("utf-8")) > MAX_GRAPH_BYTES:
+        problems.append(f"{where}.graph: larger than 1 MB")
+    nodes, edges = graph.get("nodes"), graph.get("edges")
+    if not isinstance(nodes, list) or not isinstance(edges, list):
+        return [*problems, f"{where}.graph: nodes and edges lists"]
+    for key in ("groups", "notes", "variables"):
+        if not isinstance(graph.get(key, []), list):
+            problems.append(f"{where}.graph.{key}: a list")
+    if len(nodes) > MAX_NODES or len(edges) > MAX_EDGES:
+        problems.append(f"{where}.graph: at most {MAX_NODES} nodes and {MAX_EDGES} connections")
+    types: dict[str, str] = {}
+    for n, node in enumerate(nodes):
+        here = f"{where}.graph.nodes[{n}]"
+        if not isinstance(node, dict):
+            problems.append(f"{here}: an object")
+            continue
+        node_id, node_type = node.get("id"), node.get("type")
+        if not isinstance(node_id, str) or not NODE_ID.fullmatch(node_id):
+            problems.append(f"{here}.id: 1-64 letters, digits, - or _")
+            continue
+        if node_id in types:
+            problems.append(f"{here}.id: {node_id} is used twice")
+        if not isinstance(node_type, str) or not NODE_TYPE.fullmatch(node_type):
+            problems.append(f"{here}.type: a node type like action.playlist.add_track")
+        if not isinstance(node.get("config", {}), dict):
+            problems.append(f"{here}.config: an object")
+        types[node_id] = str(node_type)
+    if not any(t.startswith("trigger.") for t in types.values()):
+        problems.append(f"{where}.graph: no trigger (every workflow starts with one)")
+    links: list[tuple[str, str]] = []
+    edge_ids: set[str] = set()
+    for n, edge in enumerate(edges):
+        here = f"{where}.graph.edges[{n}]"
+        if not isinstance(edge, dict) or not NODE_ID.fullmatch(str(edge.get("id", ""))):
+            problems.append(f"{here}: an object with an id")
+            continue
+        if edge["id"] in edge_ids:
+            problems.append(f"{here}.id: {edge['id']} is used twice")
+        edge_ids.add(edge["id"])
+        source, target = edge.get("source"), edge.get("target")
+        if source not in types or target not in types:
+            problems.append(f"{here}: connects a node that doesn't exist")
+            continue
+        if source == target:
+            problems.append(f"{here}: connects {source} to itself")
+            continue
+        if types[target].startswith("trigger."):
+            problems.append(f"{here}: nothing can connect into the trigger {target}")
+        links.append((source, target))
+    if _cycle(set(types), links):
+        problems.append(f"{where}.graph: the connections form a loop (use For Each or Wait Until to repeat)")
+    for n, node in enumerate(nodes):
+        if not isinstance(node, dict):
+            continue
+        texts = _strings(node.get("config", {}))
+        if any(t.startswith("enc:v1:") for t in texts):
+            problems.append(f"{where}.graph.nodes[{n}]: holds an encrypted secret (export removes them)")
+        if any(UUID.fullmatch(t.strip()) for t in texts):
+            problems.append(f"{where}.graph.nodes[{n}]: holds an id of someone's server (a UUID)")
+    for item in flow.get("needs_setup", []) or []:
+        if not isinstance(item, dict) or (item.get("node_id") is not None and item.get("node_id") not in types):
+            problems.append(f"{where}.needs_setup: {item!r} names a node that doesn't exist")
+    return problems
+
+
+def check_template_manifest(where: str, data: Any) -> list[str]:
+    """A template release manifest (``template.json``); workflow templates' content is a workflow file."""
+    if not isinstance(data, dict):
+        return [f"{where}: a JSON object"]
+    problems = []
+    if not ID.fullmatch(str(data.get("id", ""))):
+        problems.append(f"{where}.id: a reverse-DNS style id")
+    if data.get("type", "template") != "template":
+        problems.append(f"{where}.type: template")
+    if data.get("kind") not in TEMPLATE_KINDS:
+        problems.append(f"{where}.kind: one of {', '.join(sorted(TEMPLATE_KINDS))}")
+    if not SEMVER.fullmatch(str(data.get("version", ""))):
+        problems.append(f"{where}.version: a version like 1.2.3")
+    if not isinstance(data.get("content"), dict):
+        problems.append(f"{where}.content: an object")
+    elif data.get("kind") == "workflow":
+        problems += check_workflow(f"{where}.content", data["content"])
+        if data["content"].get("version") not in (None, data.get("version")):
+            problems.append(f"{where}: the workflow's version and the template's version differ")
+    return problems
+
+
+def check_local_templates(root: Path = ROOT) -> list[str]:
+    """Every templates/<name>/template.json and its frozen releases."""
+    problems = []
+    for path in sorted((root / "templates").glob("*/template.json")) + sorted(
+        (root / "templates").glob("*/releases/*/template.json")
+    ):
+        where = path.relative_to(root).as_posix()
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError:
+            problems.append(f"{where}: not valid JSON")
+            continue
+        problems += check_template_manifest(where, data)
+        if path.parent.parent.name == "releases" and data.get("version") != path.parent.name:
+            problems.append(f"{where}: its version isn't {path.parent.name}")
+    return problems
 
 
 def check_release(where: str, release: Any) -> list[str]:
@@ -71,6 +262,16 @@ def check_entry(where: str, entry: Any) -> list[str]:
         problems.append(f"{where}.type: module, theme or template")
     if kind == "template" and entry.get("kind") not in TEMPLATE_KINDS:
         problems.append(f"{where}.kind: one of {', '.join(sorted(TEMPLATE_KINDS))}")
+    requires = entry.get("requires")
+    if requires is not None and (
+        kind != "template"
+        or not isinstance(requires, dict)
+        or not all(isinstance(p, str) for p in requires.get("permissions") or [])
+        or not all(isinstance(m, dict) and ID.fullmatch(str(m.get("id", ""))) for m in requires.get("modules") or [])
+    ):
+        problems.append(
+            f"{where}.requires: workflow templates only, {{permissions: [...], modules: [{{id, version}}]}}"
+        )
     if not ID.fullmatch(str(entry.get("id", ""))) or len(str(entry.get("id"))) > 64:
         problems.append(f"{where}.id: a reverse-DNS style id like community.example.scanner")
     if not str(entry.get("name", "")).strip():
@@ -149,6 +350,8 @@ def fetch_releases(index: dict[str, Any]) -> list[str]:
                 continue
             if manifest.get("id") != entry.get("id") or manifest.get("version") != release.get("version"):
                 problems.append(f"{where}: the manifest is {manifest.get('id')} {manifest.get('version')}")
+            if entry.get("type") == "template":
+                problems += check_template_manifest(where, manifest)
     return problems
 
 
@@ -174,7 +377,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--fetch", action="store_true", help="download and verify every release manifest")
     parser.add_argument("--public-key", help="verify registry.json.sig with this Ed25519 public key (base64)")
     parser.add_argument("--path", type=Path, default=ROOT / "registry.json")
+    parser.add_argument("--workflow", type=Path, action="append", default=[],
+                        help="check a Sonara Flow workflow file instead (repeatable)")  # fmt: skip
     args = parser.parse_args(argv)
+    if args.workflow:
+        found = []
+        for path in args.workflow:
+            try:
+                found += check_workflow(path.name, json.loads(path.read_text(encoding="utf-8")))
+            except (OSError, ValueError) as exc:
+                found.append(f"{path.name}: can't be read as JSON ({exc.__class__.__name__})")
+        for problem in found:
+            print(problem, file=sys.stderr)
+        print(f"{len(args.workflow)} workflow files, {len(found)} problems")
+        return 1 if found else 0
     raw = args.path.read_bytes()
     try:
         index = json.loads(raw)
@@ -182,6 +398,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"registry.json isn't valid JSON: {exc}", file=sys.stderr)
         return 1
     problems = check_index(index)
+    if args.path == ROOT / "registry.json":
+        problems += check_local_templates()
     if args.fetch and not problems:
         problems += fetch_releases(index)
     if args.public_key:

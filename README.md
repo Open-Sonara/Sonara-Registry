@@ -7,6 +7,7 @@ The directory of modules, themes and templates for [Sonara](https://github.com/O
 | **Modules** | Small web services that add features (recognition, music services, pages…) | [Open-Sonara/Sonara-Modules](https://github.com/Open-Sonara/Sonara-Modules) |
 | **Themes** | Color palettes for dark and light mode, a corner radius and a font. Data only: no stylesheets or scripts | [Open-Sonara/Sonara-Themes](https://github.com/Open-Sonara/Sonara-Themes) |
 | **Templates** | Reusable configurations: workspace layouts, smart playlists, Now Playing widgets, folder naming, Inbox rules | [`templates/`](templates) in this repository |
+| **Workflow templates** | Sonara Flow workflows to start from (template kind `workflow`) | [Open-Sonara/Sonara-Templates](https://github.com/Open-Sonara/Sonara-Templates), copied into [`templates/flow-*`](templates) here |
 
 ## Using it in Sonara
 
@@ -30,13 +31,15 @@ Open a pull request that adds **one file**, `entries/<your id>.json`. Don't edit
 
 **Every entry:**
 - a reverse-DNS `id` you control (`community.<you>.<name>`, `com.example.<name>`…);
-- `type`: `module`, `theme` or `template` (templates also need `kind`: `layout`, `smart_playlist`, `widget`, `organization` or `inbox_rules`);
+- `type`: `module`, `theme` or `template` (templates also need `kind`: `layout`, `smart_playlist`, `widget`, `organization`, `inbox_rules` or `workflow`);
 - a public source `repository` and an SPDX `license`;
 - releases whose manifest is published at a stable `https://` address, with its SHA-256 checksum (`sha256sum`), and whose `id` and `version` match the entry.
 
 **Modules** additionally: the manifest passes `POST /api/v1/modules/validate`; images are published (`image`, `image_digest`); the module asks only for the permissions it uses and explains them; it runs as a non-root user and never needs the Docker socket or host paths. See [MODULES.md](https://github.com/Open-Sonara/Sonara-Docs/blob/main/MODULES.md).
 
 **Themes** additionally: the theme passes Sonara's contrast checks (`POST /api/v1/themes/check`, or `python scripts/build_themes.py --check` from [Sonara-Themes](https://github.com/Open-Sonara/Sonara-Themes)); images are https with checksums. See [THEMES.md](https://github.com/Open-Sonara/Sonara-Docs/blob/main/THEMES.md).
+
+**Workflow templates** additionally: the release's `template.json` has `kind: "workflow"` and a Sonara Flow workflow file as its `content` (export one from Sonara: the workflow's menu → Export), with the same `version`; optional `tags`. The entry may repeat the file's `requires` (`{ permissions, modules }`) and use `categories` as tags, so people see what it needs before they use it. The workflow must not carry secrets or ids from your server (Sonara's export removes them). `python scripts/check_registry.py --workflow FILE` checks a workflow file's format and graph; `uv run python -m sonara.services.flow.portable FILE` in a Sonara checkout also checks its node types and settings. Sonara imports a workflow template switched off, with a review, and turns off its "permanently delete"-style options. See [FLOW.md](https://github.com/Open-Sonara/Sonara-Docs/blob/main/FLOW.md).
 
 **Before you open the pull request,** run `python scripts/build_registry.py` (it stops on problems such as a duplicate id or an official field) and `python scripts/check_registry.py --fetch` (it downloads and checks every release). Commit only your `entries/` file, not the rebuilt `registry.json`.
 
@@ -71,6 +74,7 @@ A minimal community entry:
 
 - Official modules: `python scripts/build_registry.py --key <key> --export ../Sonara-Registry/official` in Sonara-Modules. Official themes: `python scripts/build_themes.py --key <key> --export ../Sonara-Registry/official` in Sonara-Themes.
 - Official templates: edit `templates/<name>/template.json`, bump `version`, then `python scripts/build_registry.py --release-template <name> --key <key>`.
+- Official workflow templates live in [Open-Sonara/Sonara-Templates](https://github.com/Open-Sonara/Sonara-Templates). With a checkout next to this one, `python scripts/build_registry.py --workflows ../Sonara-Templates --key <key>` copies every template its `templates.json` lists into `templates/flow-<name>/` (the workflow file becomes the template's `content`; its `tags`, and the file's `requires`, go into the entry), freezes a release for each new `version` (a changed file whose version wasn't bumped stops the build), then signs the entries and the index. Sonara downloads them from this repository, checksummed and signed, like the other official templates. Without `--key` nothing new is signed and official entries are left as they were.
 - Build and sign the index: `python scripts/build_registry.py --key <key>`. `--check` fails when `registry.json` is out of date or its signature doesn't match.
 - [`community.json`](community.json) repeats the community modules in the older format (registry_version 1) for servers configured with `SONARA_COMMUNITY_MODULES_URL`.
 

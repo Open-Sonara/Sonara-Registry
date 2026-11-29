@@ -1,0 +1,98 @@
+{
+  "id": "io.github.open-sonara.flow.low-disk-space",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Pause downloads when disk space runs low",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When a storage location falls below its low-space threshold, pause the acquisition queue and alert the administrators. Resume it from Downloads once there's room again.",
+  "minimum_sonara_version": "1.2.0",
+  "tags": [
+    "system",
+    "storage",
+    "acquisition"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Pause downloads when disk space runs low",
+    "description": "When a storage location falls below its low-space threshold, pause the acquisition queue and alert the administrators. Resume it from Downloads once there's room again.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.2.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "low",
+          "type": "trigger.storage.threshold_reached",
+          "label": "Storage running low",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "pause",
+          "type": "action.acquisition.pause_queue",
+          "label": "Pause downloads",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "alert",
+          "type": "action.notify.admin_alert",
+          "label": "Alert administrators",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "title": "Disk space is low: {{trigger.location}}",
+            "body": "{{trigger.free_percent}} % free ({{trigger.free_bytes}} bytes). Downloads are paused until you resume them.",
+            "severity": "critical"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "low",
+          "source_port": "out",
+          "target": "pause",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "pause",
+          "source_port": "out",
+          "target": "alert",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "acquisition.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

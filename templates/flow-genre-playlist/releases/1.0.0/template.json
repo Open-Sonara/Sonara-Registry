@@ -1,0 +1,128 @@
+{
+  "id": "io.github.open-sonara.flow.genre-playlist",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Add new tracks of a genre to a playlist",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When a track is imported and has one of your genres or moods, add it to a playlist you choose.",
+  "minimum_sonara_version": "1.2.0",
+  "tags": [
+    "playlists",
+    "library"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Add new tracks of a genre to a playlist",
+    "description": "When a track is imported and has one of your genres or moods, add it to a playlist you choose.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.2.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "imported",
+          "type": "trigger.track.imported",
+          "label": "Track imported",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "match",
+          "type": "logic.if",
+          "label": "Genre or mood matches?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "any": [
+                {
+                  "field": "track.genre",
+                  "op": "contains",
+                  "value": "{{vars.genre}}"
+                },
+                {
+                  "field": "track.mood",
+                  "op": "contains",
+                  "value": "{{vars.mood}}"
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "add",
+          "type": "action.playlist.add_track",
+          "label": "Add to the playlist",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "playlist_id": null
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "imported",
+          "source_port": "out",
+          "target": "match",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "match",
+          "source_port": "true",
+          "target": "add",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [],
+      "variables": [
+        {
+          "name": "genre",
+          "type": "text",
+          "value": "Electronic",
+          "description": "The genre to collect (matched without case)."
+        },
+        {
+          "name": "mood",
+          "type": "text",
+          "value": "Energetic",
+          "description": "Or a mood to collect."
+        }
+      ]
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "playlists.create"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "add",
+        "field": "playlist_id"
+      }
+    ]
+  }
+}

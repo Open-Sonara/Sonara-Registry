@@ -1,0 +1,181 @@
+{
+  "id": "io.github.open-sonara.flow.discoveries-from-likes",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Discoveries from your likes",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Each time you like a track, add five tracks like it from the library (the picks of track radio, tuned to your taste) to your “Discoveries” playlist, which is created the first time.",
+  "minimum_sonara_version": "1.2.0",
+  "tags": [
+    "discovery",
+    "playlists",
+    "listening"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Discoveries from your likes",
+    "description": "Each time you like a track, add five tracks like it from the library (the picks of track radio, tuned to your taste) to your “Discoveries” playlist, which is created the first time.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.2.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "liked",
+          "type": "trigger.track.liked",
+          "label": "Track liked",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "similar",
+          "type": "action.discover.similar_tracks",
+          "label": "Similar tracks",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "source": "library",
+            "limit": 5
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "found",
+          "type": "logic.if",
+          "label": "Found some?",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "all": [
+                {
+                  "field": "expr:nodes.similar.count",
+                  "op": "gt",
+                  "value": 0
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "playlist",
+          "type": "action.playlist.create",
+          "label": "Your Discoveries playlist",
+          "position": {
+            "x": 900,
+            "y": 0
+          },
+          "config": {
+            "name": "{{vars.playlist}}",
+            "reuse": true
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "each",
+          "type": "logic.foreach",
+          "label": "Each similar track",
+          "position": {
+            "x": 1200,
+            "y": 0
+          },
+          "config": {
+            "items": "{{nodes.similar.items}}",
+            "max_concurrency": 1
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "add",
+          "type": "action.playlist.add_track",
+          "label": "Add it",
+          "position": {
+            "x": 1500,
+            "y": 0
+          },
+          "config": {
+            "playlist_id": "{{nodes.playlist.playlist_id}}",
+            "track_id": "{{item.track_id}}"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "liked",
+          "source_port": "out",
+          "target": "similar",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "similar",
+          "source_port": "out",
+          "target": "found",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "found",
+          "source_port": "true",
+          "target": "playlist",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "playlist",
+          "source_port": "out",
+          "target": "each",
+          "target_port": "in"
+        },
+        {
+          "id": "e5",
+          "source": "each",
+          "source_port": "item",
+          "target": "add",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [],
+      "variables": [
+        {
+          "name": "playlist",
+          "type": "text",
+          "value": "Discoveries",
+          "description": "The playlist that collects the discoveries."
+        }
+      ]
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "library.stream",
+        "playlists.create"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

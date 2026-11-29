@@ -1,0 +1,141 @@
+{
+  "id": "io.github.open-sonara.flow.skipped-tracks-review",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Review tracks you keep skipping",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When you skip a track for the third time, recommend it less and put it in a playlist to review later.",
+  "minimum_sonara_version": "1.2.0",
+  "tags": [
+    "listening",
+    "recommendations",
+    "playlists"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Review tracks you keep skipping",
+    "description": "When you skip a track for the third time, recommend it less and put it in a playlist to review later.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.2.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "skipped",
+          "type": "trigger.playback.skipped",
+          "label": "Track skipped",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "often",
+          "type": "logic.if",
+          "label": "Skipped often?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "all": [
+                {
+                  "field": "listening.skip_count",
+                  "op": "gte",
+                  "value": "{{vars.skips}}"
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "less",
+          "type": "action.system.discovery_feedback",
+          "label": "Recommend it less",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "subject": "track",
+            "feedback": "less"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "review",
+          "type": "action.playlist.add_track",
+          "label": "Add to “To review”",
+          "position": {
+            "x": 900,
+            "y": 0
+          },
+          "config": {
+            "playlist_id": null
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "skipped",
+          "source_port": "out",
+          "target": "often",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "often",
+          "source_port": "true",
+          "target": "less",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "less",
+          "source_port": "out",
+          "target": "review",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [],
+      "variables": [
+        {
+          "name": "skips",
+          "type": "number",
+          "value": 3,
+          "description": "Skips before it counts as unwanted."
+        }
+      ]
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "library.stream",
+        "playlists.create"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "review",
+        "field": "playlist_id"
+      }
+    ]
+  }
+}
