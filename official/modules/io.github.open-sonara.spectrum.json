@@ -20,8 +20,9 @@
       "manifest_sha256": "12748df33a3f0f72f787d2b1d06409ebf99ab32c065da82b738c5c58cf523560",
       "sonara_api_version": "1",
       "minimum_sonara_version": "1.0.0",
+      "runtime": "static",
       "manifest_signature": "sVj8F4FPQbMqcT+ofDHWgcMEolG+ULQBkSohCFGWkkf5DBslK0rXvhA0Y2iyp/CuMRzAmSmpmovhcxZdEjtVDw=="
     }
   ],
-  "official_signature": "ffmkaRsdSA02lyznCp2x6xfuVM6VACpzLsyeWhPfAW33S1r8TiniTRiliZdPkpTqpMl9yO4kEimMdZ15xDKZBg=="
+  "official_signature": "FHBRx5ioTWgGz++id0fN31A7M7EH1vy7q0ZoOWlc+JKO8mCdL0R3zoDGXym4rALPO7/qAOi11bUEScQZF3p/AQ=="
 }

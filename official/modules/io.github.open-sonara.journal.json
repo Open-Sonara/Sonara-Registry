@@ -21,8 +21,9 @@
       "manifest_sha256": "5c3adaf69844f9e805740cd1659f7aa444c03d65ada4f420d435e7268f93853d",
       "sonara_api_version": "1",
       "minimum_sonara_version": "1.0.0",
+      "runtime": "container",
       "manifest_signature": "m15IJqDciprfbE+BouFTdCD7r1csgRjUc2dieO9vg7JXPY1qT82OusUrAsyPoAXJ4n/arahhPcMqdxIqctEqDg=="
     }
   ],
-  "official_signature": "1myZowZHYNHcYtVm6cvgdixaTmwMDmVHqyx76gD/lf16WTJoei8Jr/3qrLyH/3Dyn39hp2gFdioMf2T2kSwlDQ=="
+  "official_signature": "PyiqbhDB0WK5hwb/ojRQfd1jv7QSKq7l5Z4lVQnQibWwu9N0xL0uu+XOgZbxZv9Jx4AbjDpjLQPHwgWPcEZ1DQ=="
 }
