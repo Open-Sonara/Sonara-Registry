@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.skipped-tracks-review",
+  "name": "Review tracks you keep skipping",
+  "description": "When you skip a track for the third time, recommend it less and put it in a playlist to review later.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/skipped-tracks-review.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-skipped-tracks-review/releases/1.0.0/template.json",
+      "manifest_sha256": "0dd41d3bd1616b27f05587aa23a51ff962366c7a7a8e8c6ef9b6e92828f56a93",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.2.0",
+      "manifest_signature": "3Z6uPo4ZsbJvYvRrPgf4u/FLDJJcdAWG1LX1y0HMO0hCSDNc4XdNGAwOOeuTiyjiLkHdyz+wZrH7+fZvxBzUCw=="
+    }
+  ],
+  "categories": [
+    "listening",
+    "recommendations",
+    "playlists"
+  ],
+  "requires": {
+    "permissions": [
+      "library.stream",
+      "playlists.create"
+    ],
+    "modules": []
+  },
+  "official_signature": "Yfght94Bbb0FcYKWmlcGXlmlBtRU0oR5sMLV5cclB2WsKOPROfI0V0ihITv/NFr/hI8hgF6B8tzJg1u9+r62DQ=="
+}

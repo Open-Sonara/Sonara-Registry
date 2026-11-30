@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.music-video-on-like",
+  "name": "Find the music video of tracks you like",
+  "description": "When you like a track that has no music video yet, search for its official video (suggestions wait in Videos → Review) and, if you approve, download the best match from an authorized source.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/music-video-on-like.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-music-video-on-like/releases/1.0.0/template.json",
+      "manifest_sha256": "aea8cdb50fd724068cdcf401612195cb4335188d59eea111e894ad2ccb5874c0",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.2.0",
+      "manifest_signature": "i6MdBmWc6FjIT0uU+yW1pevmnkHfO3VVxLWSmYsuStEM00kcy9CSeEWrM7EmPFGq1WdlzAWU2RpBGc9AnZunAA=="
+    }
+  ],
+  "categories": [
+    "videos",
+    "discovery",
+    "acquisition"
+  ],
+  "requires": {
+    "permissions": [
+      "acquisition.request",
+      "metadata.edit"
+    ],
+    "modules": []
+  },
+  "official_signature": "8s/NAtrYJjLfGkf1OXdcgNRPRNbPswePc13x9kCJk8Ko466zCvwbN6id9YZtsgQGmoDlKrgNO7swlNzN+WxTAA=="
+}

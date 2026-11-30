@@ -1,0 +1,39 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.organize-new-music",
+  "name": "Organize new music",
+  "description": "When a track arrives through the Inbox or a download: identify the recording, fill in its details from the metadata providers, and file it into the library's folder layout. Possible duplicates go to manual review instead of being filed.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/organize-new-music.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-organize-new-music/releases/1.0.0/template.json",
+      "manifest_sha256": "6471f558f7fd3e45520b1ed6423aba83bda06b22262cce302a509510d4f25dd6",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.2.0",
+      "manifest_signature": "Emzs1T+LtKwnKTcM3BER/f6TQMlZU0OIwdDBg8mMEyics9dpkdiOg7knoV02OmOyD0SawQArj+jP9dePf4cAAg=="
+    }
+  ],
+  "categories": [
+    "library",
+    "organization",
+    "inbox"
+  ],
+  "requires": {
+    "permissions": [
+      "library.manage",
+      "library.view",
+      "metadata.edit"
+    ],
+    "modules": []
+  },
+  "official_signature": "HKGs5tKV3vMzwBzwaxLkE8yEQ+q2ZwkkXIQHrLK5HHaWqcKdXbNK2Wp0XnSBv4mnpn2tsL2RptdcydHwTyg0Cg=="
+}

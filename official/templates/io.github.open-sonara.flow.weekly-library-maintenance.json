@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.weekly-library-maintenance",
+  "name": "Weekly library maintenance",
+  "description": "Every Sunday night: scan the libraries, check for missing and unreadable files, and send the administrators a library report. Problems also raise an alert.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/weekly-library-maintenance.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-weekly-library-maintenance/releases/1.0.0/template.json",
+      "manifest_sha256": "616aea6638d75e27657a9d39082b73ad077ad332198340152d75a2eb9a4c8698",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.2.0",
+      "manifest_signature": "CpR4stP/VZ1PUf6nJjKtPkda6vBdZ8Ev7A8wGgYeuFYac2Iyuq1DOK/FLWZMnhu3E4VmvBzRYEZ6gV1oKy+yBQ=="
+    }
+  ],
+  "categories": [
+    "system",
+    "maintenance",
+    "library"
+  ],
+  "requires": {
+    "permissions": [
+      "library.scan",
+      "system.view"
+    ],
+    "modules": []
+  },
+  "official_signature": "mDMeuQV54liGoY1wMGTHWXbZKF1E9bDSdH96FEmFj9iHrwH1RneePLL0vTuCH3yDZRYgnKq0ItaJHwx56bAaAQ=="
+}

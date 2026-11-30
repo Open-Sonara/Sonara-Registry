@@ -1,0 +1,36 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.genre-playlist",
+  "name": "Add new tracks of a genre to a playlist",
+  "description": "When a track is imported and has one of your genres or moods, add it to a playlist you choose.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/genre-playlist.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-genre-playlist/releases/1.0.0/template.json",
+      "manifest_sha256": "d7292c5f271ad8ef1913afec0a4db563ddc51a3dcfe5a44122851d6d7e0db02a",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.2.0",
+      "manifest_signature": "fasEysVmh9bwYW6T4GsAc7QYDFNbpfOJqjKlrg8OgwabjKY1O9fc046LvZXZ91DVqeaAkqj8iKzgyyW/jB0MBA=="
+    }
+  ],
+  "categories": [
+    "playlists",
+    "library"
+  ],
+  "requires": {
+    "permissions": [
+      "playlists.create"
+    ],
+    "modules": []
+  },
+  "official_signature": "+/ar/zwOExi+pfoU0OnZtZR5N/P+dBDSlbSyHHxwq4aEi4FhNf5jQweaVWFmAAKaWjZKMBJLLCi/KIa+XcInAA=="
+}

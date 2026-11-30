@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.find-missing-originals",
+  "name": "Find missing originals",
+  "description": "When a cover, remix or nightcore version is imported and its original isn't in the library: search the enabled music services for the original and, after you approve, request it from an authorized source.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/find-missing-originals.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-find-missing-originals/releases/1.0.0/template.json",
+      "manifest_sha256": "2008f2235f87de76125d4e7429ea3ec7bdbe9eac21f7529b6fe831f8fda390f0",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.2.0",
+      "manifest_signature": "uHRxfLxT+ZXe0ejudren5PdChIDWn01RTICG2KlL9VVnA/SmljF1LijfegwFRmCul+Lx2zX5Xs1nJ3fvkGUrCA=="
+    }
+  ],
+  "categories": [
+    "discovery",
+    "acquisition",
+    "versions"
+  ],
+  "requires": {
+    "permissions": [
+      "acquisition.request",
+      "library.stream"
+    ],
+    "modules": []
+  },
+  "official_signature": "3Gga1Yk7gdO79jgkMVMG0iGHPVo8km2qFBtcSUIrgFtds/RuoNPw7zikoiynJibVujWopQUJjFOMoEjNucAQAA=="
+}

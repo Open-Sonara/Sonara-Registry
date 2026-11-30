@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.discoveries-from-likes",
+  "name": "Discoveries from your likes",
+  "description": "Each time you like a track, add five tracks like it from the library (the picks of track radio, tuned to your taste) to your “Discoveries” playlist, which is created the first time.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/discoveries-from-likes.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-discoveries-from-likes/releases/1.0.0/template.json",
+      "manifest_sha256": "32d148065dc39e130b6b2e6598623f4bb43c1be9b8f269107c4a9f1ddcd81a9d",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.2.0",
+      "manifest_signature": "1BpMsP2DeUcaA8JmnqwLb2dKDIQCF+K1hfCPJny69nzio3wrq+5VuE/vNe911Ng8TFztuA3IIo2yuDnTe/G7Ag=="
+    }
+  ],
+  "categories": [
+    "discovery",
+    "playlists",
+    "listening"
+  ],
+  "requires": {
+    "permissions": [
+      "library.stream",
+      "playlists.create"
+    ],
+    "modules": []
+  },
+  "official_signature": "Xt+jA1pzvhxjJaAHH15s8BVZzjVQz29xzbTeoozO1hkDiS/3GqJXi1dAeWmKU3fAbFjFrFMAvnvMylKy7bf8Ag=="
+}

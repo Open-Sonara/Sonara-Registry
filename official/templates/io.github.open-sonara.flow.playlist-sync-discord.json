@@ -1,0 +1,35 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.playlist-sync-discord",
+  "name": "Discord summary after a playlist sync",
+  "description": "When a monitored playlist finishes synchronizing, post a summary to a Discord webhook you set up in Settings → Notifications.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/playlist-sync-discord.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-playlist-sync-discord/releases/1.0.0/template.json",
+      "manifest_sha256": "5c8639db304d9e1578dedf53839be2328e91217b021f86a2ee31e0550e04e4d9",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.2.0",
+      "manifest_signature": "6GPQyA8Ko6khdy3sdPhSzKpwQHzkXiVZfPKKX+D1/KVfVBIXceXuvCn/bnwy0YBsBeS7gmCD8w7hDML/bXneCQ=="
+    }
+  ],
+  "categories": [
+    "notifications",
+    "discord",
+    "subscriptions"
+  ],
+  "requires": {
+    "permissions": [],
+    "modules": []
+  },
+  "official_signature": "UP1lxjYThZ/Z+rkLiSIJ/GsbySBsAIdYh5tA4kZ28z5/LmLTg6IRR1mtLOe2eXN7e8S+Ih795VapuEPsefeUCQ=="
+}

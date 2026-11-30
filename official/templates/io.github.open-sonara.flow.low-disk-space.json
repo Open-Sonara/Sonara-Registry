@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.low-disk-space",
+  "name": "Pause downloads when disk space runs low",
+  "description": "When a storage location falls below its low-space threshold, pause the acquisition queue and alert the administrators. Resume it from Downloads once there's room again.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/low-disk-space.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-low-disk-space/releases/1.0.0/template.json",
+      "manifest_sha256": "03363e4cbca1349a64e270c58d0319f7bd178d5983b58ace405aaf9557e33b4f",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.2.0",
+      "manifest_signature": "H4gjJ/VxTBlrYz67kYIU/iAbL8o9E0O2ocOZPE8yeClgoVNd9uYOMBUy5Fh8CtbB4HXd16uBqIvGNLsnbP+IAg=="
+    }
+  ],
+  "categories": [
+    "system",
+    "storage",
+    "acquisition"
+  ],
+  "requires": {
+    "permissions": [
+      "acquisition.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "7BC3+rbaKbRgxNqDlVdWejrgThfjk9A09gJ5uzNJVKdSJdFisY6MxA7H6bwCze0jn5KM63MftF2dxSpMAV8ODw=="
+}
