@@ -20,7 +20,8 @@ Where entries come from:
   never official.
 
 The index is signed into ``registry.json.sig`` (the same official key, ``registry.pub``). ``community.json`` repeats
-the community modules in the older registry_version 1 format for servers that still read it. Signing needs the
+the community modules in the older registry_version 1 format for servers that still read it (Sonara's default
+community directory), signed into ``community.json.sig`` with the same key. Signing needs the
 ``cryptography`` package; everything else uses the standard library.
 """
 
@@ -263,6 +264,7 @@ def main(argv: list[str] | None = None) -> int:
     if problems:
         return 1
     target, sig, old = ROOT / "registry.json", ROOT / "registry.json.sig", ROOT / "community.json"
+    old_sig = ROOT / "community.json.sig"
     if args.check:
         if not target.exists() or target.read_bytes() != built or not old.exists() or old.read_bytes() != legacy:
             print("registry.json is out of date: run python scripts/build_registry.py --key …", file=sys.stderr)
@@ -270,6 +272,11 @@ def main(argv: list[str] | None = None) -> int:
         pub = load_public_key()
         if pub is not None and (not sig.exists() or not verify(pub, built, sig.read_text(encoding="ascii").strip())):
             print("registry.json.sig doesn't match registry.json and registry.pub", file=sys.stderr)
+            return 1
+        if pub is not None and (
+            not old_sig.exists() or not verify(pub, legacy, old_sig.read_text(encoding="ascii").strip())
+        ):
+            print("community.json.sig doesn't match community.json and registry.pub", file=sys.stderr)
             return 1
         print("registry.json is current and signed")
         return 0
@@ -280,6 +287,8 @@ def main(argv: list[str] | None = None) -> int:
     if key is not None:
         sig.write_text(base64.b64encode(key.sign(built)).decode() + chr(10), encoding="ascii")
         print("wrote registry.json.sig")
+        old_sig.write_text(base64.b64encode(key.sign(legacy)).decode() + chr(10), encoding="ascii")
+        print("wrote community.json.sig")
     return 0
 
 

@@ -76,7 +76,7 @@ A minimal community entry:
 - Official templates: edit `templates/<name>/template.json`, bump `version`, then `python scripts/build_registry.py --release-template <name> --key <key>`.
 - Official workflow templates live in [Open-Sonara/Sonara-Templates](https://github.com/Open-Sonara/Sonara-Templates). With a checkout next to this one, `python scripts/build_registry.py --workflows ../Sonara-Templates --key <key>` copies every template its `templates.json` lists into `templates/flow-<name>/` (the workflow file becomes the template's `content`; its `tags`, and the file's `requires`, go into the entry), freezes a release for each new `version` (a changed file whose version wasn't bumped stops the build), then signs the entries and the index. Sonara downloads them from this repository, checksummed and signed, like the other official templates. Without `--key` nothing new is signed and official entries are left as they were.
 - Build and sign the index: `python scripts/build_registry.py --key <key>`. `--check` fails when `registry.json` is out of date or its signature doesn't match.
-- [`community.json`](community.json) repeats the community modules in the older format (registry_version 1) for servers configured with `SONARA_COMMUNITY_MODULES_URL`.
+- [`community.json`](community.json) repeats the community modules in the older format (registry_version 1) for Sonara's community directory (one of Sonara's default directories, or set with `SONARA_COMMUNITY_MODULES_URL`), signed into `community.json.sig` with the official key.
 
 ## License
 
