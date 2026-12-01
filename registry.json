@@ -508,6 +508,44 @@
     {
       "type": "template",
       "kind": "workflow",
+      "id": "io.github.open-sonara.flow.originals-of-nightcore",
+      "name": "Find the originals of new nightcore edits",
+      "description": "When a nightcore, sped up or slowed edit arrives and its original isn't in the library, search the music services for the original and tell me what was found. Nothing is downloaded: queue the acquisition yourself, or add a Queue authorized acquisition step after the check.",
+      "author": "",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/originals-of-nightcore.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-originals-of-nightcore/releases/1.0.0/template.json",
+          "manifest_sha256": "87165c8a85539ffe49b88eb8c34965f9c1063249b681196ef236074f907d7a40",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.5.0",
+          "manifest_signature": "HYHO8/RVzU/DHle7XfObm0HhbjPArI5nU7dA5rc0CVnUzk0c4dAROq4FhQQcFc1lQIujCy7TK6xIcgtDMUqnDQ=="
+        }
+      ],
+      "categories": [
+        "system",
+        "versions",
+        "discovery",
+        "acquisition"
+      ],
+      "requires": {
+        "permissions": [
+          "library.stream"
+        ],
+        "modules": []
+      },
+      "official_signature": "e0bcHHMaji/f9o7Z4Npn/IPnAdHG3E/G58rIKjUEKaOXYnBSunkkpnbS2cPYmbbp1VIbGEQxLAj+gTNV/zqJDw=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
       "id": "io.github.open-sonara.flow.playlist-sync-discord",
       "name": "Discord summary after a playlist sync",
       "description": "When a monitored playlist finishes synchronizing, post a summary to a Discord webhook you set up in Settings → Notifications.",
@@ -539,6 +577,43 @@
         "modules": []
       },
       "official_signature": "UP1lxjYThZ/Z+rkLiSIJ/GsbySBsAIdYh5tA4kZ28z5/LmLTg6IRR1mtLOe2eXN7e8S+Ih795VapuEPsefeUCQ=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.review-uncertain-links",
+      "name": "Send uncertain automatic links for review",
+      "description": "When detection confirms a link between recordings on its own but isn't very sure (below 85 %), send it back to the versions review queue so a person checks it. Links people made or confirmed are never touched.",
+      "author": "",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/review-uncertain-links.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-review-uncertain-links/releases/1.0.0/template.json",
+          "manifest_sha256": "0bd351ee483ebb27af9d761dd259a4763911629fa730d1eac44f1871c6be7456",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.5.0",
+          "manifest_signature": "KK5o1CdnwKi/DXGZZeBx/RgfkrRiaV1O2jljHif+6udNEXhREZJ2dM/HtJElFNjQVHXUS2dEHTnYy/U6mM/FAQ=="
+        }
+      ],
+      "categories": [
+        "system",
+        "versions",
+        "review"
+      ],
+      "requires": {
+        "permissions": [
+          "metadata.edit"
+        ],
+        "modules": []
+      },
+      "official_signature": "CNnXBKffa8MDVWyqVP1UMab4BiEi6+jQ5HqZTB2EPJ2/a7UkjTopgOcenWtuhiYkrJLqNd3lp44W6vmjP+MLAw=="
     },
     {
       "type": "template",

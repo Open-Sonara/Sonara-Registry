@@ -1,0 +1,153 @@
+{
+  "id": "io.github.open-sonara.flow.originals-of-nightcore",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Find the originals of new nightcore edits",
+  "version": "1.0.0",
+  "author": "",
+  "license": "AGPL-3.0-or-later",
+  "description": "When a nightcore, sped up or slowed edit arrives and its original isn't in the library, search the music services for the original and tell me what was found. Nothing is downloaded: queue the acquisition yourself, or add a Queue authorized acquisition step after the check.",
+  "minimum_sonara_version": "1.5.0",
+  "tags": [
+    "system",
+    "versions",
+    "discovery",
+    "acquisition"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Find the originals of new nightcore edits",
+    "description": "When a nightcore, sped up or slowed edit arrives and its original isn't in the library, search the music services for the original and tell me what was found. Nothing is downloaded: queue the acquisition yourself, or add a Queue authorized acquisition step after the check.",
+    "version": "1.0.0",
+    "author": null,
+    "min_sonara": "1.5.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "arrived",
+          "type": "trigger.track.alternative_imported",
+          "label": "An edit arrived",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "filter": {
+              "any": [
+                {
+                  "field": "track.version_types",
+                  "op": "contains",
+                  "value": "nightcore"
+                },
+                {
+                  "field": "track.version_types",
+                  "op": "contains",
+                  "value": "sped_up"
+                },
+                {
+                  "field": "track.version_types",
+                  "op": "contains",
+                  "value": "slowed"
+                },
+                {
+                  "field": "track.version_types",
+                  "op": "contains",
+                  "value": "slowed_reverb"
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "missing",
+          "type": "logic.if",
+          "label": "Original missing?",
+          "position": {
+            "x": 260,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "field": "track.original_exists",
+              "op": "eq",
+              "value": false
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "find",
+          "type": "action.discover.find_original",
+          "label": "Search for the original",
+          "position": {
+            "x": 520,
+            "y": 0
+          },
+          "config": {
+            "track_id": "{{trigger.track.id}}",
+            "search": true
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell",
+          "type": "action.notify.in_app",
+          "label": "Tell library managers",
+          "position": {
+            "x": 780,
+            "y": 0
+          },
+          "config": {
+            "title": "Original of {{trigger.track.title}}: {{nodes.find.count}} found",
+            "body": "{{nodes.find.title}} by {{nodes.find.artist}} ({{nodes.find.status}}). Open the track's Other Versions to acquire it from an authorized source.",
+            "recipient": "permission",
+            "permission": "library.manage"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "source": "arrived",
+          "source_port": "out",
+          "target": "missing",
+          "target_port": "in"
+        },
+        {
+          "id": "e1",
+          "source": "missing",
+          "source_port": "true",
+          "target": "find",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "find",
+          "source_port": "out",
+          "target": "tell",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "library.stream"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "io.github.open-sonara.flow.review-uncertain-links",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Send uncertain automatic links for review",
+  "version": "1.0.0",
+  "author": "",
+  "license": "AGPL-3.0-or-later",
+  "description": "When detection confirms a link between recordings on its own but isn't very sure (below 85 %), send it back to the versions review queue so a person checks it. Links people made or confirmed are never touched.",
+  "minimum_sonara_version": "1.5.0",
+  "tags": [
+    "system",
+    "versions",
+    "review"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Send uncertain automatic links for review",
+    "description": "When detection confirms a link between recordings on its own but isn't very sure (below 85 %), send it back to the versions review queue so a person checks it. Links people made or confirmed are never touched.",
+    "version": "1.0.0",
+    "author": null,
+    "min_sonara": "1.5.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "linked",
+          "type": "trigger.track.relationship_established",
+          "label": "Detection linked recordings",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "filter": {
+              "all": [
+                {
+                  "field": "expr:trigger.how",
+                  "op": "eq",
+                  "value": "automatic"
+                },
+                {
+                  "field": "expr:trigger.confidence",
+                  "op": "lt",
+                  "value": 0.85
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "review",
+          "type": "action.versions.create_review",
+          "label": "Back to review",
+          "position": {
+            "x": 260,
+            "y": 0
+          },
+          "config": {
+            "track_id": "{{trigger.track_id}}",
+            "what": "relationships",
+            "below": 85
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "source": "linked",
+          "source_port": "out",
+          "target": "review",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "metadata.edit"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}
