@@ -1,0 +1,105 @@
+{
+  "id": "io.github.open-sonara.flow.automatic-provider-failover",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Automatic Provider Failover",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When a storage provider stops answering, stream the copies on your backup location first and tell the administrators. Files stay in the library; nothing is marked missing. When the provider is back, run the \"Switch storage provider\" step with \"Stop preferring them\" (or a second workflow on \"Storage provider recovered\").",
+  "minimum_sonara_version": "1.6.0",
+  "tags": [
+    "storage",
+    "failover",
+    "cloud"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Automatic Provider Failover",
+    "description": "When a storage provider stops answering, stream the copies on your backup location first and tell the administrators. Files stay in the library; nothing is marked missing. When the provider is back, run the \"Switch storage provider\" step with \"Stop preferring them\" (or a second workflow on \"Storage provider recovered\").",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.6.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "down",
+          "type": "trigger.storage.provider_unavailable",
+          "label": "Storage provider unavailable",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "prefer",
+          "type": "action.storage.prefer_location",
+          "label": "Stream the backup copies first",
+          "position": {
+            "x": 280,
+            "y": 0
+          },
+          "config": {
+            "what": "all"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "alert",
+          "type": "action.notify.admin_alert",
+          "label": "Tell the administrators",
+          "position": {
+            "x": 560,
+            "y": 0
+          },
+          "config": {
+            "title": "{{trigger.location.name}} is unavailable",
+            "body": "Streaming now prefers the copies on the backup location. Error: {{trigger.error}}",
+            "severity": "critical"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "down",
+          "source_port": "out",
+          "target": "prefer",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "prefer",
+          "source_port": "out",
+          "target": "alert",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "storage.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "prefer",
+        "field": "location_id"
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.cloud-hosted-favorites",
+  "name": "Cloud-hosted Favorites",
+  "description": "When someone likes a track that has no copy in the cloud yet, copy it to your cloud location as a read replica, so favorites play from anywhere and survive a failure at home. The copy is verified; the original stays where it is.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/cloud-hosted-favorites.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-cloud-hosted-favorites/releases/1.0.0/template.json",
+      "manifest_sha256": "d4296c77440a2d231c1fd20ff5aa218abaf93c10a6b13451017ea3d9fb062116",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.6.0",
+      "manifest_signature": "mSLxdReC6AcwwxiB4tquu4cA9Z8RHHGluytwt9/7Wgp/BHNxQZ0TXCzWZum7u6UJv9ZfMfSYkER/h6oQIbeuBQ=="
+    }
+  ],
+  "categories": [
+    "storage",
+    "cloud",
+    "favorites"
+  ],
+  "requires": {
+    "permissions": [
+      "storage.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "Pg0B+X7X96h6+in5k/uv4KBeCKGPef22eIZkDhE4ih/wALFK7c8eS99u9agOXMIvojTl1OxSo/TTz9cMqQOfDQ=="
+}

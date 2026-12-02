@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.cache-frequently-played",
+  "name": "Cache Frequently Played Music",
+  "description": "When a remote track finishes playing and it has been played at least 10 times on this server, keep it in the local cache, so it plays without another download and during an outage of its provider. Tracks whose files are on this server already are left as they are.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/cache-frequently-played.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-cache-frequently-played/releases/1.0.0/template.json",
+      "manifest_sha256": "d1dd2458dac7573fc42ff5a41dfcaada95918da60f70966d5c64b0995f52d765",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.6.0",
+      "manifest_signature": "s+BtPndu1cenIjw43sCvaUvbjRGTmX2qB/W46QFaDcS7ua4UdXmXX+s15rcTXrS1iQec/ZNGK2qHtx+ZfeX3Bg=="
+    }
+  ],
+  "categories": [
+    "storage",
+    "cache",
+    "listening"
+  ],
+  "requires": {
+    "permissions": [
+      "storage.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "P1Nc7zzO0x3AUIp6u0Qsk0AOWfj8v7XHU4K7ItaTE4DBz4w0Ji/G94bWth0UPbeFc3ZkaSmgOufB8b72fRHgBw=="
+}

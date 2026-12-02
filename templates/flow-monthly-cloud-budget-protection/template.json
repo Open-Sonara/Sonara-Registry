@@ -1,0 +1,155 @@
+{
+  "id": "io.github.open-sonara.flow.monthly-cloud-budget-protection",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Monthly Cloud Budget Protection",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Warn the administrators as the estimated cloud cost approaches the monthly budget; at 100 % pause every kind of background transfer until the next billing period (they continue by themselves then). Playback isn't paused. The amounts are Sonara's estimates, not the provider's bill.",
+  "minimum_sonara_version": "1.6.0",
+  "tags": [
+    "storage",
+    "budget",
+    "costs"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Monthly Cloud Budget Protection",
+    "description": "Warn the administrators as the estimated cloud cost approaches the monthly budget; at 100 % pause every kind of background transfer until the next billing period (they continue by themselves then). Playback isn't paused. The amounts are Sonara's estimates, not the provider's bill.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.6.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "budget",
+          "type": "trigger.storage.budget_threshold_reached",
+          "label": "Estimated budget threshold reached",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "filter": {
+              "field": "expr:trigger.scope",
+              "op": "eq",
+              "value": "installation"
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "full",
+          "type": "logic.if",
+          "label": "Budget used up",
+          "position": {
+            "x": 280,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "field": "expr:trigger.percent",
+              "op": "gte",
+              "value": 100
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "pause",
+          "type": "action.storage.pause_background",
+          "label": "Pause background transfers",
+          "position": {
+            "x": 560,
+            "y": -100
+          },
+          "config": {
+            "until": "billing_period",
+            "reason": "the monthly cloud budget is used up"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "stop_alert",
+          "type": "action.notify.admin_alert",
+          "label": "Budget used up",
+          "position": {
+            "x": 840,
+            "y": -100
+          },
+          "config": {
+            "title": "Cloud budget used up: background transfers paused",
+            "body": "Estimated {{trigger.estimated_cost}} {{trigger.currency}} of {{trigger.allowance}}. Background transfers wait for the next billing period. This is an estimate, not the provider's bill.",
+            "severity": "critical"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "warn",
+          "type": "action.notify.admin_alert",
+          "label": "Budget warning",
+          "position": {
+            "x": 560,
+            "y": 100
+          },
+          "config": {
+            "title": "Cloud budget at {{trigger.percent}} %",
+            "body": "Estimated {{trigger.estimated_cost}} {{trigger.currency}} of {{trigger.allowance}} this month. This is an estimate, not the provider's bill.",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "budget",
+          "source_port": "out",
+          "target": "full",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "full",
+          "source_port": "true",
+          "target": "pause",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "pause",
+          "source_port": "out",
+          "target": "stop_alert",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "full",
+          "source_port": "false",
+          "target": "warn",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "storage.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

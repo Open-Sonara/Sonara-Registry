@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.cloud-bandwidth-saver",
+  "name": "Cloud Bandwidth Saver",
+  "description": "When the installation's monthly cloud transfers reach 90 % of their allowance, stop the transfers that can wait: replication, migration and cache warming pause until the next billing period, and the cache stops prefetching. Playback isn't paused. The administrators are told.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/cloud-bandwidth-saver.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-cloud-bandwidth-saver/releases/1.0.0/template.json",
+      "manifest_sha256": "1c82e4fe28a9a672f8452e6a747a1096dfe62ae89cf4ba8845427034dbe99c91",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.6.0",
+      "manifest_signature": "WTnZcl7bbwK1BAvGeRi1MKwfa/mTDgM1MPW9DK9LstzlExzFyUp7VWTpWkqhyQMaWJC87I6cnnYjueljadRvCQ=="
+    }
+  ],
+  "categories": [
+    "storage",
+    "bandwidth",
+    "cloud"
+  ],
+  "requires": {
+    "permissions": [
+      "storage.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "hhovVTNONcraH7QCxY5PgL3+u8StYqWahTMwGgT2PIkyBm3ZreVTxv6zGKVnrw9J5ZLF+mle29q5cg+bzaP5CA=="
+}

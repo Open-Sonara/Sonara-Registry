@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.multi-user-bandwidth",
+  "name": "Multi-user Bandwidth Management",
+  "description": "When someone uses up their transfer allowance, switch them to Data saver quality so they keep listening with less bandwidth, and tell the administrators who it was and what the allowance did (local copies, lower quality and the other fallbacks set for allowances).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/multi-user-bandwidth.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-multi-user-bandwidth/releases/1.0.0/template.json",
+      "manifest_sha256": "d94a415ecdb3ef3ecfadddc994be97503f4b5189a574960ef9f32b4db1012ac8",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.6.0",
+      "manifest_signature": "iabCZsXp2vExBm1QMVPCJFmktp9DWGKyPjowl+5eyaSHPuRPoAnfhFixBIauRELRI2ZFVXx66a8enOyZB6PnAQ=="
+    }
+  ],
+  "categories": [
+    "storage",
+    "bandwidth",
+    "users"
+  ],
+  "requires": {
+    "permissions": [
+      "storage.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "59S5nSiOQUWhsuYXCUzbSBMG2LReorhhC/o/8kUavxednuhYDjjF79+ajEz1G57QN+DP588rm2uM57SqQoUQCA=="
+}

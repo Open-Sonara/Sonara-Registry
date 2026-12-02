@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.remote-opus-streaming",
+  "name": "Remote Opus Streaming",
+  "description": "When someone starts playing from outside the home network, switch their streaming quality to Standard, which the server encodes as Opus (Settings → Audio → Transcoding); back home it returns to Original. When the connection isn't known, nothing changes.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/remote-opus-streaming.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-remote-opus-streaming/releases/1.0.0/template.json",
+      "manifest_sha256": "edefddfef683712a21ea9415130fb829500f9d28c99b6e58a3796ade0404bcef",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.6.0",
+      "manifest_signature": "Hl8OighmwTeXBoOGb3DSrM+rd+w4tZb01+evzulWCU7xEEcCFAISNjT0lQL0+rNG3m8cPo6CNC4ES+xFpolgCg=="
+    }
+  ],
+  "categories": [
+    "storage",
+    "playback",
+    "bandwidth"
+  ],
+  "requires": {
+    "permissions": [
+      "storage.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "1w8+NXoF28QR3x523J1M/ObJHhB2yV77lyYm62xVPeD/Q5KvLWEZb1+QOO4HuDyIyxHLkfMkZTqhoye3Enr3Bg=="
+}

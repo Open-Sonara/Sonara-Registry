@@ -1,0 +1,150 @@
+{
+  "id": "io.github.open-sonara.flow.remote-opus-streaming",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Remote Opus Streaming",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When someone starts playing from outside the home network, switch their streaming quality to Standard, which the server encodes as Opus (Settings → Audio → Transcoding); back home it returns to Original. When the connection isn't known, nothing changes.",
+  "minimum_sonara_version": "1.6.0",
+  "tags": [
+    "storage",
+    "playback",
+    "bandwidth"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Remote Opus Streaming",
+    "description": "When someone starts playing from outside the home network, switch their streaming quality to Standard, which the server encodes as Opus (Settings → Audio → Transcoding); back home it returns to Original. When the connection isn't known, nothing changes.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.6.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "started",
+          "type": "trigger.playback.started",
+          "label": "Playback started",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "remote",
+          "type": "logic.if",
+          "label": "From outside the home network",
+          "position": {
+            "x": 280,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "field": "playback.connection",
+              "op": "eq",
+              "value": "remote"
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "opus",
+          "type": "action.storage.set_streaming_quality",
+          "label": "Standard quality (Opus)",
+          "position": {
+            "x": 560,
+            "y": -100
+          },
+          "config": {
+            "user_id": "{{trigger.user_id}}",
+            "quality": "standard"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "home",
+          "type": "logic.if",
+          "label": "On the home network",
+          "position": {
+            "x": 560,
+            "y": 100
+          },
+          "config": {
+            "condition": {
+              "field": "playback.connection",
+              "op": "eq",
+              "value": "local"
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "original",
+          "type": "action.storage.set_streaming_quality",
+          "label": "Original quality",
+          "position": {
+            "x": 840,
+            "y": 100
+          },
+          "config": {
+            "user_id": "{{trigger.user_id}}",
+            "quality": "original"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "started",
+          "source_port": "out",
+          "target": "remote",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "remote",
+          "source_port": "true",
+          "target": "opus",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "remote",
+          "source_port": "false",
+          "target": "home",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "home",
+          "source_port": "true",
+          "target": "original",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "storage.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

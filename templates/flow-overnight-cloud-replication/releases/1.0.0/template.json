@@ -1,0 +1,89 @@
+{
+  "id": "io.github.open-sonara.flow.overnight-cloud-replication",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Overnight Cloud Replication",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Every night at 01:00, copy everything in the library that isn't in the cloud yet (audio and music videos) to your cloud location. Files already there, or with the same content there, are skipped. Set a transfer window for replication (Settings → Storage → Background transfers) so a long first copy pauses in the morning and continues the next night.",
+  "minimum_sonara_version": "1.6.0",
+  "tags": [
+    "storage",
+    "cloud",
+    "replication",
+    "schedule"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Overnight Cloud Replication",
+    "description": "Every night at 01:00, copy everything in the library that isn't in the cloud yet (audio and music videos) to your cloud location. Files already there, or with the same content there, are skipped. Set a transfer window for replication (Settings → Storage → Background transfers) so a long first copy pauses in the morning and continues the next night.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.6.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "nightly",
+          "type": "trigger.schedule",
+          "label": "Every night at 01:00",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "daily",
+            "time": "01:00",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "replicate",
+          "type": "action.storage.replicate",
+          "label": "Copy the library to the cloud",
+          "position": {
+            "x": 280,
+            "y": 0
+          },
+          "config": {
+            "what": "all",
+            "role": "replica",
+            "media": "both"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "nightly",
+          "source_port": "out",
+          "target": "replicate",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "storage.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "replicate",
+        "field": "location_id"
+      }
+    ]
+  }
+}

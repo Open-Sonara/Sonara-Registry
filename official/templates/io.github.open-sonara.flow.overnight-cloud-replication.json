@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.overnight-cloud-replication",
+  "name": "Overnight Cloud Replication",
+  "description": "Every night at 01:00, copy everything in the library that isn't in the cloud yet (audio and music videos) to your cloud location. Files already there, or with the same content there, are skipped. Set a transfer window for replication (Settings → Storage → Background transfers) so a long first copy pauses in the morning and continues the next night.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/overnight-cloud-replication.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-overnight-cloud-replication/releases/1.0.0/template.json",
+      "manifest_sha256": "0f0b87bf58f6ec04bfdac5d12e274234e927f07ba09e77bc359377d2253e83ea",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.6.0",
+      "manifest_signature": "qS74A6wWmLW0VeK5TRmwNBhf3gwwxCr8vbeRKvRRUN/xN16RMYSbQtvNLZovcPszOGptCcMt9CRiDEFAUnYYBw=="
+    }
+  ],
+  "categories": [
+    "storage",
+    "cloud",
+    "replication",
+    "schedule"
+  ],
+  "requires": {
+    "permissions": [
+      "storage.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "Ykp2r4xD/BgMrys73DwCXaaDT7D1nSYakTbmhUL4Me0Zf05No9zsibFD1eWSvwRARXWXI/oYq+5J3LYeJneNBQ=="
+}

@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.hybrid-music-library",
+  "name": "Hybrid Music Library",
+  "description": "Keep the music at home and a verified copy in the cloud. When a recording is imported: check it's eligible (its file is present), skip it when an identical verified copy is already in the cloud, check the transfer allowance, make a streaming-optimized variant (turn that step on if you use variants), then upload, verify and register the copy on your cloud location. Remote clients then stream the cloud copy and local clients the original (network-aware routing). Files found by library scans follow the same path with an \"on import\" replication rule.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/hybrid-music-library.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-hybrid-music-library/releases/1.0.0/template.json",
+      "manifest_sha256": "8c9b6d42dc9bc85a3b6fd4f85bb98c04d7d588143473a067be41dc8c6b9c52f3",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.6.0",
+      "manifest_signature": "cPjsf4XV0GOWalN8BUPpcVFz8rfGVv71l01AnntubEWCvtRX2WS6Mhqu96KOrqH+9Pox9FpXrRP4GtRjVAJlCw=="
+    }
+  ],
+  "categories": [
+    "storage",
+    "cloud",
+    "replication",
+    "library"
+  ],
+  "requires": {
+    "permissions": [
+      "storage.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "yRLvGyKnp2LIlbg0ndRalxbkU4J9a5JPBt5FdairaFVArd/oGWqsOzEmOAYOz5GFwHZq7zFUQcJugNVwWMjBBA=="
+}

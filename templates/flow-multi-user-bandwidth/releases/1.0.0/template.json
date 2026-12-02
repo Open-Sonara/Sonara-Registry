@@ -1,0 +1,101 @@
+{
+  "id": "io.github.open-sonara.flow.multi-user-bandwidth",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Multi-user Bandwidth Management",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When someone uses up their transfer allowance, switch them to Data saver quality so they keep listening with less bandwidth, and tell the administrators who it was and what the allowance did (local copies, lower quality and the other fallbacks set for allowances).",
+  "minimum_sonara_version": "1.6.0",
+  "tags": [
+    "storage",
+    "bandwidth",
+    "users"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Multi-user Bandwidth Management",
+    "description": "When someone uses up their transfer allowance, switch them to Data saver quality so they keep listening with less bandwidth, and tell the administrators who it was and what the allowance did (local copies, lower quality and the other fallbacks set for allowances).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.6.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "exhausted",
+          "type": "trigger.storage.user_quota_exhausted",
+          "label": "User quota exhausted",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "saver",
+          "type": "action.storage.set_streaming_quality",
+          "label": "Data saver quality",
+          "position": {
+            "x": 280,
+            "y": 0
+          },
+          "config": {
+            "user_id": "{{trigger.user_id}}",
+            "quality": "data_saver"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "alert",
+          "type": "action.notify.admin_alert",
+          "label": "Tell the administrators",
+          "position": {
+            "x": 560,
+            "y": 0
+          },
+          "config": {
+            "title": "{{trigger.user.name}} used up their transfer allowance",
+            "body": "Per {{trigger.period}}: {{trigger.limit_bytes}} bytes. Their quality is now Data saver. Fallbacks: {{trigger.actions}}.",
+            "severity": "info"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "exhausted",
+          "source_port": "out",
+          "target": "saver",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "saver",
+          "source_port": "out",
+          "target": "alert",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "storage.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

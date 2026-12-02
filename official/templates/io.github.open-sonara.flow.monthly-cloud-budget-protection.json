@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.monthly-cloud-budget-protection",
+  "name": "Monthly Cloud Budget Protection",
+  "description": "Warn the administrators as the estimated cloud cost approaches the monthly budget; at 100 % pause every kind of background transfer until the next billing period (they continue by themselves then). Playback isn't paused. The amounts are Sonara's estimates, not the provider's bill.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/monthly-cloud-budget-protection.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-monthly-cloud-budget-protection/releases/1.0.0/template.json",
+      "manifest_sha256": "17f19919b024dc1c590dd6de68dee7a35cc2854a5a02f1f538e1e146588a4308",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.6.0",
+      "manifest_signature": "64oeZ7/NVHJiSVuNuRyOqtuPPt52cMgV2Os0OI/vzVqDA/Kwl054YPZDsi5bTb0jj7z+yaMt/u2ZE+1HEpd0BQ=="
+    }
+  ],
+  "categories": [
+    "storage",
+    "budget",
+    "costs"
+  ],
+  "requires": {
+    "permissions": [
+      "storage.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "4V+rljbblviL8oH6/3MBpXCBvH458a2yptRfEQnJf1Q2owQKmc9GOpqCpzf/zJtzXLwLQZvh4feQy4MuvOFABQ=="
+}

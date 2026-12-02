@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.automatic-provider-failover",
+  "name": "Automatic Provider Failover",
+  "description": "When a storage provider stops answering, stream the copies on your backup location first and tell the administrators. Files stay in the library; nothing is marked missing. When the provider is back, run the \"Switch storage provider\" step with \"Stop preferring them\" (or a second workflow on \"Storage provider recovered\").",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/automatic-provider-failover.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-automatic-provider-failover/releases/1.0.0/template.json",
+      "manifest_sha256": "e8148f6331e795f35e7daf6ea3306da471987792f56087d1fbebd3118a52180f",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.6.0",
+      "manifest_signature": "w4a64zgnoolMp7HRM9OqgNWYYXkVIRSKvNiKtYZKI4dunDSJ8DeC/TmAzdWUUYLI+cgBlmQrtEKUo3R99sxJAg=="
+    }
+  ],
+  "categories": [
+    "storage",
+    "failover",
+    "cloud"
+  ],
+  "requires": {
+    "permissions": [
+      "storage.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "hn41I7+yHCz84rg6kAXgufhCvoswi8fCyM0jKHqZ4ijeTRgVEDvOAJnjRhMOeP6pXX2v09HzZhyJRV+nqL1aDg=="
+}

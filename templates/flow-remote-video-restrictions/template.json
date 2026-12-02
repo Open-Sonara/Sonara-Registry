@@ -1,0 +1,121 @@
+{
+  "id": "io.github.open-sonara.flow.remote-video-restrictions",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Remote Video Restrictions",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Music videos use far more bandwidth than audio. When the day's cloud transfers reach 80 % of their allowance, suspend streaming from the cloud location that holds your music videos for 24 hours; audio keeps playing and nothing is removed. Keep videos on their own location (a routing rule for music videos) for this to apply to them only.",
+  "minimum_sonara_version": "1.6.0",
+  "tags": [
+    "storage",
+    "videos",
+    "bandwidth"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Remote Video Restrictions",
+    "description": "Music videos use far more bandwidth than audio. When the day's cloud transfers reach 80 % of their allowance, suspend streaming from the cloud location that holds your music videos for 24 hours; audio keeps playing and nothing is removed. Keep videos on their own location (a routing rule for music videos) for this to apply to them only.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.6.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "threshold",
+          "type": "trigger.storage.bandwidth_threshold_reached",
+          "label": "Daily transfers at 80 %",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "filter": {
+              "all": [
+                {
+                  "field": "expr:trigger.period",
+                  "op": "eq",
+                  "value": "day"
+                },
+                {
+                  "field": "expr:trigger.percent",
+                  "op": "gte",
+                  "value": 80
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "suspend",
+          "type": "action.storage.suspend_cloud_playback",
+          "label": "Suspend video streaming from the cloud",
+          "position": {
+            "x": 280,
+            "y": 0
+          },
+          "config": {
+            "hours": 24,
+            "reason": "daily transfer allowance at 80 %"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "alert",
+          "type": "action.notify.admin_alert",
+          "label": "Tell the administrators",
+          "position": {
+            "x": 560,
+            "y": 0
+          },
+          "config": {
+            "title": "Music videos paused for 24 hours",
+            "body": "Daily cloud transfers reached {{trigger.percent}} % of their allowance.",
+            "severity": "info"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "threshold",
+          "source_port": "out",
+          "target": "suspend",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "suspend",
+          "source_port": "out",
+          "target": "alert",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "storage.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "suspend",
+        "field": "location_id"
+      }
+    ]
+  }
+}

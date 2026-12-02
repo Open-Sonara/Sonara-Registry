@@ -1,0 +1,145 @@
+{
+  "id": "io.github.open-sonara.flow.cloud-bandwidth-saver",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Cloud Bandwidth Saver",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When the installation's monthly cloud transfers reach 90 % of their allowance, stop the transfers that can wait: replication, migration and cache warming pause until the next billing period, and the cache stops prefetching. Playback isn't paused. The administrators are told.",
+  "minimum_sonara_version": "1.6.0",
+  "tags": [
+    "storage",
+    "bandwidth",
+    "cloud"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Cloud Bandwidth Saver",
+    "description": "When the installation's monthly cloud transfers reach 90 % of their allowance, stop the transfers that can wait: replication, migration and cache warming pause until the next billing period, and the cache stops prefetching. Playback isn't paused. The administrators are told.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.6.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "threshold",
+          "type": "trigger.storage.bandwidth_threshold_reached",
+          "label": "Monthly transfers at 90 %",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "filter": {
+              "all": [
+                {
+                  "field": "expr:trigger.scope",
+                  "op": "eq",
+                  "value": "installation"
+                },
+                {
+                  "field": "expr:trigger.period",
+                  "op": "eq",
+                  "value": "month"
+                },
+                {
+                  "field": "expr:trigger.percent",
+                  "op": "gte",
+                  "value": 90
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "pause",
+          "type": "action.storage.pause_background",
+          "label": "Pause background transfers",
+          "position": {
+            "x": 280,
+            "y": 0
+          },
+          "config": {
+            "kinds": [
+              "replication",
+              "migration",
+              "cache_warming"
+            ],
+            "until": "billing_period",
+            "reason": "90 % of the monthly transfer allowance"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "prefetch",
+          "type": "action.storage.disable_prefetching",
+          "label": "Stop prefetching",
+          "position": {
+            "x": 560,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "alert",
+          "type": "action.notify.admin_alert",
+          "label": "Tell the administrators",
+          "position": {
+            "x": 840,
+            "y": 0
+          },
+          "config": {
+            "title": "Cloud transfers at {{trigger.percent}} % of the allowance",
+            "body": "{{trigger.used_bytes}} of {{trigger.limit_bytes}} bytes used this month. Replication, migration and cache warming wait for the next billing period; prefetching is off. Turn it back on in Settings → Storage → Cache.",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "threshold",
+          "source_port": "out",
+          "target": "pause",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "pause",
+          "source_port": "out",
+          "target": "prefetch",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "prefetch",
+          "source_port": "out",
+          "target": "alert",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "storage.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

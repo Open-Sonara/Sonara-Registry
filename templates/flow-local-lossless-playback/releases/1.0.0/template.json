@@ -1,0 +1,121 @@
+{
+  "id": "io.github.open-sonara.flow.local-lossless-playback",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Local Lossless Playback",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When someone plays a lossless recording on the home network, make sure they get the original file: their streaming quality is set to Original. Away from home, the quality they chose stays as it is.",
+  "minimum_sonara_version": "1.6.0",
+  "tags": [
+    "storage",
+    "playback",
+    "lossless"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Local Lossless Playback",
+    "description": "When someone plays a lossless recording on the home network, make sure they get the original file: their streaming quality is set to Original. Away from home, the quality they chose stays as it is.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.6.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "started",
+          "type": "trigger.playback.started",
+          "label": "Playback started",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "local_lossless",
+          "type": "logic.if",
+          "label": "Lossless, on the home network",
+          "position": {
+            "x": 280,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "all": [
+                {
+                  "field": "playback.connection",
+                  "op": "eq",
+                  "value": "local"
+                },
+                {
+                  "any": [
+                    {
+                      "field": "track.audio_quality",
+                      "op": "eq",
+                      "value": "lossless"
+                    },
+                    {
+                      "field": "track.audio_quality",
+                      "op": "eq",
+                      "value": "hires_lossless"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "original",
+          "type": "action.storage.set_streaming_quality",
+          "label": "Original quality",
+          "position": {
+            "x": 560,
+            "y": 0
+          },
+          "config": {
+            "user_id": "{{trigger.user_id}}",
+            "quality": "original"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "started",
+          "source_port": "out",
+          "target": "local_lossless",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "local_lossless",
+          "source_port": "true",
+          "target": "original",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "storage.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

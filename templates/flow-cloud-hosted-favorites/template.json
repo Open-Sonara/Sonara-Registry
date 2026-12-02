@@ -1,0 +1,109 @@
+{
+  "id": "io.github.open-sonara.flow.cloud-hosted-favorites",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Cloud-hosted Favorites",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When someone likes a track that has no copy in the cloud yet, copy it to your cloud location as a read replica, so favorites play from anywhere and survive a failure at home. The copy is verified; the original stays where it is.",
+  "minimum_sonara_version": "1.6.0",
+  "tags": [
+    "storage",
+    "cloud",
+    "favorites"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Cloud-hosted Favorites",
+    "description": "When someone likes a track that has no copy in the cloud yet, copy it to your cloud location as a read replica, so favorites play from anywhere and survive a failure at home. The copy is verified; the original stays where it is.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.6.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "liked",
+          "type": "trigger.track.liked",
+          "label": "Track liked",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "missing",
+          "type": "logic.if",
+          "label": "No cloud copy yet",
+          "position": {
+            "x": 280,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "field": "track.has_cloud_replica",
+              "op": "eq",
+              "value": false
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "replicate",
+          "type": "action.storage.replicate",
+          "label": "Copy it to the cloud",
+          "position": {
+            "x": 560,
+            "y": 0
+          },
+          "config": {
+            "what": "track",
+            "track_id": "{{trigger.track.id}}",
+            "role": "replica"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "liked",
+          "source_port": "out",
+          "target": "missing",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "missing",
+          "source_port": "true",
+          "target": "replicate",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "storage.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "replicate",
+        "field": "location_id"
+      }
+    ]
+  }
+}

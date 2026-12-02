@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.local-lossless-playback",
+  "name": "Local Lossless Playback",
+  "description": "When someone plays a lossless recording on the home network, make sure they get the original file: their streaming quality is set to Original. Away from home, the quality they chose stays as it is.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/local-lossless-playback.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-local-lossless-playback/releases/1.0.0/template.json",
+      "manifest_sha256": "640f9f132052a40e66c6974cd99de64fa2b798585d4736144e9cb441bbcb1374",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.6.0",
+      "manifest_signature": "hwUOe/i7ByKaioP7579W2hxHFn0e1hwaXxVUgbGbRfpDHubIeRtaqkJvNEmhpwZA+XsC1PZjt9Lk+6VlIv2mAQ=="
+    }
+  ],
+  "categories": [
+    "storage",
+    "playback",
+    "lossless"
+  ],
+  "requires": {
+    "permissions": [
+      "storage.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "a2tVhVY67drG34Mmm952a6lpCD37jE96t6jyUD8jGM0/oSAHFjGLHCCsUGWOXr3MwV2zJhHsLXPj5F3ZalACDA=="
+}

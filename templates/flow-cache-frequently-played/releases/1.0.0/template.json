@@ -1,0 +1,118 @@
+{
+  "id": "io.github.open-sonara.flow.cache-frequently-played",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Cache Frequently Played Music",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When a remote track finishes playing and it has been played at least 10 times on this server, keep it in the local cache, so it plays without another download and during an outage of its provider. Tracks whose files are on this server already are left as they are.",
+  "minimum_sonara_version": "1.6.0",
+  "tags": [
+    "storage",
+    "cache",
+    "listening"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Cache Frequently Played Music",
+    "description": "When a remote track finishes playing and it has been played at least 10 times on this server, keep it in the local cache, so it plays without another download and during an outage of its provider. Tracks whose files are on this server already are left as they are.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.6.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "played",
+          "type": "trigger.playback.completed",
+          "label": "Playback finished",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "filter": {
+              "field": "expr:trigger.counted",
+              "op": "eq",
+              "value": true
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "often",
+          "type": "logic.if",
+          "label": "Played often, not cached yet",
+          "position": {
+            "x": 280,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "all": [
+                {
+                  "field": "listening.play_count",
+                  "op": "gte",
+                  "value": 10
+                },
+                {
+                  "field": "track.cached",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "cache",
+          "type": "action.storage.cache",
+          "label": "Keep it in the cache",
+          "position": {
+            "x": 560,
+            "y": 0
+          },
+          "config": {
+            "track_id": "{{trigger.track.id}}",
+            "pin": false
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "played",
+          "source_port": "out",
+          "target": "often",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "often",
+          "source_port": "true",
+          "target": "cache",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "storage.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

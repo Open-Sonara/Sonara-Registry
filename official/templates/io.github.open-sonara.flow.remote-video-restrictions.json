@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.remote-video-restrictions",
+  "name": "Remote Video Restrictions",
+  "description": "Music videos use far more bandwidth than audio. When the day's cloud transfers reach 80 % of their allowance, suspend streaming from the cloud location that holds your music videos for 24 hours; audio keeps playing and nothing is removed. Keep videos on their own location (a routing rule for music videos) for this to apply to them only.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/remote-video-restrictions.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-remote-video-restrictions/releases/1.0.0/template.json",
+      "manifest_sha256": "d01825ed6fb4fc535954ae33e677eab355d316bbe0c1e7535531d508c06cdabe",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.6.0",
+      "manifest_signature": "gonBBSM3nZ4g5PGZWUVZvWt3o0FLIvSeL5OW2hIDzwJTK2fPeloYeRJhySrFEKOjChsPnFyu6YDBEvHKGzVjAA=="
+    }
+  ],
+  "categories": [
+    "storage",
+    "videos",
+    "bandwidth"
+  ],
+  "requires": {
+    "permissions": [
+      "storage.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "qrAupxHpKuMzI/T7uaBAw8Q8RIcVgtaSi3P4JHbx0a/dfDT9P7I+CfT+Hzw5w4X+eeg7eNPOBUOuVP1v5/zbCw=="
+}
