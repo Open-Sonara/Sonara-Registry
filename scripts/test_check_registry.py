@@ -233,3 +233,13 @@ def test_workflows_are_copied_in_from_sonara_templates(tmp_path: Path, monkeypat
     (root / "entries").mkdir()
     built, _, problems = build_registry.build()
     assert problems == [] and json.loads(built)["entries"][0]["id"] == "io.github.open-sonara.flow.gym"
+
+
+def test_collection_template_kinds() -> None:
+    """Sonara Collections (Phase 35): collection profiles and collection definitions are template kinds."""
+    index = copy.deepcopy(GOOD)
+    for kind in ("collection_profile", "collection"):
+        index["entries"][1]["kind"] = kind
+        assert check_index(index) == []
+    index["entries"][1]["kind"] = "collection_set"
+    assert any(".kind: one of" in p for p in check_index(index))
