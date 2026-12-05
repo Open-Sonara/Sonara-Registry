@@ -31,7 +31,7 @@ Open a pull request that adds **one file**, `entries/<your id>.json`. Don't edit
 
 **Every entry:**
 - a reverse-DNS `id` you control (`community.<you>.<name>`, `com.example.<name>`…);
-- `type`: `module`, `theme` or `template` (templates also need `kind`: `layout`, `smart_playlist`, `widget`, `organization`, `inbox_rules`, `workflow`, or since Sonara Collections (Phase 35) `collection_profile` and `collection`);
+- `type`: `module`, `theme` or `template` (templates also need `kind`: `layout`, `smart_playlist`, `widget`, `organization`, `inbox_rules`, `workflow`, since Sonara Collections (Phase 35) `collection_profile` and `collection`, and since Sonara Quality (Phase 36) `quality_profile`);
 - a public source `repository` and an SPDX `license`;
 - releases whose manifest is published at a stable `https://` address, with its SHA-256 checksum (`sha256sum`), and whose `id` and `version` match the entry.
 

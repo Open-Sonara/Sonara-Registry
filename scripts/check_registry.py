@@ -33,7 +33,8 @@ HTTPS = re.compile(r"^https://\S{4,500}$")
 REVIEW = {"reviewed", "unreviewed", "flagged"}
 TYPES = {"module", "theme", "template"}
 TEMPLATE_KINDS = {"layout", "smart_playlist", "widget", "organization", "inbox_rules", "workflow",
-                  "collection_profile", "collection"}  # collection kinds: Sonara Collections (Phase 35)
+                  "collection_profile", "collection",  # collection kinds: Sonara Collections (Phase 35)
+                  "quality_profile"}  # Sonara Quality (Phase 36)
 # Sonara Flow workflow files (format_version 1; the limits are Sonara's graph limits)
 WORKFLOW_KEYS = {"format", "format_version", "name", "description", "version", "author", "min_sonara", "scope",
                  "graph", "options", "requires", "needs_setup"}  # fmt: skip

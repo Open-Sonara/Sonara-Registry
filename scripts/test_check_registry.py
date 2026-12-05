@@ -243,3 +243,13 @@ def test_collection_template_kinds() -> None:
         assert check_index(index) == []
     index["entries"][1]["kind"] = "collection_set"
     assert any(".kind: one of" in p for p in check_index(index))
+
+
+def test_quality_profile_template_kind() -> None:
+    """Sonara Quality (Phase 36): quality profiles are a template kind, in the index check and the builder alike."""
+    index = copy.deepcopy(GOOD)
+    index["entries"][1]["kind"] = "quality_profile"
+    assert check_index(index) == []
+    assert "quality_profile" in build_registry.TEMPLATE_KINDS
+    index["entries"][1]["kind"] = "quality_profiles"
+    assert any(".kind: one of" in p for p in check_index(index))

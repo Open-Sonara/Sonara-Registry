@@ -40,7 +40,8 @@ REPO = "https://github.com/Open-Sonara/Sonara-Registry"
 RAW = "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main"
 TYPES = {"modules": "module", "themes": "theme", "templates": "template"}
 TEMPLATE_KINDS = {"layout", "smart_playlist", "widget", "organization", "inbox_rules", "workflow",
-                  "collection_profile", "collection"}  # collection kinds: Sonara Collections (Phase 35)
+                  "collection_profile", "collection",  # collection kinds: Sonara Collections (Phase 35)
+                  "quality_profile"}  # Sonara Quality (Phase 36)
 WORKFLOWS_REPO = "https://github.com/Open-Sonara/Sonara-Templates"
 WORKFLOW_LICENSE = "AGPL-3.0-or-later"
 
