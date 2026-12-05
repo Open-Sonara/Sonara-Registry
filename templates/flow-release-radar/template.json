@@ -1,0 +1,112 @@
+{
+  "id": "io.github.open-sonara.flow.release-radar",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Release Radar",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Newly available recordings of the artists and releases you monitor go to a playlist you choose as they arrive in the library (verified against what their collection needs).",
+  "minimum_sonara_version": "1.9.0",
+  "tags": [
+    "watch",
+    "playlists",
+    "releases"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Release Radar",
+    "description": "Newly available recordings of the artists and releases you monitor go to a playlist you choose as they arrive in the library (verified against what their collection needs).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.9.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "arrived",
+          "type": "trigger.collection.requirement_satisfied",
+          "label": "A monitored release's recording arrived",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "filter": {
+              "all": [
+                {
+                  "field": "expr:trigger.track_id",
+                  "op": "exists"
+                },
+                {
+                  "field": "collection.monitored",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "add",
+          "type": "action.playlist.add_track",
+          "label": "Add to my radar",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "playlist_id": null,
+            "track_id": "{{trigger.track.id}}",
+            "skip_duplicates": true
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "arrived",
+          "source_port": "out",
+          "target": "add",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Choose the playlist in “Add to my radar” (a new, empty playlist works well). Only recordings that are really in the library are added; nothing is downloaded by this workflow.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 380,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "collections.use",
+        "playlists.create"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "add",
+        "field": "playlist_id"
+      }
+    ]
+  }
+}

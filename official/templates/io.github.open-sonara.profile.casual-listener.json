@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "collection_profile",
+  "id": "io.github.open-sonara.profile.casual-listener",
+  "name": "Casual Listener",
+  "description": "Get told about new releases from the artists you follow. Missing music is only suggested; nothing is acquired automatically.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/profiles/casual-listener.sonara-collection-profile.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/profile-casual-listener/releases/1.0.0/template.json",
+      "manifest_sha256": "3f5ecd963cf76921626d845958954060ea4003c0fe2f5cc4835263052f400867",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.9.0",
+      "manifest_signature": "NbEwDzpWco6UgHU7m4u6wE1X+hPl2opUmUVVirxpYj6vnpqtRaxDzCkOcM6Sp0IxdTccQbGqZ6PZ+FAXMCI3AQ=="
+    }
+  ],
+  "categories": [
+    "watch",
+    "monitoring",
+    "listening"
+  ],
+  "requires": {
+    "permissions": [
+      "collections.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "BJp8HZsZ/Y43UphVxXE7J+GBtNm1zh43dkaRVITww26Xc+c6AotDDB2yfGvgdFjrxX0oxyoK5B549pIK0dT4Ag=="
+}

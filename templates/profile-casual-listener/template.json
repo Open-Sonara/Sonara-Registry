@@ -1,0 +1,31 @@
+{
+  "id": "io.github.open-sonara.profile.casual-listener",
+  "type": "template",
+  "kind": "collection_profile",
+  "name": "Casual Listener",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Get told about new releases from the artists you follow. Missing music is only suggested; nothing is acquired automatically.",
+  "minimum_sonara_version": "1.9.0",
+  "tags": [
+    "watch",
+    "monitoring",
+    "listening"
+  ],
+  "content": {
+    "format": "sonara-collection-profile",
+    "format_version": 1,
+    "name": "Casual Listener",
+    "description": "Get told about new releases from the artists you follow. Missing music is only suggested; nothing is acquired automatically.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.9.0",
+    "settings": {
+      "mode": "future",
+      "acquisition_mode": "suggest",
+      "notify": true,
+      "reminders": true
+    }
+  }
+}

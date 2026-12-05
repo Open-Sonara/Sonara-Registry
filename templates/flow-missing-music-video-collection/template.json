@@ -3,24 +3,25 @@
   "type": "template",
   "kind": "workflow",
   "name": "Missing music video collection",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Zoey Hart",
   "license": "AGPL-3.0-or-later",
-  "description": "Every Saturday: find up to five recordings of a collection without a music video, look for their official videos and download those from authorized sources. Videos count against this workflow's own daily limit (five), apart from audio.",
-  "minimum_sonara_version": "1.7.0",
+  "description": "Music video radar: every Saturday, find up to five recordings of a collection without a music video, look for their official videos and download those from authorized sources (within this workflow's own daily limit, apart from audio); and tell you when Sonara Watch finds an official video of an artist you monitor (your monitoring profile's video policy decides whether it's acquired).",
+  "minimum_sonara_version": "1.9.0",
   "tags": [
     "collections",
     "videos",
-    "acquisition"
+    "acquisition",
+    "watch"
   ],
   "content": {
     "format": "sonara-flow",
     "format_version": 1,
     "name": "Missing music video collection",
-    "description": "Every Saturday: find up to five recordings of a collection without a music video, look for their official videos and download those from authorized sources. Videos count against this workflow's own daily limit (five), apart from audio.",
-    "version": "1.0.0",
+    "description": "Music video radar: every Saturday, find up to five recordings of a collection without a music video, look for their official videos and download those from authorized sources (within this workflow's own daily limit, apart from audio); and tell you when Sonara Watch finds an official video of an artist you monitor (your monitoring profile's video policy decides whether it's acquired).",
+    "version": "1.1.0",
     "author": "Zoey Hart",
-    "min_sonara": "1.7.0",
+    "min_sonara": "1.9.0",
     "scope": "personal",
     "graph": {
       "schema": 1,
@@ -62,7 +63,7 @@
         {
           "id": "each",
           "type": "logic.foreach",
-          "label": "For each",
+          "label": "Each recording",
           "position": {
             "x": 600,
             "y": 0
@@ -76,7 +77,7 @@
         {
           "id": "videos",
           "type": "action.discover.find_videos",
-          "label": "Find its video",
+          "label": "Find its videos",
           "position": {
             "x": 900,
             "y": 0
@@ -108,7 +109,7 @@
         {
           "id": "queue",
           "type": "action.acquisition.queue",
-          "label": "Download it",
+          "label": "Download the video",
           "position": {
             "x": 1500,
             "y": 0
@@ -117,6 +118,39 @@
             "mode": "url",
             "media": "video",
             "url": "{{nodes.videos.items[0].url}}"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "discovered",
+          "type": "trigger.watch.music_video_discovered",
+          "label": "Music video discovered",
+          "position": {
+            "x": 0,
+            "y": 240
+          },
+          "config": {
+            "filter": {
+              "field": "expr:trigger.kind",
+              "op": "eq",
+              "value": "official"
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell",
+          "type": "action.notify.in_app",
+          "label": "Tell me",
+          "position": {
+            "x": 300,
+            "y": 240
+          },
+          "config": {
+            "title": "New music video: {{trigger.title}}",
+            "body": "Sonara Watch found an official music video. Your monitoring profile's video policy decides whether it's added."
           },
           "group": null,
           "disabled": false
@@ -157,13 +191,20 @@
           "source_port": "true",
           "target": "queue",
           "target_port": "in"
+        },
+        {
+          "id": "e6",
+          "source": "discovered",
+          "source_port": "out",
+          "target": "tell",
+          "target_port": "in"
         }
       ],
       "groups": [],
       "notes": [
         {
           "id": "note1",
-          "text": "Choose the collection in “Recordings without a video”. Official videos found with confidence are linked by themselves; the rest wait in Videos → Review.",
+          "text": "Choose the collection in “Recordings without a video”. Videos are downloaded only from authorized sources and count against this workflow's daily limit (Options).",
           "position": {
             "x": 0,
             "y": -220

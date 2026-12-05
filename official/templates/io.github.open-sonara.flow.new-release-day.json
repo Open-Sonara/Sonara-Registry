@@ -3,7 +3,7 @@
   "kind": "workflow",
   "id": "io.github.open-sonara.flow.new-release-day",
   "name": "New release day",
-  "description": "When a release of something you monitor comes out (its recordings join the collection from the catalog), tell you, then apply the collection's acquisition mode: suggest, wishlist, ask for approval or download.",
+  "description": "Automatic release day: when a release you follow or monitor comes out, Sonara tells you; when its recordings join the collection from the catalog, the collection's acquisition mode applies (suggest, wishlist, ask for approval or download from authorized sources, within the limits).",
   "author": "Zoey Hart",
   "license": "AGPL-3.0-or-later",
   "repository": "https://github.com/Open-Sonara/Sonara-Templates",
@@ -13,6 +13,14 @@
     "reviewer": "Sonara maintainers"
   },
   "releases": [
+    {
+      "version": "1.1.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-new-release-day/releases/1.1.0/template.json",
+      "manifest_sha256": "9097a5a7ab740bb603a6d58c60349fb0e2639a68622683f88eeaa6570e011be1",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.9.0",
+      "manifest_signature": "wiTf6XSecwNnvtGYY4g51HFo7EsE2tLriUgZvyIktH2fRgmH8sZjr7W+9UgZIMeaFvYEfiFuE3Ys1pHPXVWxDw=="
+    },
     {
       "version": "1.0.0",
       "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-new-release-day/releases/1.0.0/template.json",
@@ -25,7 +33,8 @@
   "categories": [
     "collections",
     "monitoring",
-    "releases"
+    "releases",
+    "watch"
   ],
   "requires": {
     "permissions": [
@@ -33,5 +42,5 @@
     ],
     "modules": []
   },
-  "official_signature": "4AZy1tySTeRhbPam1SYrCfucpAIgPQYyrtht26C9JRDAkh4usEX1/WwH68d2k7d5oRJhgQ3VFiDpMh3GKxYqCA=="
+  "official_signature": "/2OC9ugCNNzyprN0fLU50S2ieyZedeWDB4zEEWNk52ObjBrIC/iMrRdXA6YtgCSw/ut9MOUIIs3AyqwJDqEjCg=="
 }

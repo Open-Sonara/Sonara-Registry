@@ -582,7 +582,7 @@
       "kind": "workflow",
       "id": "io.github.open-sonara.flow.collection-budget-protection",
       "name": "Collection budget protection",
-      "description": "When the estimated cloud cost reaches 90 % of the budget, collection replication and other background transfers wait for the next billing period, and the administrators are told. Automatic collection acquisition already waits by itself when its limits are reached.",
+      "description": "Monitoring budget protection: when the estimated cloud cost reaches 90 % of the budget, collection replication and other background transfers wait for the next billing period; when a monitoring budget runs out (a provider's daily requests, the catalog total), low-priority checks wait for the next run and the administrators are told. Automatic acquisition already waits by itself when its limits are reached.",
       "author": "Zoey Hart",
       "license": "AGPL-3.0-or-later",
       "repository": "https://github.com/Open-Sonara/Sonara-Templates",
@@ -592,6 +592,14 @@
         "reviewer": "Sonara maintainers"
       },
       "releases": [
+        {
+          "version": "1.1.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-collection-budget-protection/releases/1.1.0/template.json",
+          "manifest_sha256": "db68b0f9382aa5ef6a9507ca2ccc8a04ed825678fcedaa1827c323ff45565a5e",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.9.0",
+          "manifest_signature": "5RESTrIL7UCKTek6evGnFmR3ZIU85JzHXGuZkjN8fhfJmwVdzt8txj63An7Di7E47KZF5ODBTpsHYersfhFzBQ=="
+        },
         {
           "version": "1.0.0",
           "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-collection-budget-protection/releases/1.0.0/template.json",
@@ -604,7 +612,8 @@
       "categories": [
         "collections",
         "storage",
-        "budget"
+        "budget",
+        "watch"
       ],
       "requires": {
         "permissions": [
@@ -613,7 +622,7 @@
         ],
         "modules": []
       },
-      "official_signature": "Z3q4lAJUggFqufQwY3Se5jDwb7/yZT8AdyHM3y2AsMxUXOV0dsGDlM8kVZJ4+nt4s8b7p9FaqlZZRlREoPwyDw=="
+      "official_signature": "9QhYGnHo4EEmZ46QsuBF3QGV8lII5feK5LlyPe7kA/IRVn7dtBJmnftrVec0iguNfRfIjNY5pxyx1hTDjo9PBw=="
     },
     {
       "type": "template",
@@ -689,6 +698,43 @@
         "modules": []
       },
       "official_signature": "qgz68KgTtQp1Zp8ZLk3i2Wux7TyYaul4+JFwOxRcVXfqphS+Yt6T7ZJSinPDDOYlw0WQotm9nHbhkaZaoTi4CA=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.discover-new-covers",
+      "name": "Discover new covers",
+      "description": "When you like a song, Sonara watches it for new covers, acoustic and instrumental versions in the catalog. What's found goes to your Discovery Inbox; nothing is downloaded unless the target's acquisition mode and the server allow it.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/discover-new-covers.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-discover-new-covers/releases/1.0.0/template.json",
+          "manifest_sha256": "3818fe543326cbcbf25b3e994938a5beea446516b3f1ce71d9a028259af620b1",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.9.0",
+          "manifest_signature": "h0MxADagYIym8EBNcAvIaKjKkReKnu6ZVnDSyVsqJH/rqiI8SoV8yl8x621WHBNf1kUP8s443d0HGrTr/7nnCw=="
+        }
+      ],
+      "categories": [
+        "watch",
+        "versions",
+        "discovery"
+      ],
+      "requires": {
+        "permissions": [
+          "collections.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "Q89MgQqpZYtxmPfZdXJVMtW5ymoorj5ctC+livnYOpoDJN4atiMA8fV7iYIgCpwY28KtPai8Wfi0852mVhPaBw=="
     },
     {
       "type": "template",
@@ -1046,7 +1092,7 @@
       "kind": "workflow",
       "id": "io.github.open-sonara.flow.missing-music-video-collection",
       "name": "Missing music video collection",
-      "description": "Every Saturday: find up to five recordings of a collection without a music video, look for their official videos and download those from authorized sources. Videos count against this workflow's own daily limit (five), apart from audio.",
+      "description": "Music video radar: every Saturday, find up to five recordings of a collection without a music video, look for their official videos and download those from authorized sources (within this workflow's own daily limit, apart from audio); and tell you when Sonara Watch finds an official video of an artist you monitor (your monitoring profile's video policy decides whether it's acquired).",
       "author": "Zoey Hart",
       "license": "AGPL-3.0-or-later",
       "repository": "https://github.com/Open-Sonara/Sonara-Templates",
@@ -1056,6 +1102,14 @@
         "reviewer": "Sonara maintainers"
       },
       "releases": [
+        {
+          "version": "1.1.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-missing-music-video-collection/releases/1.1.0/template.json",
+          "manifest_sha256": "afd1bbd7552ab77c72f69a56d561c956664020efce2e2bff9411098230a0252d",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.9.0",
+          "manifest_signature": "c9zc1UPYrLsKX8GubbZrP1EbkSlwoz4JGauAN1sJTn8rdD9UZOd9tJEGiAawD6LNifG4dwiS6t8WpT6q9O8PAQ=="
+        },
         {
           "version": "1.0.0",
           "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-missing-music-video-collection/releases/1.0.0/template.json",
@@ -1068,7 +1122,8 @@
       "categories": [
         "collections",
         "videos",
-        "acquisition"
+        "acquisition",
+        "watch"
       ],
       "requires": {
         "permissions": [
@@ -1078,14 +1133,14 @@
         ],
         "modules": []
       },
-      "official_signature": "qKiO/1nLBJdRp7z9yp1KOXMG359ivvwNFysmXu/PHmlp1ny9O5ScrRw7xdB0z9kSCNYRVJuoceYBRtjd+30+Bg=="
+      "official_signature": "qaO4HOOpVAfCAb6rnLqcZxL2Fo+NwXGZqJ58iryF+e73bz7dXTX0Ymxoeq8ElyO1T2GogZ3nNs/erbBVDkyJBg=="
     },
     {
       "type": "template",
       "kind": "workflow",
       "id": "io.github.open-sonara.flow.monitor-favorite-artists",
       "name": "Monitor favorite artists",
-      "description": "When you add an artist to your favorites, Sonara monitors them with the collection profile you choose: their releases become a collection whose missing recordings follow the profile's acquisition mode.",
+      "description": "When you add an artist to your favorites, Sonara follows them and monitors them with the monitoring profile you choose, if the server's limits leave room: their releases become a collection whose missing recordings follow the profile's acquisition mode.",
       "author": "Zoey Hart",
       "license": "AGPL-3.0-or-later",
       "repository": "https://github.com/Open-Sonara/Sonara-Templates",
@@ -1095,6 +1150,14 @@
         "reviewer": "Sonara maintainers"
       },
       "releases": [
+        {
+          "version": "1.1.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-monitor-favorite-artists/releases/1.1.0/template.json",
+          "manifest_sha256": "d3e68eeee7013e4cf0696d2e9ea984b629b641dd190e580eba13dfdfea918fe0",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.9.0",
+          "manifest_signature": "hVtKfo4HNzlcZYAGvVVuOhX/Hq4soGqhyW4aix5+Q8Toyh2BQeDtgpMgjx4VzxGy0P/zWKZ6/ZeIVsz1GXAOAg=="
+        },
         {
           "version": "1.0.0",
           "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-monitor-favorite-artists/releases/1.0.0/template.json",
@@ -1107,7 +1170,8 @@
       "categories": [
         "collections",
         "monitoring",
-        "favorites"
+        "favorites",
+        "watch"
       ],
       "requires": {
         "permissions": [
@@ -1115,7 +1179,7 @@
         ],
         "modules": []
       },
-      "official_signature": "uHXXigThxge7cjC3/khjakHlyGtwLKj0arcxHu3Wp/a75PHuLqh6CbkxTgVVBXyIXD/l9SBgQ8wb9Ctm67FXDA=="
+      "official_signature": "M9dZIzdpXZOhvVXoP3Ac/m3POgmEk7ixsbBZyc0KaoE53feEzrkSpLcEtPZTstVuI6S9e4qpf5480fPieUgAAA=="
     },
     {
       "type": "template",
@@ -1234,7 +1298,7 @@
       "kind": "workflow",
       "id": "io.github.open-sonara.flow.new-release-day",
       "name": "New release day",
-      "description": "When a release of something you monitor comes out (its recordings join the collection from the catalog), tell you, then apply the collection's acquisition mode: suggest, wishlist, ask for approval or download.",
+      "description": "Automatic release day: when a release you follow or monitor comes out, Sonara tells you; when its recordings join the collection from the catalog, the collection's acquisition mode applies (suggest, wishlist, ask for approval or download from authorized sources, within the limits).",
       "author": "Zoey Hart",
       "license": "AGPL-3.0-or-later",
       "repository": "https://github.com/Open-Sonara/Sonara-Templates",
@@ -1244,6 +1308,14 @@
         "reviewer": "Sonara maintainers"
       },
       "releases": [
+        {
+          "version": "1.1.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-new-release-day/releases/1.1.0/template.json",
+          "manifest_sha256": "9097a5a7ab740bb603a6d58c60349fb0e2639a68622683f88eeaa6570e011be1",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.9.0",
+          "manifest_signature": "wiTf6XSecwNnvtGYY4g51HFo7EsE2tLriUgZvyIktH2fRgmH8sZjr7W+9UgZIMeaFvYEfiFuE3Ys1pHPXVWxDw=="
+        },
         {
           "version": "1.0.0",
           "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-new-release-day/releases/1.0.0/template.json",
@@ -1256,7 +1328,8 @@
       "categories": [
         "collections",
         "monitoring",
-        "releases"
+        "releases",
+        "watch"
       ],
       "requires": {
         "permissions": [
@@ -1264,7 +1337,7 @@
         ],
         "modules": []
       },
-      "official_signature": "4AZy1tySTeRhbPam1SYrCfucpAIgPQYyrtht26C9JRDAkh4usEX1/WwH68d2k7d5oRJhgQ3VFiDpMh3GKxYqCA=="
+      "official_signature": "/2OC9ugCNNzyprN0fLU50S2ieyZedeWDB4zEEWNk52ObjBrIC/iMrRdXA6YtgCSw/ut9MOUIIs3AyqwJDqEjCg=="
     },
     {
       "type": "template",
@@ -1494,6 +1567,44 @@
     {
       "type": "template",
       "kind": "workflow",
+      "id": "io.github.open-sonara.flow.release-radar",
+      "name": "Release Radar",
+      "description": "Newly available recordings of the artists and releases you monitor go to a playlist you choose as they arrive in the library (verified against what their collection needs).",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/release-radar.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-release-radar/releases/1.0.0/template.json",
+          "manifest_sha256": "af9dad967e2a909d0df416db4ec2b42351fc456684cec207d2272e84d9959578",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.9.0",
+          "manifest_signature": "aYi7M+BIlFl7XHLPjMFXOHZqinCL0DHFbiuaSnRjkOzv7WpIwrXwoYTbafX0wNx7gkVPNwql0ETw4dY9+piFBg=="
+        }
+      ],
+      "categories": [
+        "watch",
+        "playlists",
+        "releases"
+      ],
+      "requires": {
+        "permissions": [
+          "collections.use",
+          "playlists.create"
+        ],
+        "modules": []
+      },
+      "official_signature": "r3JZ4gKeAbw11R37iD0/qq9jlBCrVG+VK1vqROYIG+zGRebAZgtAANFqDHyhikBsS9NjA2FBWk17WmfHcc7pAg=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
       "id": "io.github.open-sonara.flow.remote-opus-streaming",
       "name": "Remote Opus Streaming",
       "description": "When someone starts playing from outside the home network, switch their streaming quality to Standard, which the server encodes as Opus (Settings → Audio → Transcoding); back home it returns to Original. When the connection isn't known, nothing changes.",
@@ -1718,9 +1829,47 @@
     {
       "type": "template",
       "kind": "workflow",
+      "id": "io.github.open-sonara.flow.upcoming-release-reminder",
+      "name": "Upcoming release reminder",
+      "description": "When a release of an artist you follow is announced with a confirmed day, or its date becomes a confirmed day, Sonara reminds you a week and a day before (dates known only to the month or year wait until the day is known).",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/upcoming-release-reminder.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-upcoming-release-reminder/releases/1.0.0/template.json",
+          "manifest_sha256": "c9ae6d185a985297913cb704363e7bc8aab7c14d991748b992daae8fba10f1ac",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.9.0",
+          "manifest_signature": "DAjpDNR6jm9TMQdkq7leYlFj0sfJYc/0jlyUuLT1nq9k8vfXrEtgdr+DlTvm0czhLH3ukXYiSUO6aFLMe1CCBA=="
+        }
+      ],
+      "categories": [
+        "watch",
+        "releases",
+        "reminders"
+      ],
+      "requires": {
+        "permissions": [
+          "collections.use",
+          "library.stream"
+        ],
+        "modules": []
+      },
+      "official_signature": "s+UuplXJvE1I5scS0HtyiiRqA1EW37OGo7auMBaXbAj7WDWeFOcgCumYV72IoOHOEtgpXsOeAnpry+t/upenAw=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
       "id": "io.github.open-sonara.flow.weekly-collection-report",
       "name": "Weekly collection report",
-      "description": "Every Monday morning: what happened to your collections in the last week — releases discovered, collections completed, recordings acquired and failed, what's still missing and what's closest to complete.",
+      "description": "Weekly music digest: every Monday morning, your collections' week (releases discovered, collections completed, recordings acquired and failed, what's missing and closest to complete) and Sonara Watch's (upcoming releases of the artists you follow or monitor, recent discoveries, reminders and monitoring activity).",
       "author": "Zoey Hart",
       "license": "AGPL-3.0-or-later",
       "repository": "https://github.com/Open-Sonara/Sonara-Templates",
@@ -1730,6 +1879,14 @@
         "reviewer": "Sonara maintainers"
       },
       "releases": [
+        {
+          "version": "1.1.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-weekly-collection-report/releases/1.1.0/template.json",
+          "manifest_sha256": "12123a33efcb57ce33e6c57a50b8f7af45f50baaf6d81fa99903b69b317ea174",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.9.0",
+          "manifest_signature": "Fg3wZWVxLj6Y5k9pWkGqjmfsL5H30l/STx7eCS/R6YscXtZ7feL2Vf0Zyu3EAFXbxdjhNIaaE5DbtCLPsqLyAQ=="
+        },
         {
           "version": "1.0.0",
           "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-weekly-collection-report/releases/1.0.0/template.json",
@@ -1741,7 +1898,8 @@
       ],
       "categories": [
         "collections",
-        "reports"
+        "reports",
+        "watch"
       ],
       "requires": {
         "permissions": [
@@ -1749,7 +1907,7 @@
         ],
         "modules": []
       },
-      "official_signature": "NbQFbq7EfeIeQzTMU7GwKCD/yNePof+TntVwak+Qj+tvdb/bgzl8FZ2shtvaRgjMfd6hoyJBdRXZJzXv4xXTCg=="
+      "official_signature": "MUc1nZk9KrW1Eer734jK4j7v637sgptfV820dxc4wvcfy6qXRPvuVtEhd9vI1We1d4G5Kl3gE66VqKlq7NLkCg=="
     },
     {
       "type": "template",
@@ -1876,6 +2034,339 @@
         }
       ],
       "official_signature": "HOawt69DPokOj5FF6PMl4KQEHdjFen/SwMHsChvS5bxXvYVbfjolgQp2/zxY7Eie0LqVnqzbMzjce7gTds4ZDQ=="
+    },
+    {
+      "type": "template",
+      "kind": "collection_profile",
+      "id": "io.github.open-sonara.profile.audiophile",
+      "name": "Flexible Audiophile",
+      "description": "Prefer verified lossless recordings and high-confidence matches. Quality follows Sonara Quality's Flexible Audiophile profile: a lossy copy is accepted as a temporary fallback and Sonara Quality looks for the upgrade (verified lossless counts as such only after analysis); different masterings are always kept apart.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/profiles/audiophile.sonara-collection-profile.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/profile-audiophile/releases/1.0.0/template.json",
+          "manifest_sha256": "dacf03d1586aad2f762541c3a3e924aead07f66737fd8046ac2f4d8c3111a063",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.9.0",
+          "manifest_signature": "uVuwk6LrH9WBhRAAKGDyF7YKuOcAHpQg/71pmmnnJOOAUWisH+4fKBObsYaJ6yeA0vOCuibVkMRFtE72urPaBA=="
+        }
+      ],
+      "categories": [
+        "watch",
+        "monitoring",
+        "quality"
+      ],
+      "requires": {
+        "permissions": [
+          "collections.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "yihqFDq/C0yllqmQe3Pr1BiKh2CPAScNyGl6D/yEvusTLjwJHp0LEfI9jiRaG+Qa75EHz3cn4+XlvQRamqtEDQ=="
+    },
+    {
+      "type": "template",
+      "kind": "collection_profile",
+      "id": "io.github.open-sonara.profile.casual-listener",
+      "name": "Casual Listener",
+      "description": "Get told about new releases from the artists you follow. Missing music is only suggested; nothing is acquired automatically.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/profiles/casual-listener.sonara-collection-profile.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/profile-casual-listener/releases/1.0.0/template.json",
+          "manifest_sha256": "3f5ecd963cf76921626d845958954060ea4003c0fe2f5cc4835263052f400867",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.9.0",
+          "manifest_signature": "NbEwDzpWco6UgHU7m4u6wE1X+hPl2opUmUVVirxpYj6vnpqtRaxDzCkOcM6Sp0IxdTccQbGqZ6PZ+FAXMCI3AQ=="
+        }
+      ],
+      "categories": [
+        "watch",
+        "monitoring",
+        "listening"
+      ],
+      "requires": {
+        "permissions": [
+          "collections.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "BJp8HZsZ/Y43UphVxXE7J+GBtNm1zh43dkaRVITww26Xc+c6AotDDB2yfGvgdFjrxX0oxyoK5B549pIK0dT4Ag=="
+    },
+    {
+      "type": "template",
+      "kind": "collection_profile",
+      "id": "io.github.open-sonara.profile.cloud-streaming",
+      "name": "Hybrid Cloud Listener",
+      "description": "Add eligible releases to your wishlist for acquisition, keep the originals on local storage and let Sonara Storage's replication policies make cloud copies and streaming variants. Quality follows Sonara Quality's Hybrid Cloud profile.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/profiles/cloud-streaming.sonara-collection-profile.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/profile-cloud-streaming/releases/1.0.0/template.json",
+          "manifest_sha256": "953ba440d0bdb3e1b4a6a020d2578cef0be2bd2650246deb98947a1264c44355",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.9.0",
+          "manifest_signature": "Boky0pH6xorREHxcyaZhDNds0aZoqhmB+Z+qlZtK6G3MA1JLK9R+ksjfBPiMf0N6xWAWOO9yEUTSCphTz1EUCQ=="
+        }
+      ],
+      "categories": [
+        "watch",
+        "monitoring",
+        "cloud"
+      ],
+      "requires": {
+        "permissions": [
+          "collections.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "at/ADh/EsXwujP5CbzvLtgMxUfVudIV58WJysUZBa6SNfWOaUSCELD1wcVMlIpGSo0ooVIwy29K7pGDRn6bmCg=="
+    },
+    {
+      "type": "template",
+      "kind": "collection_profile",
+      "id": "io.github.open-sonara.profile.discography-collector",
+      "name": "Discography Collector",
+      "description": "Monitor new releases and newly discovered older albums, EPs and singles, and keep your collections' requirements up to date. Acquisitions wait for your approval.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/profiles/discography-collector.sonara-collection-profile.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/profile-discography-collector/releases/1.0.0/template.json",
+          "manifest_sha256": "8c5f8504eacc94606f8526a472485fc8688ebe3d3cd8d26a3b20aaa29e714034",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.9.0",
+          "manifest_signature": "yJNMBjTiZRD6XALZ+Ht9+VAbgDkShYIGDzw+liCdiuzGT0IOyprlIvj9K6vfQcrAOjABei9JeuoUy+K+YicNBQ=="
+        }
+      ],
+      "categories": [
+        "watch",
+        "monitoring",
+        "discography"
+      ],
+      "requires": {
+        "permissions": [
+          "collections.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "VHSo5AUEx4jAvhBndvCCh6MAhs7o0conOFwcMpSo0PDIK6SKlldrUFzB1fMxWT/04JYYJeUJ5fqFJZF5zh7UCQ=="
+    },
+    {
+      "type": "template",
+      "kind": "collection_profile",
+      "id": "io.github.open-sonara.profile.independent-explorer",
+      "name": "Independent Music Explorer",
+      "description": "Monitor the independent artists, labels and authorized feeds you choose, including the records they're featured on or remix. Discoveries are shown to you; nothing is acquired automatically.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/profiles/independent-explorer.sonara-collection-profile.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/profile-independent-explorer/releases/1.0.0/template.json",
+          "manifest_sha256": "cd9f0d468f3cf91f3a592e7e1c8db25b91e8a7942f0cc3267d6c0816d44d2258",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.9.0",
+          "manifest_signature": "EC9CuqcVPkf3bJLyYQGpmL8z5qLiSxrNtKgDqlzPUWCR84BpHmQLaY8pVfTbppT3qoFD1qH78a0xDl+eBLLTAw=="
+        }
+      ],
+      "categories": [
+        "watch",
+        "monitoring",
+        "discovery"
+      ],
+      "requires": {
+        "permissions": [
+          "collections.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "RzNZRZ0OCW2QeECZAr/0nU5pGP0fFi2HFeuZhrYOblYMz5UCHmRwF9SyXEd7TPPboyumNVuuwyVwhlaTxQO1DQ=="
+    },
+    {
+      "type": "template",
+      "kind": "collection_profile",
+      "id": "io.github.open-sonara.profile.minimal-storage",
+      "name": "Minimal Storage Listener",
+      "description": "Get told about discoveries without automatic acquisition, keep within 5 GB, prefer efficient audio formats, leave out extra editions, remasters and regional duplicates, and never keep two copies of a recording. Quality follows Sonara Quality's Storage Efficient profile.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/profiles/minimal-storage.sonara-collection-profile.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/profile-minimal-storage/releases/1.0.0/template.json",
+          "manifest_sha256": "90d83e81cc26dab547fcb6597b8ca814d600ee056bd0b2e1c98d0548ad71deed",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.9.0",
+          "manifest_signature": "lAiXZPeiXvyP9Mb6hWzs0MKVkvchmFQTZQ7CRWmxZu4y6ot2W0Sn1JHBSyoUcYm68rm5TSHSmiONEaxjZuSbDA=="
+        }
+      ],
+      "categories": [
+        "watch",
+        "monitoring",
+        "storage"
+      ],
+      "requires": {
+        "permissions": [
+          "collections.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "ZVePvdNrVGU34uq7jmdRvOQkwBOvq7Wj+Sai2SVMn0+cOv+0FNhoc+oTQ/XIOcWYYnCBS6/dCC/MicrcHFD4Bg=="
+    },
+    {
+      "type": "template",
+      "kind": "collection_profile",
+      "id": "io.github.open-sonara.profile.music-video-collector",
+      "name": "Music Video Collector",
+      "description": "Monitor official music videos of the artists you follow and acquire them from authorized sources under their own video policy, apart from the audio (which is only suggested).",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/profiles/music-video-collector.sonara-collection-profile.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/profile-music-video-collector/releases/1.0.0/template.json",
+          "manifest_sha256": "2d8ebda58e34609010551c8d53ab5ba59d9584c9c65dd589f47869e6f5792a65",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.9.0",
+          "manifest_signature": "eCecoYA5OXBW9OwTGp7436eNxVTWJreFke6KGv52XdUiOCt72bf++BQdoWaYhEpeNidvmAS2yqNEpjiCKrP9BQ=="
+        }
+      ],
+      "categories": [
+        "watch",
+        "monitoring",
+        "videos"
+      ],
+      "requires": {
+        "permissions": [
+          "collections.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "sfpWdFLqMsD0aRydVO7dlPSRmDqavLeYLA+aok0Yly/p9y+oWWhr7eqWZrNvPkfpxd9xwvTaJvbMQ5NdHhwFCA=="
+    },
+    {
+      "type": "template",
+      "kind": "collection_profile",
+      "id": "io.github.open-sonara.profile.nightcore-enthusiast",
+      "name": "Nightcore Enthusiast",
+      "description": "Monitor nightcore versions and covers of the songs you choose, and their missing originals, with strict limits on how many versions of a song are collected.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/profiles/nightcore-enthusiast.sonara-collection-profile.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/profile-nightcore-enthusiast/releases/1.0.0/template.json",
+          "manifest_sha256": "e4d63762d510f188c55cd0c21b6390d9f03eca1fb93f115b5f63724c54c496f7",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.9.0",
+          "manifest_signature": "ui6ujSrAgXKlzS/XrRAGS3xsVkiBidLIsjU+naqqZ61YZ6Gvbul0yBK5jxku36vlq9Pf2lEdrEIYhca32OQcBg=="
+        }
+      ],
+      "categories": [
+        "watch",
+        "monitoring",
+        "versions"
+      ],
+      "requires": {
+        "permissions": [
+          "collections.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "yyEyRXJEbpOPdhy2znRMw/pR/RocETMhabYr038buXVZrxJXdnR+lnzlmkKETGei+wzejnHzGifBlVDII9RqBg=="
+    },
+    {
+      "type": "template",
+      "kind": "collection_profile",
+      "id": "io.github.open-sonara.profile.release-day-collector",
+      "name": "Release Day Collector",
+      "description": "Monitor new albums, EPs and singles and request them on release day from authorized sources: automatically where the server allows it and you may request downloads, otherwise for approval or through your wishlist. Older releases found later are only shown to you.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/profiles/release-day-collector.sonara-collection-profile.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/profile-release-day-collector/releases/1.0.0/template.json",
+          "manifest_sha256": "d2c724ee28b1bdc7899db0aaa594e1f0f739aa8080e86ae6a55742d3e9dc078e",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.9.0",
+          "manifest_signature": "2yQV3iRASLL5s2cab7/I4PMgaARtaF+mmjGBATfkSi4FQ89g92+zLLITITWazPc3NpVlfniLf7s2BUvNglQHCA=="
+        }
+      ],
+      "categories": [
+        "watch",
+        "monitoring",
+        "releases"
+      ],
+      "requires": {
+        "permissions": [
+          "collections.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "E/mVELcTKuaX+FtML0TMXEqJp5p4lv4K3Sli4AAtIsSAhD4uCDPz+3MzWrAZc7x0rOlyEnqPssjCklo9kO7eDg=="
     },
     {
       "type": "template",

@@ -1,0 +1,143 @@
+{
+  "id": "io.github.open-sonara.flow.weekly-collection-report",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Weekly collection report",
+  "version": "1.1.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Weekly music digest: every Monday morning, your collections' week (releases discovered, collections completed, recordings acquired and failed, what's missing and closest to complete) and Sonara Watch's (upcoming releases of the artists you follow or monitor, recent discoveries, reminders and monitoring activity).",
+  "minimum_sonara_version": "1.9.0",
+  "tags": [
+    "collections",
+    "reports",
+    "watch"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Weekly collection report",
+    "description": "Weekly music digest: every Monday morning, your collections' week (releases discovered, collections completed, recordings acquired and failed, what's missing and closest to complete) and Sonara Watch's (upcoming releases of the artists you follow or monitor, recent discoveries, reminders and monitoring activity).",
+    "version": "1.1.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.9.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "weekly",
+          "type": "trigger.schedule",
+          "label": "Every Monday",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "weekly",
+            "days": [
+              "mon"
+            ],
+            "time": "08:00",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "report",
+          "type": "action.collection.report",
+          "label": "Collections report",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "days": 7,
+            "notify": "me"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "watch",
+          "type": "action.watch.report",
+          "label": "Monitoring report",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "period": "week",
+            "wait": true,
+            "wait_timeout": 900
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "digest",
+          "type": "action.notify.in_app",
+          "label": "Send the digest",
+          "position": {
+            "x": 900,
+            "y": 0
+          },
+          "config": {
+            "title": "Your week in Sonara Watch",
+            "body": "{{nodes.watch.result.text}}"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "weekly",
+          "source_port": "out",
+          "target": "report",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "report",
+          "source_port": "out",
+          "target": "watch",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "watch",
+          "source_port": "out",
+          "target": "digest",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Release dates in the digest are as precise as Sonara knows them (a month or a year is never shown as a day).",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 380,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "collections.use"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "collection_profile",
+  "id": "io.github.open-sonara.profile.nightcore-enthusiast",
+  "name": "Nightcore Enthusiast",
+  "description": "Monitor nightcore versions and covers of the songs you choose, and their missing originals, with strict limits on how many versions of a song are collected.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/profiles/nightcore-enthusiast.sonara-collection-profile.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/profile-nightcore-enthusiast/releases/1.0.0/template.json",
+      "manifest_sha256": "e4d63762d510f188c55cd0c21b6390d9f03eca1fb93f115b5f63724c54c496f7",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.9.0",
+      "manifest_signature": "ui6ujSrAgXKlzS/XrRAGS3xsVkiBidLIsjU+naqqZ61YZ6Gvbul0yBK5jxku36vlq9Pf2lEdrEIYhca32OQcBg=="
+    }
+  ],
+  "categories": [
+    "watch",
+    "monitoring",
+    "versions"
+  ],
+  "requires": {
+    "permissions": [
+      "collections.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "yyEyRXJEbpOPdhy2znRMw/pR/RocETMhabYr038buXVZrxJXdnR+lnzlmkKETGei+wzejnHzGifBlVDII9RqBg=="
+}

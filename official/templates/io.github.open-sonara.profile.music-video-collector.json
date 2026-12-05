@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "collection_profile",
+  "id": "io.github.open-sonara.profile.music-video-collector",
+  "name": "Music Video Collector",
+  "description": "Monitor official music videos of the artists you follow and acquire them from authorized sources under their own video policy, apart from the audio (which is only suggested).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/profiles/music-video-collector.sonara-collection-profile.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/profile-music-video-collector/releases/1.0.0/template.json",
+      "manifest_sha256": "2d8ebda58e34609010551c8d53ab5ba59d9584c9c65dd589f47869e6f5792a65",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.9.0",
+      "manifest_signature": "eCecoYA5OXBW9OwTGp7436eNxVTWJreFke6KGv52XdUiOCt72bf++BQdoWaYhEpeNidvmAS2yqNEpjiCKrP9BQ=="
+    }
+  ],
+  "categories": [
+    "watch",
+    "monitoring",
+    "videos"
+  ],
+  "requires": {
+    "permissions": [
+      "collections.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "sfpWdFLqMsD0aRydVO7dlPSRmDqavLeYLA+aok0Yly/p9y+oWWhr7eqWZrNvPkfpxd9xwvTaJvbMQ5NdHhwFCA=="
+}

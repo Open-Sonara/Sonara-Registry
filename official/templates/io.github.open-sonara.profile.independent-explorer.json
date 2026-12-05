@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "collection_profile",
+  "id": "io.github.open-sonara.profile.independent-explorer",
+  "name": "Independent Music Explorer",
+  "description": "Monitor the independent artists, labels and authorized feeds you choose, including the records they're featured on or remix. Discoveries are shown to you; nothing is acquired automatically.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/profiles/independent-explorer.sonara-collection-profile.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/profile-independent-explorer/releases/1.0.0/template.json",
+      "manifest_sha256": "cd9f0d468f3cf91f3a592e7e1c8db25b91e8a7942f0cc3267d6c0816d44d2258",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.9.0",
+      "manifest_signature": "EC9CuqcVPkf3bJLyYQGpmL8z5qLiSxrNtKgDqlzPUWCR84BpHmQLaY8pVfTbppT3qoFD1qH78a0xDl+eBLLTAw=="
+    }
+  ],
+  "categories": [
+    "watch",
+    "monitoring",
+    "discovery"
+  ],
+  "requires": {
+    "permissions": [
+      "collections.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "RzNZRZ0OCW2QeECZAr/0nU5pGP0fFi2HFeuZhrYOblYMz5UCHmRwF9SyXEd7TPPboyumNVuuwyVwhlaTxQO1DQ=="
+}

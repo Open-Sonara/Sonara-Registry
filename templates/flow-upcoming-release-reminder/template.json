@@ -1,0 +1,155 @@
+{
+  "id": "io.github.open-sonara.flow.upcoming-release-reminder",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Upcoming release reminder",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When a release of an artist you follow is announced with a confirmed day, or its date becomes a confirmed day, Sonara reminds you a week and a day before (dates known only to the month or year wait until the day is known).",
+  "minimum_sonara_version": "1.9.0",
+  "tags": [
+    "watch",
+    "releases",
+    "reminders"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Upcoming release reminder",
+    "description": "When a release of an artist you follow is announced with a confirmed day, or its date becomes a confirmed day, Sonara reminds you a week and a day before (dates known only to the month or year wait until the day is known).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.9.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "found",
+          "type": "trigger.release.discovered",
+          "label": "Release announced",
+          "position": {
+            "x": 0,
+            "y": -80
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "moved",
+          "type": "trigger.watch.release_date_changed",
+          "label": "Release date changed",
+          "position": {
+            "x": 0,
+            "y": 80
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "confirmed",
+          "type": "logic.if",
+          "label": "Upcoming, confirmed, with a day?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "all": [
+                {
+                  "field": "release.followed",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "release.upcoming",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "release.confirmed",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "release.date_precision",
+                  "op": "eq",
+                  "value": "day"
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "remind",
+          "type": "action.watch.create_reminder",
+          "label": "Remind me",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "release_group_id": "{{trigger.release_group_id}}",
+            "offsets": "7, 1"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "found",
+          "source_port": "out",
+          "target": "confirmed",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "moved",
+          "source_port": "out",
+          "target": "confirmed",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "confirmed",
+          "source_port": "true",
+          "target": "remind",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Change “Days before” in “Remind me” (up to five, 0 is the release day). Reminders already set are kept, so a date change never doubles them.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 380,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "collections.use",
+        "library.stream"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

@@ -3,7 +3,7 @@
   "kind": "workflow",
   "id": "io.github.open-sonara.flow.missing-music-video-collection",
   "name": "Missing music video collection",
-  "description": "Every Saturday: find up to five recordings of a collection without a music video, look for their official videos and download those from authorized sources. Videos count against this workflow's own daily limit (five), apart from audio.",
+  "description": "Music video radar: every Saturday, find up to five recordings of a collection without a music video, look for their official videos and download those from authorized sources (within this workflow's own daily limit, apart from audio); and tell you when Sonara Watch finds an official video of an artist you monitor (your monitoring profile's video policy decides whether it's acquired).",
   "author": "Zoey Hart",
   "license": "AGPL-3.0-or-later",
   "repository": "https://github.com/Open-Sonara/Sonara-Templates",
@@ -13,6 +13,14 @@
     "reviewer": "Sonara maintainers"
   },
   "releases": [
+    {
+      "version": "1.1.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-missing-music-video-collection/releases/1.1.0/template.json",
+      "manifest_sha256": "afd1bbd7552ab77c72f69a56d561c956664020efce2e2bff9411098230a0252d",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.9.0",
+      "manifest_signature": "c9zc1UPYrLsKX8GubbZrP1EbkSlwoz4JGauAN1sJTn8rdD9UZOd9tJEGiAawD6LNifG4dwiS6t8WpT6q9O8PAQ=="
+    },
     {
       "version": "1.0.0",
       "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-missing-music-video-collection/releases/1.0.0/template.json",
@@ -25,7 +33,8 @@
   "categories": [
     "collections",
     "videos",
-    "acquisition"
+    "acquisition",
+    "watch"
   ],
   "requires": {
     "permissions": [
@@ -35,5 +44,5 @@
     ],
     "modules": []
   },
-  "official_signature": "qKiO/1nLBJdRp7z9yp1KOXMG359ivvwNFysmXu/PHmlp1ny9O5ScrRw7xdB0z9kSCNYRVJuoceYBRtjd+30+Bg=="
+  "official_signature": "qaO4HOOpVAfCAb6rnLqcZxL2Fo+NwXGZqJ58iryF+e73bz7dXTX0Ymxoeq8ElyO1T2GogZ3nNs/erbBVDkyJBg=="
 }

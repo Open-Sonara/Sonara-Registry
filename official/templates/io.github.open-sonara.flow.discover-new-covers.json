@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.discover-new-covers",
+  "name": "Discover new covers",
+  "description": "When you like a song, Sonara watches it for new covers, acoustic and instrumental versions in the catalog. What's found goes to your Discovery Inbox; nothing is downloaded unless the target's acquisition mode and the server allow it.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/discover-new-covers.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-discover-new-covers/releases/1.0.0/template.json",
+      "manifest_sha256": "3818fe543326cbcbf25b3e994938a5beea446516b3f1ce71d9a028259af620b1",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.9.0",
+      "manifest_signature": "h0MxADagYIym8EBNcAvIaKjKkReKnu6ZVnDSyVsqJH/rqiI8SoV8yl8x621WHBNf1kUP8s443d0HGrTr/7nnCw=="
+    }
+  ],
+  "categories": [
+    "watch",
+    "versions",
+    "discovery"
+  ],
+  "requires": {
+    "permissions": [
+      "collections.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "Q89MgQqpZYtxmPfZdXJVMtW5ymoorj5ctC+livnYOpoDJN4atiMA8fV7iYIgCpwY28KtPai8Wfi0852mVhPaBw=="
+}

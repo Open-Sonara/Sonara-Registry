@@ -3,24 +3,25 @@
   "type": "template",
   "kind": "workflow",
   "name": "Monitor favorite artists",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Zoey Hart",
   "license": "AGPL-3.0-or-later",
-  "description": "When you add an artist to your favorites, Sonara monitors them with the collection profile you choose: their releases become a collection whose missing recordings follow the profile's acquisition mode.",
-  "minimum_sonara_version": "1.7.0",
+  "description": "When you add an artist to your favorites, Sonara follows them and monitors them with the monitoring profile you choose, if the server's limits leave room: their releases become a collection whose missing recordings follow the profile's acquisition mode.",
+  "minimum_sonara_version": "1.9.0",
   "tags": [
     "collections",
     "monitoring",
-    "favorites"
+    "favorites",
+    "watch"
   ],
   "content": {
     "format": "sonara-flow",
     "format_version": 1,
     "name": "Monitor favorite artists",
-    "description": "When you add an artist to your favorites, Sonara monitors them with the collection profile you choose: their releases become a collection whose missing recordings follow the profile's acquisition mode.",
-    "version": "1.0.0",
+    "description": "When you add an artist to your favorites, Sonara follows them and monitors them with the monitoring profile you choose, if the server's limits leave room: their releases become a collection whose missing recordings follow the profile's acquisition mode.",
+    "version": "1.1.0",
     "author": "Zoey Hart",
-    "min_sonara": "1.7.0",
+    "min_sonara": "1.9.0",
     "scope": "personal",
     "graph": {
       "schema": 1,
@@ -57,14 +58,16 @@
         },
         {
           "id": "monitor",
-          "type": "action.collection.monitor_artist",
-          "label": "Monitor them",
+          "type": "action.watch.follow_artist",
+          "label": "Follow and monitor them",
           "position": {
             "x": 600,
             "y": 0
           },
           "config": {
             "artist_id": "{{trigger.artist_id}}",
+            "follow": true,
+            "monitor": true,
             "profile_id": null
           },
           "group": null,
@@ -80,7 +83,7 @@
           },
           "config": {
             "title": "Monitoring {{trigger.artist.name}}",
-            "body": "Releases of {{trigger.artist.name}} now follow your collection profile."
+            "body": "You follow {{trigger.artist.name}}, and their releases follow your monitoring profile."
           },
           "group": null,
           "disabled": false
@@ -113,7 +116,7 @@
       "notes": [
         {
           "id": "note1",
-          "text": "Choose the profile in “Monitor them” (empty: the whole discography with the default acquisition mode). Monitoring has to be turned on for the server (Collections → Settings).",
+          "text": "Choose the profile in “Follow and monitor them” (empty: your default monitoring profile). Monitoring has to be turned on for the server, and the server's limit of monitored artists applies: over it, the step fails and says so.",
           "position": {
             "x": 0,
             "y": -220

@@ -1,0 +1,121 @@
+{
+  "id": "io.github.open-sonara.flow.discover-new-covers",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Discover new covers",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When you like a song, Sonara watches it for new covers, acoustic and instrumental versions in the catalog. What's found goes to your Discovery Inbox; nothing is downloaded unless the target's acquisition mode and the server allow it.",
+  "minimum_sonara_version": "1.9.0",
+  "tags": [
+    "watch",
+    "versions",
+    "discovery"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Discover new covers",
+    "description": "When you like a song, Sonara watches it for new covers, acoustic and instrumental versions in the catalog. What's found goes to your Discovery Inbox; nothing is downloaded unless the target's acquisition mode and the server allow it.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.9.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "liked",
+          "type": "trigger.track.liked",
+          "label": "Track liked",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "song",
+          "type": "logic.if",
+          "label": "Its song is known?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "field": "expr:trigger.track.composition_id",
+              "op": "exists"
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "watch",
+          "type": "action.watch.monitor_composition",
+          "label": "Watch it for new versions",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "composition_id": "{{trigger.track.composition_id}}",
+            "version_types": [
+              "cover",
+              "acoustic",
+              "instrumental"
+            ],
+            "min_confidence": 0.9,
+            "max_versions": 5
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "liked",
+          "source_port": "out",
+          "target": "song",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "song",
+          "source_port": "true",
+          "target": "watch",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Only tracks whose song (composition) is confirmed can be watched. Change the kinds of versions in “Watch it for new versions”; the server's limits on monitored targets apply.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 380,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "collections.use"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

@@ -3,7 +3,7 @@
   "kind": "workflow",
   "id": "io.github.open-sonara.flow.collection-budget-protection",
   "name": "Collection budget protection",
-  "description": "When the estimated cloud cost reaches 90 % of the budget, collection replication and other background transfers wait for the next billing period, and the administrators are told. Automatic collection acquisition already waits by itself when its limits are reached.",
+  "description": "Monitoring budget protection: when the estimated cloud cost reaches 90 % of the budget, collection replication and other background transfers wait for the next billing period; when a monitoring budget runs out (a provider's daily requests, the catalog total), low-priority checks wait for the next run and the administrators are told. Automatic acquisition already waits by itself when its limits are reached.",
   "author": "Zoey Hart",
   "license": "AGPL-3.0-or-later",
   "repository": "https://github.com/Open-Sonara/Sonara-Templates",
@@ -13,6 +13,14 @@
     "reviewer": "Sonara maintainers"
   },
   "releases": [
+    {
+      "version": "1.1.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-collection-budget-protection/releases/1.1.0/template.json",
+      "manifest_sha256": "db68b0f9382aa5ef6a9507ca2ccc8a04ed825678fcedaa1827c323ff45565a5e",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.9.0",
+      "manifest_signature": "5RESTrIL7UCKTek6evGnFmR3ZIU85JzHXGuZkjN8fhfJmwVdzt8txj63An7Di7E47KZF5ODBTpsHYersfhFzBQ=="
+    },
     {
       "version": "1.0.0",
       "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-collection-budget-protection/releases/1.0.0/template.json",
@@ -25,7 +33,8 @@
   "categories": [
     "collections",
     "storage",
-    "budget"
+    "budget",
+    "watch"
   ],
   "requires": {
     "permissions": [
@@ -34,5 +43,5 @@
     ],
     "modules": []
   },
-  "official_signature": "Z3q4lAJUggFqufQwY3Se5jDwb7/yZT8AdyHM3y2AsMxUXOV0dsGDlM8kVZJ4+nt4s8b7p9FaqlZZRlREoPwyDw=="
+  "official_signature": "9QhYGnHo4EEmZ46QsuBF3QGV8lII5feK5LlyPe7kA/IRVn7dtBJmnftrVec0iguNfRfIjNY5pxyx1hTDjo9PBw=="
 }

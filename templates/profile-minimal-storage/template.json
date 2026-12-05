@@ -1,0 +1,51 @@
+{
+  "id": "io.github.open-sonara.profile.minimal-storage",
+  "type": "template",
+  "kind": "collection_profile",
+  "name": "Minimal Storage Listener",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Get told about discoveries without automatic acquisition, keep within 5 GB, prefer efficient audio formats, leave out extra editions, remasters and regional duplicates, and never keep two copies of a recording. Quality follows Sonara Quality's Storage Efficient profile.",
+  "minimum_sonara_version": "1.9.0",
+  "tags": [
+    "watch",
+    "monitoring",
+    "storage"
+  ],
+  "content": {
+    "format": "sonara-collection-profile",
+    "format_version": 1,
+    "name": "Minimal Storage Listener",
+    "description": "Get told about discoveries without automatic acquisition, keep within 5 GB, prefer efficient audio formats, leave out extra editions, remasters and regional duplicates, and never keep two copies of a recording. Quality follows Sonara Quality's Storage Efficient profile.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.9.0",
+    "settings": {
+      "mode": "studio",
+      "release_types": [
+        "album"
+      ],
+      "preferred_edition": "standard",
+      "include_deluxe_editions": false,
+      "include_bonus_tracks": false,
+      "acquisition_mode": "suggest",
+      "notify": true,
+      "max_storage_gb": 5,
+      "quality": {
+        "profile_key": "storage_efficient"
+      },
+      "storage": {
+        "prefer_efficient_formats": true,
+        "avoid_duplicates": true
+      },
+      "exclusions": {
+        "presets": [
+          "live_albums",
+          "regional_duplicates",
+          "remasters"
+        ]
+      }
+    }
+  }
+}

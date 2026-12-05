@@ -1,0 +1,35 @@
+{
+  "id": "io.github.open-sonara.profile.audiophile",
+  "type": "template",
+  "kind": "collection_profile",
+  "name": "Flexible Audiophile",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Prefer verified lossless recordings and high-confidence matches. Quality follows Sonara Quality's Flexible Audiophile profile: a lossy copy is accepted as a temporary fallback and Sonara Quality looks for the upgrade (verified lossless counts as such only after analysis); different masterings are always kept apart.",
+  "minimum_sonara_version": "1.9.0",
+  "tags": [
+    "watch",
+    "monitoring",
+    "quality"
+  ],
+  "content": {
+    "format": "sonara-collection-profile",
+    "format_version": 1,
+    "name": "Flexible Audiophile",
+    "description": "Prefer verified lossless recordings and high-confidence matches. Quality follows Sonara Quality's Flexible Audiophile profile: a lossy copy is accepted as a temporary fallback and Sonara Quality looks for the upgrade (verified lossless counts as such only after analysis); different masterings are always kept apart.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.9.0",
+    "settings": {
+      "mode": "full",
+      "acquisition_mode": "suggest",
+      "min_confidence": 0.95,
+      "quality": {
+        "profile_key": "flexible_audiophile",
+        "lossless": true,
+        "prefer_verified": true
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "collection_profile",
+  "id": "io.github.open-sonara.profile.release-day-collector",
+  "name": "Release Day Collector",
+  "description": "Monitor new albums, EPs and singles and request them on release day from authorized sources: automatically where the server allows it and you may request downloads, otherwise for approval or through your wishlist. Older releases found later are only shown to you.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/profiles/release-day-collector.sonara-collection-profile.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/profile-release-day-collector/releases/1.0.0/template.json",
+      "manifest_sha256": "d2c724ee28b1bdc7899db0aaa594e1f0f739aa8080e86ae6a55742d3e9dc078e",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.9.0",
+      "manifest_signature": "2yQV3iRASLL5s2cab7/I4PMgaARtaF+mmjGBATfkSi4FQ89g92+zLLITITWazPc3NpVlfniLf7s2BUvNglQHCA=="
+    }
+  ],
+  "categories": [
+    "watch",
+    "monitoring",
+    "releases"
+  ],
+  "requires": {
+    "permissions": [
+      "collections.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "E/mVELcTKuaX+FtML0TMXEqJp5p4lv4K3Sli4AAtIsSAhD4uCDPz+3MzWrAZc7x0rOlyEnqPssjCklo9kO7eDg=="
+}

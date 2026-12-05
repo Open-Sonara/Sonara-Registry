@@ -1,0 +1,37 @@
+{
+  "id": "io.github.open-sonara.profile.cloud-streaming",
+  "type": "template",
+  "kind": "collection_profile",
+  "name": "Hybrid Cloud Listener",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Add eligible releases to your wishlist for acquisition, keep the originals on local storage and let Sonara Storage's replication policies make cloud copies and streaming variants. Quality follows Sonara Quality's Hybrid Cloud profile.",
+  "minimum_sonara_version": "1.9.0",
+  "tags": [
+    "watch",
+    "monitoring",
+    "cloud"
+  ],
+  "content": {
+    "format": "sonara-collection-profile",
+    "format_version": 1,
+    "name": "Hybrid Cloud Listener",
+    "description": "Add eligible releases to your wishlist for acquisition, keep the originals on local storage and let Sonara Storage's replication policies make cloud copies and streaming variants. Quality follows Sonara Quality's Hybrid Cloud profile.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.9.0",
+    "settings": {
+      "mode": "full",
+      "acquisition_mode": "wishlist",
+      "quality": {
+        "profile_key": "hybrid_cloud"
+      },
+      "storage": {
+        "keep_local_original": true,
+        "replicate": true,
+        "cloud_variants": true
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "io.github.open-sonara.profile.discography-collector",
+  "type": "template",
+  "kind": "collection_profile",
+  "name": "Discography Collector",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Monitor new releases and newly discovered older albums, EPs and singles, and keep your collections' requirements up to date. Acquisitions wait for your approval.",
+  "minimum_sonara_version": "1.9.0",
+  "tags": [
+    "watch",
+    "monitoring",
+    "discography"
+  ],
+  "content": {
+    "format": "sonara-collection-profile",
+    "format_version": 1,
+    "name": "Discography Collector",
+    "description": "Monitor new releases and newly discovered older albums, EPs and singles, and keep your collections' requirements up to date. Acquisitions wait for your approval.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.9.0",
+    "settings": {
+      "mode": "full",
+      "release_types": [
+        "album",
+        "ep",
+        "single"
+      ],
+      "acquisition_mode": "ask",
+      "actions": {
+        "older_release": "ask"
+      },
+      "notify": true
+    }
+  }
+}

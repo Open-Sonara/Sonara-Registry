@@ -3,7 +3,7 @@
   "kind": "workflow",
   "id": "io.github.open-sonara.flow.weekly-collection-report",
   "name": "Weekly collection report",
-  "description": "Every Monday morning: what happened to your collections in the last week — releases discovered, collections completed, recordings acquired and failed, what's still missing and what's closest to complete.",
+  "description": "Weekly music digest: every Monday morning, your collections' week (releases discovered, collections completed, recordings acquired and failed, what's missing and closest to complete) and Sonara Watch's (upcoming releases of the artists you follow or monitor, recent discoveries, reminders and monitoring activity).",
   "author": "Zoey Hart",
   "license": "AGPL-3.0-or-later",
   "repository": "https://github.com/Open-Sonara/Sonara-Templates",
@@ -13,6 +13,14 @@
     "reviewer": "Sonara maintainers"
   },
   "releases": [
+    {
+      "version": "1.1.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-weekly-collection-report/releases/1.1.0/template.json",
+      "manifest_sha256": "12123a33efcb57ce33e6c57a50b8f7af45f50baaf6d81fa99903b69b317ea174",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.9.0",
+      "manifest_signature": "Fg3wZWVxLj6Y5k9pWkGqjmfsL5H30l/STx7eCS/R6YscXtZ7feL2Vf0Zyu3EAFXbxdjhNIaaE5DbtCLPsqLyAQ=="
+    },
     {
       "version": "1.0.0",
       "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-weekly-collection-report/releases/1.0.0/template.json",
@@ -24,7 +32,8 @@
   ],
   "categories": [
     "collections",
-    "reports"
+    "reports",
+    "watch"
   ],
   "requires": {
     "permissions": [
@@ -32,5 +41,5 @@
     ],
     "modules": []
   },
-  "official_signature": "NbQFbq7EfeIeQzTMU7GwKCD/yNePof+TntVwak+Qj+tvdb/bgzl8FZ2shtvaRgjMfd6hoyJBdRXZJzXv4xXTCg=="
+  "official_signature": "MUc1nZk9KrW1Eer734jK4j7v637sgptfV820dxc4wvcfy6qXRPvuVtEhd9vI1We1d4G5Kl3gE66VqKlq7NLkCg=="
 }

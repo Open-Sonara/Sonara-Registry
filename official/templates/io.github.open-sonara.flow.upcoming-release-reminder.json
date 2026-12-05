@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.upcoming-release-reminder",
+  "name": "Upcoming release reminder",
+  "description": "When a release of an artist you follow is announced with a confirmed day, or its date becomes a confirmed day, Sonara reminds you a week and a day before (dates known only to the month or year wait until the day is known).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/upcoming-release-reminder.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-upcoming-release-reminder/releases/1.0.0/template.json",
+      "manifest_sha256": "c9ae6d185a985297913cb704363e7bc8aab7c14d991748b992daae8fba10f1ac",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.9.0",
+      "manifest_signature": "DAjpDNR6jm9TMQdkq7leYlFj0sfJYc/0jlyUuLT1nq9k8vfXrEtgdr+DlTvm0czhLH3ukXYiSUO6aFLMe1CCBA=="
+    }
+  ],
+  "categories": [
+    "watch",
+    "releases",
+    "reminders"
+  ],
+  "requires": {
+    "permissions": [
+      "collections.use",
+      "library.stream"
+    ],
+    "modules": []
+  },
+  "official_signature": "s+UuplXJvE1I5scS0HtyiiRqA1EW37OGo7auMBaXbAj7WDWeFOcgCumYV72IoOHOEtgpXsOeAnpry+t/upenAw=="
+}
