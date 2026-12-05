@@ -4,12 +4,16 @@
     python scripts/check_registry.py --fetch         # also download every release manifest and verify it
     python scripts/check_registry.py --public-key <base64>   # also verify registry.json.sig (needs cryptography)
     python scripts/check_registry.py --workflow FILE  # check Sonara Flow workflow files (.sonara-flow.json)
+    python scripts/check_registry.py --profile FILE   # check monitoring profile files (.sonara-collection-profile.json)
 
 Sonara skips entries that break these rules (and reports them), and refuses release manifests whose checksum,
 signature, id or version don't match. This script reports the same problems up front. Workflow templates
 (``kind: workflow``, whose ``content`` is a Sonara Flow workflow file) are checked for their format and graph shape
 (:func:`check_workflow`): Sonara checks the node types and their settings against its own catalogue when someone
 uses one (``uv run python -m sonara.services.flow.portable FILE`` in Sonara does the same from the command line).
+Monitoring profile templates (``kind: collection_profile`` whose ``content`` is a portable profile file) are checked
+for their format and for ids of someone's server or secrets (:func:`check_profile`); Sonara checks the settings
+themselves when someone uses one.
 Standard library only, except for signature checks.
 """
 
@@ -38,6 +42,7 @@ TEMPLATE_KINDS = {"layout", "smart_playlist", "widget", "organization", "inbox_r
 # Sonara Flow workflow files (format_version 1; the limits are Sonara's graph limits)
 WORKFLOW_KEYS = {"format", "format_version", "name", "description", "version", "author", "min_sonara", "scope",
                  "graph", "options", "requires", "needs_setup"}  # fmt: skip
+PROFILE_KEYS = {"format", "format_version", "name", "description", "version", "author", "min_sonara", "settings"}
 NODE_ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 NODE_TYPE = re.compile(r"^[a-z][a-z0-9_]*(\.[a-z0-9][a-z0-9_-]*)+$")
 UUID = re.compile(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
@@ -189,6 +194,49 @@ def check_workflow(where: str, flow: Any) -> list[str]:
     return problems
 
 
+def _keys(value: Any, depth: int = 0) -> list[str]:
+    if depth > 30:
+        return []
+    if isinstance(value, dict):
+        return [*map(str, value), *(k for item in value.values() for k in _keys(item, depth + 1))]
+    if isinstance(value, list):
+        return [k for item in value for k in _keys(item, depth + 1)]
+    return []
+
+
+def check_profile(where: str, profile: Any) -> list[str]:
+    """A portable monitoring profile file (Sonara Collections and Sonara Watch): its format, and settings without ids
+    of someone's server or secrets. Sonara checks the settings themselves when the profile is used."""
+    if not isinstance(profile, dict):
+        return [f"{where}: a profile file (a JSON object)"]
+    problems = []
+    if profile.get("format") != "sonara-collection-profile":
+        problems.append(f'{where}.format: "sonara-collection-profile"')
+    if profile.get("format_version") != 1:
+        problems.append(f"{where}.format_version: 1")
+    unknown = sorted(set(profile) - PROFILE_KEYS)
+    if unknown:
+        problems.append(f"{where}: unknown keys {', '.join(unknown)}")
+    name = profile.get("name")
+    if not isinstance(name, str) or not 0 < len(name.strip()) <= 100:
+        problems.append(f"{where}.name: 1 to 100 characters")
+    if not profile.get("description") or len(str(profile.get("description"))) > 1000:
+        problems.append(f"{where}.description: what it does, at most 1000 characters")
+    for key in ("version", "min_sonara"):
+        if not SEMVER.fullmatch(str(profile.get(key, ""))):
+            problems.append(f"{where}.{key}: a version like 1.0.0")
+    settings = profile.get("settings")
+    if not isinstance(settings, dict) or not settings:
+        problems.append(f"{where}.settings: an object")
+    else:
+        texts = _strings(settings)
+        if any(UUID.fullmatch(t.strip()) for t in texts):
+            problems.append(f"{where}.settings: holds an id of someone's server (a UUID)")
+        if any(t.startswith("enc:v1:") for t in texts) or {"password", "secret", "token"} & set(_keys(settings)):
+            problems.append(f"{where}.settings: holds a secret")
+    return problems
+
+
 def check_template_manifest(where: str, data: Any) -> list[str]:
     """A template release manifest (``template.json``); workflow templates' content is a workflow file."""
     if not isinstance(data, dict):
@@ -208,6 +256,10 @@ def check_template_manifest(where: str, data: Any) -> list[str]:
         problems += check_workflow(f"{where}.content", data["content"])
         if data["content"].get("version") not in (None, data.get("version")):
             problems.append(f"{where}: the workflow's version and the template's version differ")
+    elif data.get("kind") == "collection_profile":
+        problems += check_profile(f"{where}.content", data["content"])
+        if data["content"].get("version") not in (None, data.get("version")):
+            problems.append(f"{where}: the profile's version and the template's version differ")
     return problems
 
 
@@ -381,17 +433,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--path", type=Path, default=ROOT / "registry.json")
     parser.add_argument("--workflow", type=Path, action="append", default=[],
                         help="check a Sonara Flow workflow file instead (repeatable)")  # fmt: skip
+    parser.add_argument("--profile", type=Path, action="append", default=[],
+                        help="check a monitoring profile file instead (repeatable)")  # fmt: skip
     args = parser.parse_args(argv)
-    if args.workflow:
+    if args.workflow or args.profile:
         found = []
-        for path in args.workflow:
+        files = [(p, check_workflow) for p in args.workflow] + [(p, check_profile) for p in args.profile]
+        for path, check in files:
             try:
-                found += check_workflow(path.name, json.loads(path.read_text(encoding="utf-8")))
+                found += check(path.name, json.loads(path.read_text(encoding="utf-8")))
             except (OSError, ValueError) as exc:
                 found.append(f"{path.name}: can't be read as JSON ({exc.__class__.__name__})")
         for problem in found:
             print(problem, file=sys.stderr)
-        print(f"{len(args.workflow)} workflow files, {len(found)} problems")
+        print(f"{len(args.workflow)} workflow files, {len(args.profile)} profile files, {len(found)} problems")
         return 1 if found else 0
     raw = args.path.read_bytes()
     try:

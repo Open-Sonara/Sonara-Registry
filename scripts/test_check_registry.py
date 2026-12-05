@@ -9,7 +9,7 @@ from pathlib import Path
 
 import build_registry
 import pytest
-from check_registry import check_index, main
+from check_registry import check_index, check_local_templates, main
 
 GOOD = {
     "registry_version": 2,
@@ -233,6 +233,79 @@ def test_workflows_are_copied_in_from_sonara_templates(tmp_path: Path, monkeypat
     (root / "entries").mkdir()
     built, _, problems = build_registry.build()
     assert problems == [] and json.loads(built)["entries"][0]["id"] == "io.github.open-sonara.flow.gym"
+
+
+def profile(**extra: object) -> dict:
+    return {"format": "sonara-collection-profile", "format_version": 1, "name": "Casual Listener",
+            "description": "Get told about new releases.", "version": "1.0.0", "author": "Zoey Hart",
+            "min_sonara": "1.9.0", "settings": {"mode": "future", "acquisition_mode": "suggest", "notify": True},
+            **extra}  # fmt: skip
+
+
+def test_profiles_are_copied_in_from_sonara_templates(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Sonara Watch (Phase 37): the official monitoring profiles listed under "profiles" become signed
+    collection_profile templates, next to the workflows."""
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+    source, root = tmp_path / "Sonara-Templates", tmp_path / "registry"
+    (source / "workflows").mkdir(parents=True)
+    (source / "profiles").mkdir()
+    (root / "templates").mkdir(parents=True)
+    (source / "workflows" / "gym.sonara-flow.json").write_text(json.dumps(workflow()), encoding="utf-8")
+    file = source / "profiles" / "casual.sonara-collection-profile.json"
+    file.write_text(json.dumps(profile()), encoding="utf-8")
+    listing = {"templates": [{"file": "workflows/gym.sonara-flow.json", "id": "io.github.open-sonara.flow.gym"}],
+               "profiles": [{"file": "profiles/casual.sonara-collection-profile.json",
+                             "id": "io.github.open-sonara.profile.casual", "tags": ["watch", "monitoring"]}]}  # fmt: skip
+    (source / "templates.json").write_text(json.dumps(listing), encoding="utf-8")
+    monkeypatch.setattr(build_registry, "ROOT", root)
+    assert build_registry.import_workflows(source) == [
+        "templates/flow-gym/releases/1.0.0/template.json",
+        "templates/profile-casual/releases/1.0.0/template.json",
+    ]
+    copied = json.loads((root / "templates" / "profile-casual" / "template.json").read_text(encoding="utf-8"))
+    assert copied["kind"] == "collection_profile" and copied["content"] == profile()
+    assert copied["minimum_sonara_version"] == "1.9.0" and copied["tags"] == ["watch", "monitoring"]
+    assert build_registry.import_workflows(source) == []
+    file.write_text(json.dumps(profile(description="Changed")), encoding="utf-8")
+    with pytest.raises(SystemExit, match="bump"):
+        build_registry.import_workflows(source)
+    for bad, problem in (({"format": "sonara-flow"}, "format"), ({"settings": {"token": "x"}}, "secret"),
+                         ({"settings": {"id": "0f8fad5b-d9cb-469f-a165-70867728950e"}}, "UUID"),
+                         ({"extra": 1}, "unknown keys")):  # fmt: skip
+        file.write_text(json.dumps(profile(version="1.1.0", **bad)), encoding="utf-8")
+        with pytest.raises(SystemExit, match=problem):
+            build_registry.import_workflows(source)
+    file.write_text(json.dumps(profile(description="Changed", version="1.1.0")), encoding="utf-8")
+    assert build_registry.import_workflows(source) == ["templates/profile-casual/releases/1.1.0/template.json"]
+
+    key = Ed25519PrivateKey.generate()
+    pub = key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+    (root / "registry.pub").write_text(base64.b64encode(pub).decode() + "\n", encoding="ascii")
+    build_registry.template_entries(key)
+    entry = json.loads(
+        (root / "official" / "templates" / "io.github.open-sonara.profile.casual.json").read_text(encoding="utf-8")
+    )
+    assert entry["kind"] == "collection_profile" and entry["categories"] == ["watch", "monitoring"]
+    assert entry["requires"] == {"permissions": ["collections.use"], "modules": []}
+    assert entry["repository"] == "https://github.com/Open-Sonara/Sonara-Templates"
+    assert entry["documentation"].endswith("/profiles/casual.sonara-collection-profile.json")
+    assert [r["version"] for r in entry["releases"]] == ["1.1.0", "1.0.0"]
+    (root / "entries").mkdir()
+    built, _, problems = build_registry.build()
+    assert problems == [] and len(json.loads(built)["entries"]) == 2
+    assert check_local_templates(root) == []
+
+
+def test_profile_files_from_the_command_line(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    good, bad = tmp_path / "good.json", tmp_path / "bad.json"
+    good.write_text(json.dumps(profile()), encoding="utf-8")
+    bad.write_text(json.dumps(profile(format_version=2, min_sonara="soon")), encoding="utf-8")
+    assert main(["--profile", str(good)]) == 0
+    assert main(["--profile", str(good), "--profile", str(bad)]) == 1
+    err = capsys.readouterr().err
+    assert "bad.json.format_version: 1" in err and "bad.json.min_sonara" in err
 
 
 def test_collection_template_kinds() -> None:
