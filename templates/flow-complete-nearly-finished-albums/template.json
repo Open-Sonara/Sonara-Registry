@@ -1,0 +1,200 @@
+{
+  "id": "io.github.open-sonara.flow.complete-nearly-finished-albums",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Complete nearly finished albums",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When an album you collect reaches 80 % (change it in the trigger's filter) and only a few recordings are missing: preview what completing it means, then request the rest through the album's acquisition mode (suggest, wishlist, approval or automatic) within the server's limits.",
+  "minimum_sonara_version": "1.7.0",
+  "tags": [
+    "collections",
+    "acquisition",
+    "albums"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Complete nearly finished albums",
+    "description": "When an album you collect reaches 80 % (change it in the trigger's filter) and only a few recordings are missing: preview what completing it means, then request the rest through the album's acquisition mode (suggest, wishlist, approval or automatic) within the server's limits.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.7.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "threshold",
+          "type": "trigger.collection.threshold_reached",
+          "label": "Album nearly complete",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "filter": {
+              "all": [
+                {
+                  "field": "expr:trigger.measure",
+                  "op": "eq",
+                  "value": "ownership"
+                },
+                {
+                  "field": "expr:trigger.value",
+                  "op": "gte",
+                  "value": 80
+                },
+                {
+                  "any": [
+                    {
+                      "field": "collection.kind",
+                      "op": "eq",
+                      "value": "release"
+                    },
+                    {
+                      "field": "collection.kind",
+                      "op": "eq",
+                      "value": "release_group"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "few",
+          "type": "logic.if",
+          "label": "Only a few missing?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "all": [
+                {
+                  "field": "collection.missing",
+                  "op": "gt",
+                  "value": 0
+                },
+                {
+                  "field": "collection.missing",
+                  "op": "lte",
+                  "value": 5
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "preview",
+          "type": "action.collection.preview",
+          "label": "Preview completing it",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "collection_id": "{{trigger.collection_id}}",
+            "include_replication": true,
+            "wait": true,
+            "wait_timeout": 3600
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "complete",
+          "type": "action.collection.complete",
+          "label": "Request the rest",
+          "position": {
+            "x": 900,
+            "y": 0
+          },
+          "config": {
+            "collection_id": "{{trigger.collection_id}}",
+            "preview_job_id": "{{nodes.preview.job_id}}"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell",
+          "type": "action.notify.in_app",
+          "label": "Tell me",
+          "position": {
+            "x": 1200,
+            "y": 0
+          },
+          "config": {
+            "title": "Completing {{trigger.collection.name}}",
+            "body": "The {{trigger.collection.missing}} missing recordings were requested through the album's acquisition mode."
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "threshold",
+          "source_port": "out",
+          "target": "few",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "few",
+          "source_port": "true",
+          "target": "preview",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "preview",
+          "source_port": "out",
+          "target": "complete",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "complete",
+          "source_port": "out",
+          "target": "tell",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Nothing is downloaded from anywhere but your authorized sources, and only when the album's acquisition mode and your permissions allow it; otherwise the recordings are suggested or wishlisted.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 380,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "collections.use"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

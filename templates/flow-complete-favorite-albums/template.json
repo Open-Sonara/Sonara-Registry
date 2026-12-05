@@ -1,0 +1,241 @@
+{
+  "id": "io.github.open-sonara.flow.complete-favorite-albums",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Complete favorite albums",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When you add an album to your favorites and it isn't complete: it becomes a collection, Sonara finds the tracks it's missing and asks for them with approval (Downloads → waiting for approval), from authorized sources only.",
+  "minimum_sonara_version": "1.7.0",
+  "tags": [
+    "collections",
+    "acquisition",
+    "favorites"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Complete favorite albums",
+    "description": "When you add an album to your favorites and it isn't complete: it becomes a collection, Sonara finds the tracks it's missing and asks for them with approval (Downloads → waiting for approval), from authorized sources only.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.7.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "liked",
+          "type": "trigger.album.liked",
+          "label": "Album liked",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "incomplete",
+          "type": "logic.if",
+          "label": "Not complete?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "any": [
+                {
+                  "field": "album.complete",
+                  "op": "eq",
+                  "value": false
+                },
+                {
+                  "field": "album.complete",
+                  "op": "not_exists"
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "collection",
+          "type": "action.collection.create",
+          "label": "Make it a collection",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "kind": "release",
+            "name": "{{trigger.album.title}}",
+            "album_id": "{{trigger.album_id}}",
+            "acquisition_mode": "ask",
+            "reuse": true
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "scan",
+          "type": "action.collection.scan",
+          "label": "Check its tracklist",
+          "position": {
+            "x": 900,
+            "y": 0
+          },
+          "config": {
+            "collection_id": "{{nodes.collection.collection_id}}",
+            "wait": true,
+            "wait_timeout": 3600
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "missing",
+          "type": "action.collection.find_missing",
+          "label": "Find the missing tracks",
+          "position": {
+            "x": 1200,
+            "y": 0
+          },
+          "config": {
+            "collection_id": "{{nodes.collection.collection_id}}",
+            "limit": 50
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "any",
+          "type": "logic.if",
+          "label": "Anything missing?",
+          "position": {
+            "x": 1500,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "field": "expr:nodes.missing.count",
+              "op": "gt",
+              "value": 0
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "complete",
+          "type": "action.collection.complete",
+          "label": "Ask for them",
+          "position": {
+            "x": 1800,
+            "y": 0
+          },
+          "config": {
+            "collection_id": "{{nodes.collection.collection_id}}"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell",
+          "type": "action.notify.in_app",
+          "label": "Tell me",
+          "position": {
+            "x": 2100,
+            "y": 0
+          },
+          "config": {
+            "title": "Missing tracks of {{trigger.album.title}} requested",
+            "body": "{{nodes.missing.count}} tracks wait for approval before they're downloaded."
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "liked",
+          "source_port": "out",
+          "target": "incomplete",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "incomplete",
+          "source_port": "true",
+          "target": "collection",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "collection",
+          "source_port": "out",
+          "target": "scan",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "scan",
+          "source_port": "out",
+          "target": "missing",
+          "target_port": "in"
+        },
+        {
+          "id": "e5",
+          "source": "missing",
+          "source_port": "out",
+          "target": "any",
+          "target_port": "in"
+        },
+        {
+          "id": "e6",
+          "source": "any",
+          "source_port": "true",
+          "target": "complete",
+          "target_port": "in"
+        },
+        {
+          "id": "e7",
+          "source": "complete",
+          "source_port": "out",
+          "target": "tell",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "The album's collection uses the acquisition mode “Request approval”: someone who may approve downloads decides about each one. You need to be allowed to request downloads.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 380,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "acquisition.request",
+        "collections.use"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

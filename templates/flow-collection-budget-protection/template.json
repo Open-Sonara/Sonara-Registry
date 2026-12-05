@@ -1,0 +1,168 @@
+{
+  "id": "io.github.open-sonara.flow.collection-budget-protection",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Collection budget protection",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When the estimated cloud cost reaches 90 % of the budget, collection replication and other background transfers wait for the next billing period, and the administrators are told. Automatic collection acquisition already waits by itself when its limits are reached.",
+  "minimum_sonara_version": "1.7.0",
+  "tags": [
+    "collections",
+    "storage",
+    "budget"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Collection budget protection",
+    "description": "When the estimated cloud cost reaches 90 % of the budget, collection replication and other background transfers wait for the next billing period, and the administrators are told. Automatic collection acquisition already waits by itself when its limits are reached.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.7.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "budget",
+          "type": "trigger.storage.budget_threshold_reached",
+          "label": "Budget threshold",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "filter": {
+              "field": "expr:trigger.scope",
+              "op": "eq",
+              "value": "installation"
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "high",
+          "type": "logic.if",
+          "label": "At 90 % or more?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "field": "expr:trigger.percent",
+              "op": "gte",
+              "value": 90
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "pause",
+          "type": "action.storage.pause_background",
+          "label": "Defer replication",
+          "position": {
+            "x": 600,
+            "y": -120
+          },
+          "config": {
+            "kinds": [
+              "replication"
+            ],
+            "until": "billing_period",
+            "reason": "collection budget protection"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "downloads",
+          "type": "action.storage.pause_acquisitions",
+          "label": "Pause downloads too",
+          "position": {
+            "x": 600,
+            "y": 120
+          },
+          "config": {},
+          "group": null,
+          "disabled": true
+        },
+        {
+          "id": "alert",
+          "type": "action.notify.admin_alert",
+          "label": "Tell the administrators",
+          "position": {
+            "x": 900,
+            "y": -120
+          },
+          "config": {
+            "title": "Collections: cloud budget at {{trigger.percent}} %",
+            "body": "Estimated {{trigger.estimated_cost}} {{trigger.currency}} of {{trigger.allowance}}. Collection replication waits for the next billing period. This is an estimate, not the provider's bill.",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "budget",
+          "source_port": "out",
+          "target": "high",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "high",
+          "source_port": "true",
+          "target": "pause",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "high",
+          "source_port": "true",
+          "target": "downloads",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "pause",
+          "source_port": "out",
+          "target": "alert",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "“Pause downloads too” is off: it would pause everyone's downloads, not only collections'. Turn it on if that's what you want; resume them from Downloads.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 380,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "acquisition.manage",
+        "storage.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

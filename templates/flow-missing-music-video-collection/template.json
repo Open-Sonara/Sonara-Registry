@@ -1,0 +1,197 @@
+{
+  "id": "io.github.open-sonara.flow.missing-music-video-collection",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Missing music video collection",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Every Saturday: find up to five recordings of a collection without a music video, look for their official videos and download those from authorized sources. Videos count against this workflow's own daily limit (five), apart from audio.",
+  "minimum_sonara_version": "1.7.0",
+  "tags": [
+    "collections",
+    "videos",
+    "acquisition"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Missing music video collection",
+    "description": "Every Saturday: find up to five recordings of a collection without a music video, look for their official videos and download those from authorized sources. Videos count against this workflow's own daily limit (five), apart from audio.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.7.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "weekly",
+          "type": "trigger.schedule",
+          "label": "Every Saturday",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "weekly",
+            "days": [
+              "sat"
+            ],
+            "time": "10:00",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "missing",
+          "type": "action.collection.find_missing_videos",
+          "label": "Recordings without a video",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "collection_id": null,
+            "limit": 5
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "each",
+          "type": "logic.foreach",
+          "label": "For each",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "items": "{{nodes.missing.items}}"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "videos",
+          "type": "action.discover.find_videos",
+          "label": "Find its video",
+          "position": {
+            "x": 900,
+            "y": 0
+          },
+          "config": {
+            "track_id": "{{item.track_id}}"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "found",
+          "type": "logic.if",
+          "label": "Found one?",
+          "position": {
+            "x": 1200,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "field": "expr:nodes.videos.count",
+              "op": "gt",
+              "value": 0
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "queue",
+          "type": "action.acquisition.queue",
+          "label": "Download it",
+          "position": {
+            "x": 1500,
+            "y": 0
+          },
+          "config": {
+            "mode": "url",
+            "media": "video",
+            "url": "{{nodes.videos.items[0].url}}"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "weekly",
+          "source_port": "out",
+          "target": "missing",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "missing",
+          "source_port": "out",
+          "target": "each",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "each",
+          "source_port": "item",
+          "target": "videos",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "videos",
+          "source_port": "out",
+          "target": "found",
+          "target_port": "in"
+        },
+        {
+          "id": "e5",
+          "source": "found",
+          "source_port": "true",
+          "target": "queue",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Choose the collection in “Recordings without a video”. Official videos found with confidence are linked by themselves; the rest wait in Videos → Review.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 380,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {
+      "daily_acquisitions": 5
+    },
+    "requires": {
+      "permissions": [
+        "acquisition.request",
+        "collections.use",
+        "metadata.edit"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "missing",
+        "field": "collection_id"
+      }
+    ]
+  }
+}

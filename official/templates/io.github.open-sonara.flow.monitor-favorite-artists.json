@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.monitor-favorite-artists",
+  "name": "Monitor favorite artists",
+  "description": "When you add an artist to your favorites, Sonara monitors them with the collection profile you choose: their releases become a collection whose missing recordings follow the profile's acquisition mode.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/monitor-favorite-artists.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-monitor-favorite-artists/releases/1.0.0/template.json",
+      "manifest_sha256": "7a33c66b558601b0003891938763cf0bf71694ce66a85e1d028d9149d1e78222",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.7.0",
+      "manifest_signature": "qzLxavyzBtRq379i/acQMAFkIJAV3C4saijx7+Fwi8ptDClFB4CGfknoXXZK7q6HCim6rIR+/54bQ/g5yw6YDQ=="
+    }
+  ],
+  "categories": [
+    "collections",
+    "monitoring",
+    "favorites"
+  ],
+  "requires": {
+    "permissions": [
+      "collections.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "uHXXigThxge7cjC3/khjakHlyGtwLKj0arcxHu3Wp/a75PHuLqh6CbkxTgVVBXyIXD/l9SBgQ8wb9Ctm67FXDA=="
+}

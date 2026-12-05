@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.collection-budget-protection",
+  "name": "Collection budget protection",
+  "description": "When the estimated cloud cost reaches 90 % of the budget, collection replication and other background transfers wait for the next billing period, and the administrators are told. Automatic collection acquisition already waits by itself when its limits are reached.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/collection-budget-protection.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-collection-budget-protection/releases/1.0.0/template.json",
+      "manifest_sha256": "e836c69978a7d8345840d61d36278938a7640379b4fc2330691f2dce9ea1ce00",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.7.0",
+      "manifest_signature": "4uj91GG06RN0DrwgsCwiXht9pfdDbgoGJ6vRMcqCvF8iFOvM7k8dic6ckHfiB0C95/YyPbcbfxl8p6DeBjnEAQ=="
+    }
+  ],
+  "categories": [
+    "collections",
+    "storage",
+    "budget"
+  ],
+  "requires": {
+    "permissions": [
+      "acquisition.manage",
+      "storage.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "Z3q4lAJUggFqufQwY3Se5jDwb7/yZT8AdyHM3y2AsMxUXOV0dsGDlM8kVZJ4+nt4s8b7p9FaqlZZRlREoPwyDw=="
+}

@@ -1,0 +1,127 @@
+{
+  "id": "io.github.open-sonara.flow.new-release-day",
+  "type": "template",
+  "kind": "workflow",
+  "name": "New release day",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When a release of something you monitor comes out (its recordings join the collection from the catalog), tell you, then apply the collection's acquisition mode: suggest, wishlist, ask for approval or download.",
+  "minimum_sonara_version": "1.7.0",
+  "tags": [
+    "collections",
+    "monitoring",
+    "releases"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "New release day",
+    "description": "When a release of something you monitor comes out (its recordings join the collection from the catalog), tell you, then apply the collection's acquisition mode: suggest, wishlist, ask for approval or download.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.7.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "released",
+          "type": "trigger.collection.requirement_discovered",
+          "label": "New release out",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "filter": {
+              "all": [
+                {
+                  "field": "expr:trigger.source",
+                  "op": "eq",
+                  "value": "catalog"
+                },
+                {
+                  "field": "collection.monitored",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell",
+          "type": "action.notify.in_app",
+          "label": "Tell me",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "title": "New music for {{trigger.collection.name}}",
+            "body": "{{trigger.count}} new recordings joined {{trigger.collection.name}}."
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "complete",
+          "type": "action.collection.complete",
+          "label": "Apply its acquisition mode",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "collection_id": "{{trigger.collection_id}}"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "released",
+          "source_port": "out",
+          "target": "tell",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "tell",
+          "source_port": "out",
+          "target": "complete",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Announced releases aren't treated as out: they join the collection when they're released.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 380,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "collections.use"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

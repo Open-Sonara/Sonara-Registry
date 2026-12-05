@@ -1,0 +1,143 @@
+{
+  "id": "io.github.open-sonara.flow.monitor-favorite-artists",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Monitor favorite artists",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When you add an artist to your favorites, Sonara monitors them with the collection profile you choose: their releases become a collection whose missing recordings follow the profile's acquisition mode.",
+  "minimum_sonara_version": "1.7.0",
+  "tags": [
+    "collections",
+    "monitoring",
+    "favorites"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Monitor favorite artists",
+    "description": "When you add an artist to your favorites, Sonara monitors them with the collection profile you choose: their releases become a collection whose missing recordings follow the profile's acquisition mode.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.7.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "liked",
+          "type": "trigger.artist.liked",
+          "label": "Artist liked",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "new",
+          "type": "logic.if",
+          "label": "Not monitored yet?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "field": "artist.monitored",
+              "op": "eq",
+              "value": false
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "monitor",
+          "type": "action.collection.monitor_artist",
+          "label": "Monitor them",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "artist_id": "{{trigger.artist_id}}",
+            "profile_id": null
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell",
+          "type": "action.notify.in_app",
+          "label": "Tell me",
+          "position": {
+            "x": 900,
+            "y": 0
+          },
+          "config": {
+            "title": "Monitoring {{trigger.artist.name}}",
+            "body": "Releases of {{trigger.artist.name}} now follow your collection profile."
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "liked",
+          "source_port": "out",
+          "target": "new",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "new",
+          "source_port": "true",
+          "target": "monitor",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "monitor",
+          "source_port": "out",
+          "target": "tell",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Choose the profile in “Monitor them” (empty: the whole discography with the default acquisition mode). Monitoring has to be turned on for the server (Collections → Settings).",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 380,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "collections.use"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "monitor",
+        "field": "profile_id"
+      }
+    ]
+  }
+}

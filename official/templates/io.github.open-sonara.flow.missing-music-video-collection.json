@@ -1,0 +1,39 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.missing-music-video-collection",
+  "name": "Missing music video collection",
+  "description": "Every Saturday: find up to five recordings of a collection without a music video, look for their official videos and download those from authorized sources. Videos count against this workflow's own daily limit (five), apart from audio.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/missing-music-video-collection.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-missing-music-video-collection/releases/1.0.0/template.json",
+      "manifest_sha256": "7e4611f16019db47b94a976d9bc6888f854d48277a70db644fce7294fbcd6f4c",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.7.0",
+      "manifest_signature": "z6wWXJRgAzNtxAjQZfGQgXDxkxJZRWg9AsU05/e99ebrysyZkUUeiA0AC9x/gsEoAUoPTrvhUYBJYUjTIpClBA=="
+    }
+  ],
+  "categories": [
+    "collections",
+    "videos",
+    "acquisition"
+  ],
+  "requires": {
+    "permissions": [
+      "acquisition.request",
+      "collections.use",
+      "metadata.edit"
+    ],
+    "modules": []
+  },
+  "official_signature": "qKiO/1nLBJdRp7z9yp1KOXMG359ivvwNFysmXu/PHmlp1ny9O5ScrRw7xdB0z9kSCNYRVJuoceYBRtjd+30+Bg=="
+}

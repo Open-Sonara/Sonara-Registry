@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.hybrid-cloud-collection",
+  "name": "Hybrid cloud collection",
+  "description": "When a collection's recording arrives (verified against what the collection needs): keep the original as it is, make a streaming-optimized variant if you turn that step on, and copy it to your cloud location; network-aware playback then serves remote listeners from the cloud.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/hybrid-cloud-collection.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-hybrid-cloud-collection/releases/1.0.0/template.json",
+      "manifest_sha256": "6db783b48bd8bedd01ddb8fb3de4bddd9caf97175e3036a422466ee58d785e48",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.7.0",
+      "manifest_signature": "RgPLs4vUaO02w0xXsvZBhBXZxAa3K1qkFEyMkndnp0GknS+jiSW9/zpAq8+0ZsSgdJ2v2/vQvJlkFbykjcBNCw=="
+    }
+  ],
+  "categories": [
+    "collections",
+    "storage",
+    "cloud"
+  ],
+  "requires": {
+    "permissions": [
+      "storage.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "IKwPLfmNo7pcr6maodTLJj5LbHUdKZai4CorQ1SriVf3DmlWbaCasAhl3mGrQypvyJ5P0t5U0/gofJF/tKqaDw=="
+}

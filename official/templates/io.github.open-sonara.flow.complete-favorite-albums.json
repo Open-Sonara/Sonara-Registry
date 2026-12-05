@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.complete-favorite-albums",
+  "name": "Complete favorite albums",
+  "description": "When you add an album to your favorites and it isn't complete: it becomes a collection, Sonara finds the tracks it's missing and asks for them with approval (Downloads → waiting for approval), from authorized sources only.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/complete-favorite-albums.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-complete-favorite-albums/releases/1.0.0/template.json",
+      "manifest_sha256": "15a40b833b6ca745fc16066de2b2dfd6d3d7204b644ac21f57e5cbaf2b4869ae",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.7.0",
+      "manifest_signature": "NFrwOuWwpjGcs/aM41dapRnRzTogAyFi2zJWXmu6G23P7NNZNnRs4tfLjiG/HWlnCkN+KHri0Dsem+cI5mujAw=="
+    }
+  ],
+  "categories": [
+    "collections",
+    "acquisition",
+    "favorites"
+  ],
+  "requires": {
+    "permissions": [
+      "acquisition.request",
+      "collections.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "z7C+sgDm7uu+oDvNeFPJ7a4CpxHIw3W8gO8Ooc/f9dGRcmh/ySyE8VgC3UuHII4zV6rl26R1jqTOiBCSGBTxDA=="
+}

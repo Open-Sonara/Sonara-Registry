@@ -1,0 +1,97 @@
+{
+  "id": "io.github.open-sonara.flow.weekly-collection-report",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Weekly collection report",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Every Monday morning: what happened to your collections in the last week — releases discovered, collections completed, recordings acquired and failed, what's still missing and what's closest to complete.",
+  "minimum_sonara_version": "1.7.0",
+  "tags": [
+    "collections",
+    "reports"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Weekly collection report",
+    "description": "Every Monday morning: what happened to your collections in the last week — releases discovered, collections completed, recordings acquired and failed, what's still missing and what's closest to complete.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.7.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "weekly",
+          "type": "trigger.schedule",
+          "label": "Every Monday",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "weekly",
+            "days": [
+              "mon"
+            ],
+            "time": "08:00",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "report",
+          "type": "action.collection.report",
+          "label": "Sum up the week",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "days": 7,
+            "notify": "me"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "weekly",
+          "source_port": "out",
+          "target": "report",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Set the schedule's time zone to yours.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 380,
+            "h": 80
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "collections.use"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

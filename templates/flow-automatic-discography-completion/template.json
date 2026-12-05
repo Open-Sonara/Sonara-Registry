@@ -1,0 +1,161 @@
+{
+  "id": "io.github.open-sonara.flow.automatic-discography-completion",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Automatic discography completion",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When a monitored artist's discography gains recordings, request the missing ones through the artist's acquisition mode, as long as the Collections limits allow it (per day, per week, storage, free space); otherwise tell you they wait.",
+  "minimum_sonara_version": "1.7.0",
+  "tags": [
+    "collections",
+    "monitoring",
+    "acquisition"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Automatic discography completion",
+    "description": "When a monitored artist's discography gains recordings, request the missing ones through the artist's acquisition mode, as long as the Collections limits allow it (per day, per week, storage, free space); otherwise tell you they wait.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.7.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "discovered",
+          "type": "trigger.collection.requirement_discovered",
+          "label": "Artist's releases grew",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "filter": {
+              "all": [
+                {
+                  "field": "collection.kind",
+                  "op": "eq",
+                  "value": "artist"
+                },
+                {
+                  "field": "collection.monitored",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "room",
+          "type": "logic.if",
+          "label": "Limits allow it?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "any": [
+                {
+                  "field": "collection.acquisition_allowed",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "collection.acquisition_allowed",
+                  "op": "not_exists"
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "complete",
+          "type": "action.collection.complete",
+          "label": "Request what's missing",
+          "position": {
+            "x": 600,
+            "y": -120
+          },
+          "config": {
+            "collection_id": "{{trigger.collection_id}}"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "later",
+          "type": "action.notify.in_app",
+          "label": "Tell me it waits",
+          "position": {
+            "x": 600,
+            "y": 120
+          },
+          "config": {
+            "title": "{{trigger.collection.name}}: waiting for the limits",
+            "body": "{{trigger.count}} new recordings are missing; they're requested when the collection limits allow it."
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "discovered",
+          "source_port": "out",
+          "target": "room",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "room",
+          "source_port": "true",
+          "target": "complete",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "room",
+          "source_port": "false",
+          "target": "later",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "For downloads without asking, set the artist's acquisition mode to Automatic and ask an administrator to turn automatic acquisition on (Collections → Settings). Authorized sources, quotas and this workflow's daily acquisitions always apply.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 380,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "acquisition.request",
+        "collections.use"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

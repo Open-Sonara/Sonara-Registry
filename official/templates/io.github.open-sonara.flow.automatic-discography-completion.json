@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.automatic-discography-completion",
+  "name": "Automatic discography completion",
+  "description": "When a monitored artist's discography gains recordings, request the missing ones through the artist's acquisition mode, as long as the Collections limits allow it (per day, per week, storage, free space); otherwise tell you they wait.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/automatic-discography-completion.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-automatic-discography-completion/releases/1.0.0/template.json",
+      "manifest_sha256": "694d3670bff4bcc24838211922b5d71028ccd63dc8fac5711be9e14d122ac66a",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.7.0",
+      "manifest_signature": "2X0fItxNvk/8Bs1ugB4ZuwwEdy5ektSL5PFw6t/Re/UWgumd5bgK6Nz26h+w5rzKufxvwn/xHSyrVhYar5XWBg=="
+    }
+  ],
+  "categories": [
+    "collections",
+    "monitoring",
+    "acquisition"
+  ],
+  "requires": {
+    "permissions": [
+      "acquisition.request",
+      "collections.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "mGyjGI32JNKVWYPrO7F6mVnbdZhASjt+x0ruNr0USZt08sPcmb5BfobZPTEflkCx55i2Ao7LOqJyxIM1p3T7DQ=="
+}

@@ -1,0 +1,152 @@
+{
+  "id": "io.github.open-sonara.flow.hybrid-cloud-collection",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Hybrid cloud collection",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When a collection's recording arrives (verified against what the collection needs): keep the original as it is, make a streaming-optimized variant if you turn that step on, and copy it to your cloud location; network-aware playback then serves remote listeners from the cloud.",
+  "minimum_sonara_version": "1.7.0",
+  "tags": [
+    "collections",
+    "storage",
+    "cloud"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Hybrid cloud collection",
+    "description": "When a collection's recording arrives (verified against what the collection needs): keep the original as it is, make a streaming-optimized variant if you turn that step on, and copy it to your cloud location; network-aware playback then serves remote listeners from the cloud.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.7.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "satisfied",
+          "type": "trigger.collection.requirement_satisfied",
+          "label": "Collection recording arrived",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "filter": {
+              "field": "expr:trigger.track_id",
+              "op": "exists"
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "not_there",
+          "type": "logic.if",
+          "label": "Not in the cloud yet?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "field": "track.has_cloud_replica",
+              "op": "eq",
+              "value": false
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "variant",
+          "type": "action.storage.generate_variant",
+          "label": "Make a streaming variant",
+          "position": {
+            "x": 600,
+            "y": -120
+          },
+          "config": {
+            "track_id": "{{trigger.track.id}}",
+            "profile": "opus-128"
+          },
+          "group": null,
+          "disabled": true
+        },
+        {
+          "id": "replicate",
+          "type": "action.storage.replicate",
+          "label": "Copy it to the cloud",
+          "position": {
+            "x": 600,
+            "y": 120
+          },
+          "config": {
+            "what": "track",
+            "track_id": "{{trigger.track.id}}",
+            "location_id": null,
+            "role": "replica",
+            "media": "audio",
+            "variants": true
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "satisfied",
+          "source_port": "out",
+          "target": "not_there",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "not_there",
+          "source_port": "true",
+          "target": "variant",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "not_there",
+          "source_port": "true",
+          "target": "replicate",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "The original file is never changed: the variant is a separate copy, and both stay one recording. Each copy is verified before it's registered. Narrow the trigger's filter to one collection if you like (collection.name).",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 380,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "storage.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "replicate",
+        "field": "location_id"
+      }
+    ]
+  }
+}

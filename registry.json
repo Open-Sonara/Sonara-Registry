@@ -282,6 +282,44 @@
     {
       "type": "template",
       "kind": "workflow",
+      "id": "io.github.open-sonara.flow.automatic-discography-completion",
+      "name": "Automatic discography completion",
+      "description": "When a monitored artist's discography gains recordings, request the missing ones through the artist's acquisition mode, as long as the Collections limits allow it (per day, per week, storage, free space); otherwise tell you they wait.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/automatic-discography-completion.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-automatic-discography-completion/releases/1.0.0/template.json",
+          "manifest_sha256": "694d3670bff4bcc24838211922b5d71028ccd63dc8fac5711be9e14d122ac66a",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.7.0",
+          "manifest_signature": "2X0fItxNvk/8Bs1ugB4ZuwwEdy5ektSL5PFw6t/Re/UWgumd5bgK6Nz26h+w5rzKufxvwn/xHSyrVhYar5XWBg=="
+        }
+      ],
+      "categories": [
+        "collections",
+        "monitoring",
+        "acquisition"
+      ],
+      "requires": {
+        "permissions": [
+          "acquisition.request",
+          "collections.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "mGyjGI32JNKVWYPrO7F6mVnbdZhASjt+x0ruNr0USZt08sPcmb5BfobZPTEflkCx55i2Ao7LOqJyxIM1p3T7DQ=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
       "id": "io.github.open-sonara.flow.automatic-provider-failover",
       "name": "Automatic Provider Failover",
       "description": "When a storage provider stops answering, stream the copies on your backup location first and tell the administrators. Files stay in the library; nothing is marked missing. When the provider is back, run the \"Switch storage provider\" step with \"Stop preferring them\" (or a second workflow on \"Storage provider recovered\").",
@@ -430,6 +468,119 @@
     {
       "type": "template",
       "kind": "workflow",
+      "id": "io.github.open-sonara.flow.collection-budget-protection",
+      "name": "Collection budget protection",
+      "description": "When the estimated cloud cost reaches 90 % of the budget, collection replication and other background transfers wait for the next billing period, and the administrators are told. Automatic collection acquisition already waits by itself when its limits are reached.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/collection-budget-protection.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-collection-budget-protection/releases/1.0.0/template.json",
+          "manifest_sha256": "e836c69978a7d8345840d61d36278938a7640379b4fc2330691f2dce9ea1ce00",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.7.0",
+          "manifest_signature": "4uj91GG06RN0DrwgsCwiXht9pfdDbgoGJ6vRMcqCvF8iFOvM7k8dic6ckHfiB0C95/YyPbcbfxl8p6DeBjnEAQ=="
+        }
+      ],
+      "categories": [
+        "collections",
+        "storage",
+        "budget"
+      ],
+      "requires": {
+        "permissions": [
+          "acquisition.manage",
+          "storage.manage"
+        ],
+        "modules": []
+      },
+      "official_signature": "Z3q4lAJUggFqufQwY3Se5jDwb7/yZT8AdyHM3y2AsMxUXOV0dsGDlM8kVZJ4+nt4s8b7p9FaqlZZRlREoPwyDw=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.complete-favorite-albums",
+      "name": "Complete favorite albums",
+      "description": "When you add an album to your favorites and it isn't complete: it becomes a collection, Sonara finds the tracks it's missing and asks for them with approval (Downloads → waiting for approval), from authorized sources only.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/complete-favorite-albums.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-complete-favorite-albums/releases/1.0.0/template.json",
+          "manifest_sha256": "15a40b833b6ca745fc16066de2b2dfd6d3d7204b644ac21f57e5cbaf2b4869ae",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.7.0",
+          "manifest_signature": "NFrwOuWwpjGcs/aM41dapRnRzTogAyFi2zJWXmu6G23P7NNZNnRs4tfLjiG/HWlnCkN+KHri0Dsem+cI5mujAw=="
+        }
+      ],
+      "categories": [
+        "collections",
+        "acquisition",
+        "favorites"
+      ],
+      "requires": {
+        "permissions": [
+          "acquisition.request",
+          "collections.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "z7C+sgDm7uu+oDvNeFPJ7a4CpxHIw3W8gO8Ooc/f9dGRcmh/ySyE8VgC3UuHII4zV6rl26R1jqTOiBCSGBTxDA=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.complete-nearly-finished-albums",
+      "name": "Complete nearly finished albums",
+      "description": "When an album you collect reaches 80 % (change it in the trigger's filter) and only a few recordings are missing: preview what completing it means, then request the rest through the album's acquisition mode (suggest, wishlist, approval or automatic) within the server's limits.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/complete-nearly-finished-albums.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-complete-nearly-finished-albums/releases/1.0.0/template.json",
+          "manifest_sha256": "2cf9935b5974e7a600c674ccb98774cea2cd5f0baeb8fc9a402a7f55689f1304",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.7.0",
+          "manifest_signature": "FHxc7WmdgVxauvbfV2KKiYvi7WPKwrgaqdMWIQcj9DipEjEe2uGd58qJmwMk6PSKYlkb+FyEidMs7JC2u6NDAQ=="
+        }
+      ],
+      "categories": [
+        "collections",
+        "acquisition",
+        "albums"
+      ],
+      "requires": {
+        "permissions": [
+          "collections.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "qgz68KgTtQp1Zp8ZLk3i2Wux7TyYaul4+JFwOxRcVXfqphS+Yt6T7ZJSinPDDOYlw0WQotm9nHbhkaZaoTi4CA=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
       "id": "io.github.open-sonara.flow.discoveries-from-likes",
       "name": "Discoveries from your likes",
       "description": "Each time you like a track, add five tracks like it from the library (the picks of track radio, tuned to your taste) to your “Discoveries” playlist, which is created the first time.",
@@ -538,6 +689,43 @@
         "modules": []
       },
       "official_signature": "+/ar/zwOExi+pfoU0OnZtZR5N/P+dBDSlbSyHHxwq4aEi4FhNf5jQweaVWFmAAKaWjZKMBJLLCi/KIa+XcInAA=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.hybrid-cloud-collection",
+      "name": "Hybrid cloud collection",
+      "description": "When a collection's recording arrives (verified against what the collection needs): keep the original as it is, make a streaming-optimized variant if you turn that step on, and copy it to your cloud location; network-aware playback then serves remote listeners from the cloud.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/hybrid-cloud-collection.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-hybrid-cloud-collection/releases/1.0.0/template.json",
+          "manifest_sha256": "6db783b48bd8bedd01ddb8fb3de4bddd9caf97175e3036a422466ee58d785e48",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.7.0",
+          "manifest_signature": "RgPLs4vUaO02w0xXsvZBhBXZxAa3K1qkFEyMkndnp0GknS+jiSW9/zpAq8+0ZsSgdJ2v2/vQvJlkFbykjcBNCw=="
+        }
+      ],
+      "categories": [
+        "collections",
+        "storage",
+        "cloud"
+      ],
+      "requires": {
+        "permissions": [
+          "storage.manage"
+        ],
+        "modules": []
+      },
+      "official_signature": "IKwPLfmNo7pcr6maodTLJj5LbHUdKZai4CorQ1SriVf3DmlWbaCasAhl3mGrQypvyJ5P0t5U0/gofJF/tKqaDw=="
     },
     {
       "type": "template",
@@ -654,6 +842,82 @@
     {
       "type": "template",
       "kind": "workflow",
+      "id": "io.github.open-sonara.flow.missing-music-video-collection",
+      "name": "Missing music video collection",
+      "description": "Every Saturday: find up to five recordings of a collection without a music video, look for their official videos and download those from authorized sources. Videos count against this workflow's own daily limit (five), apart from audio.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/missing-music-video-collection.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-missing-music-video-collection/releases/1.0.0/template.json",
+          "manifest_sha256": "7e4611f16019db47b94a976d9bc6888f854d48277a70db644fce7294fbcd6f4c",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.7.0",
+          "manifest_signature": "z6wWXJRgAzNtxAjQZfGQgXDxkxJZRWg9AsU05/e99ebrysyZkUUeiA0AC9x/gsEoAUoPTrvhUYBJYUjTIpClBA=="
+        }
+      ],
+      "categories": [
+        "collections",
+        "videos",
+        "acquisition"
+      ],
+      "requires": {
+        "permissions": [
+          "acquisition.request",
+          "collections.use",
+          "metadata.edit"
+        ],
+        "modules": []
+      },
+      "official_signature": "qKiO/1nLBJdRp7z9yp1KOXMG359ivvwNFysmXu/PHmlp1ny9O5ScrRw7xdB0z9kSCNYRVJuoceYBRtjd+30+Bg=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.monitor-favorite-artists",
+      "name": "Monitor favorite artists",
+      "description": "When you add an artist to your favorites, Sonara monitors them with the collection profile you choose: their releases become a collection whose missing recordings follow the profile's acquisition mode.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/monitor-favorite-artists.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-monitor-favorite-artists/releases/1.0.0/template.json",
+          "manifest_sha256": "7a33c66b558601b0003891938763cf0bf71694ce66a85e1d028d9149d1e78222",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.7.0",
+          "manifest_signature": "qzLxavyzBtRq379i/acQMAFkIJAV3C4saijx7+Fwi8ptDClFB4CGfknoXXZK7q6HCim6rIR+/54bQ/g5yw6YDQ=="
+        }
+      ],
+      "categories": [
+        "collections",
+        "monitoring",
+        "favorites"
+      ],
+      "requires": {
+        "permissions": [
+          "collections.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "uHXXigThxge7cjC3/khjakHlyGtwLKj0arcxHu3Wp/a75PHuLqh6CbkxTgVVBXyIXD/l9SBgQ8wb9Ctm67FXDA=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
       "id": "io.github.open-sonara.flow.monthly-cloud-budget-protection",
       "name": "Monthly Cloud Budget Protection",
       "description": "Warn the administrators as the estimated cloud cost approaches the monthly budget; at 100 % pause every kind of background transfer until the next billing period (they continue by themselves then). Playback isn't paused. The amounts are Sonara's estimates, not the provider's bill.",
@@ -762,6 +1026,43 @@
         "modules": []
       },
       "official_signature": "8s/NAtrYJjLfGkf1OXdcgNRPRNbPswePc13x9kCJk8Ko466zCvwbN6id9YZtsgQGmoDlKrgNO7swlNzN+WxTAA=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.new-release-day",
+      "name": "New release day",
+      "description": "When a release of something you monitor comes out (its recordings join the collection from the catalog), tell you, then apply the collection's acquisition mode: suggest, wishlist, ask for approval or download.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/new-release-day.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-new-release-day/releases/1.0.0/template.json",
+          "manifest_sha256": "297ecaa7343585b0a3b35f0d49d11f631a13d774b6db8809cf9f5576c61165fc",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.7.0",
+          "manifest_signature": "mMAKhCCRz/GUeEOJAKsSB0BE8SDoxGDDVKeJLWT/cSx638sknxSAmOkOJ1/NhOxJUisbzyX1ag1sAF9GU+SUCg=="
+        }
+      ],
+      "categories": [
+        "collections",
+        "monitoring",
+        "releases"
+      ],
+      "requires": {
+        "permissions": [
+          "collections.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "4AZy1tySTeRhbPam1SYrCfucpAIgPQYyrtht26C9JRDAkh4usEX1/WwH68d2k7d5oRJhgQ3VFiDpMh3GKxYqCA=="
     },
     {
       "type": "template",
@@ -1061,6 +1362,42 @@
         "modules": []
       },
       "official_signature": "Yfght94Bbb0FcYKWmlcGXlmlBtRU0oR5sMLV5cclB2WsKOPROfI0V0ihITv/NFr/hI8hgF6B8tzJg1u9+r62DQ=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.weekly-collection-report",
+      "name": "Weekly collection report",
+      "description": "Every Monday morning: what happened to your collections in the last week — releases discovered, collections completed, recordings acquired and failed, what's still missing and what's closest to complete.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/weekly-collection-report.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-weekly-collection-report/releases/1.0.0/template.json",
+          "manifest_sha256": "df9bcda5b2b75d70c827bdf33007d2771660858fc49c09131dc8026264f8752d",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.7.0",
+          "manifest_signature": "N+/A/+hH6XxFrC/r08YDBy7rInwd90wFdmyMDKPh3K3+5k19tfoicHEGsRbImQj8yh22XD3OkHrn1DflLnSfDA=="
+        }
+      ],
+      "categories": [
+        "collections",
+        "reports"
+      ],
+      "requires": {
+        "permissions": [
+          "collections.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "NbQFbq7EfeIeQzTMU7GwKCD/yNePof+TntVwak+Qj+tvdb/bgzl8FZ2shtvaRgjMfd6hoyJBdRXZJzXv4xXTCg=="
     },
     {
       "type": "template",
