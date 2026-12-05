@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.backup-retention-manager",
+  "name": "Backup retention manager",
+  "description": "Before backups of replaced files reach the end of their retention, each is verified again, and the administrators are asked to review them. When backups expire and automatic cleanup is off, they're told what waits. This workflow never deletes anything: removal follows Quality's retention settings, which only remove verified backups past retention.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/backup-retention-manager.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-backup-retention-manager/releases/1.0.0/template.json",
+      "manifest_sha256": "ea54d089d4f070beb74c429e1df0694b2b83e8e378aa5f9629a6504eace71156",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.8.0",
+      "manifest_signature": "pLGtgk5luJG7vg8gBFQ8CHD3s3KQiD5XPnCINBFQblA+Wvg0QoWAwFDcXRvVQkMXyEkVgFFxb9R9qWWqIyGIAw=="
+    }
+  ],
+  "categories": [
+    "quality",
+    "backups",
+    "system"
+  ],
+  "requires": {
+    "permissions": [
+      "quality.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "U5i8YMUw8p6Rn9MozWjdYJ/a/tjctQE/mH+pqv0DlaaQeGCWK8kK5THfcNmtDsOQErnMzFK+SLjGNRNOv+doCg=="
+}

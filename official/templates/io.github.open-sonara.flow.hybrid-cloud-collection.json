@@ -14,6 +14,14 @@
   },
   "releases": [
     {
+      "version": "1.0.1",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-hybrid-cloud-collection/releases/1.0.1/template.json",
+      "manifest_sha256": "a4eeec49c48c2eec5e594721025abd0178283048c64a4650b4dbd1ba4e0299e3",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.7.0",
+      "manifest_signature": "wckKvGSDPZ+medDqqImnjsQIgZvq6TS8sYShb73efsiGxcI5Sk25Rr6+EAKCAXiNPcty5sn3s6zQ+FtECZQ9CQ=="
+    },
+    {
       "version": "1.0.0",
       "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-hybrid-cloud-collection/releases/1.0.0/template.json",
       "manifest_sha256": "6db783b48bd8bedd01ddb8fb3de4bddd9caf97175e3036a422466ee58d785e48",
@@ -33,5 +41,5 @@
     ],
     "modules": []
   },
-  "official_signature": "IKwPLfmNo7pcr6maodTLJj5LbHUdKZai4CorQ1SriVf3DmlWbaCasAhl3mGrQypvyJ5P0t5U0/gofJF/tKqaDw=="
+  "official_signature": "Cdfwj5Hv5Adp0PlxQaLKfF/wzz547M6E2/dQom0Ek1Ami9uxoymFWs48N41ZgeAKcgscACScjk4ELY8AdsUCBw=="
 }

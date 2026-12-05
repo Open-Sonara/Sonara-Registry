@@ -1,0 +1,228 @@
+{
+  "id": "io.github.open-sonara.flow.hybrid-music-library",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Hybrid Music Library",
+  "version": "1.0.1",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Keep the music at home and a verified copy in the cloud. When a recording is imported: check it's eligible (its file is present), skip it when an identical verified copy is already in the cloud, check the transfer allowance, make a streaming-optimized variant (turn that step on if you use variants), then upload, verify and register the copy on your cloud location. Remote clients then stream the cloud copy and local clients the original (network-aware routing). Files found by library scans follow the same path with an \"on import\" replication rule.",
+  "minimum_sonara_version": "1.6.0",
+  "tags": [
+    "storage",
+    "cloud",
+    "replication",
+    "library"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Hybrid Music Library",
+    "description": "Keep the music at home and a verified copy in the cloud. When a recording is imported: check it's eligible (its file is present), skip it when an identical verified copy is already in the cloud, check the transfer allowance, make a streaming-optimized variant (turn that step on if you use variants), then upload, verify and register the copy on your cloud location. Remote clients then stream the cloud copy and local clients the original (network-aware routing). Files found by library scans follow the same path with an \"on import\" replication rule.",
+    "version": "1.0.1",
+    "author": "Zoey Hart",
+    "min_sonara": "1.6.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "imported",
+          "type": "trigger.track.imported",
+          "label": "1. Recording imported",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "eligible",
+          "type": "logic.if",
+          "label": "2. Eligible for cloud replication",
+          "position": {
+            "x": 280,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "field": "track.exists_locally",
+              "op": "eq",
+              "value": true
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "not_there",
+          "type": "logic.if",
+          "label": "3. No identical verified copy in the cloud",
+          "position": {
+            "x": 560,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "field": "track.has_cloud_replica",
+              "op": "eq",
+              "value": false
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "allowance",
+          "type": "logic.if",
+          "label": "4. Transfer allowance left",
+          "position": {
+            "x": 840,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "any": [
+                {
+                  "field": "system.remaining_bandwidth_bytes",
+                  "op": "not_exists"
+                },
+                {
+                  "field": "system.remaining_bandwidth_bytes",
+                  "op": "gt",
+                  "value": 1073741824
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "variant",
+          "type": "action.storage.generate_variant",
+          "label": "5. Streaming variant (turn on if configured)",
+          "position": {
+            "x": 1120,
+            "y": -160
+          },
+          "config": {
+            "track_id": "{{trigger.track.id}}",
+            "profile": "remote_opus_128"
+          },
+          "group": null,
+          "disabled": true
+        },
+        {
+          "id": "replicate",
+          "type": "action.storage.replicate",
+          "label": "6–8. Upload, verify and register the copy",
+          "position": {
+            "x": 1120,
+            "y": 0
+          },
+          "config": {
+            "what": "track",
+            "track_id": "{{trigger.track.id}}",
+            "role": "replica",
+            "media": "audio",
+            "variants": true
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "no_allowance",
+          "type": "action.notify.admin_alert",
+          "label": "Allowance used up",
+          "position": {
+            "x": 1120,
+            "y": 160
+          },
+          "config": {
+            "title": "Not copied to the cloud: {{trigger.track.title}}",
+            "body": "The monthly transfer allowance is used up, so this recording wasn't copied. A replication rule or the next run of this workflow can copy it later.",
+            "severity": "info"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "imported",
+          "source_port": "out",
+          "target": "eligible",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "eligible",
+          "source_port": "true",
+          "target": "not_there",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "not_there",
+          "source_port": "true",
+          "target": "allowance",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "allowance",
+          "source_port": "true",
+          "target": "variant",
+          "target_port": "in"
+        },
+        {
+          "id": "e5",
+          "source": "allowance",
+          "source_port": "true",
+          "target": "replicate",
+          "target_port": "in"
+        },
+        {
+          "id": "e6",
+          "source": "allowance",
+          "source_port": "false",
+          "target": "no_allowance",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "steps",
+          "text": "7 and 8 happen inside the replication job: each copy is verified (SHA-256) before it's registered as a stored copy. 9: network-aware playback routing uses the copy by itself: remote clients prefer the cloud copy, local clients the original. The variant step needs streaming variant profiles (Settings → Storage).",
+          "position": {
+            "x": 1400,
+            "y": 0
+          },
+          "size": {
+            "w": 320,
+            "h": 160
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "storage.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "replicate",
+        "field": "location_id"
+      }
+    ]
+  }
+}

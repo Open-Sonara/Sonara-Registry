@@ -3,7 +3,7 @@
   "type": "template",
   "kind": "workflow",
   "name": "Hybrid Music Library",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Zoey Hart",
   "license": "AGPL-3.0-or-later",
   "description": "Keep the music at home and a verified copy in the cloud. When a recording is imported: check it's eligible (its file is present), skip it when an identical verified copy is already in the cloud, check the transfer allowance, make a streaming-optimized variant (turn that step on if you use variants), then upload, verify and register the copy on your cloud location. Remote clients then stream the cloud copy and local clients the original (network-aware routing). Files found by library scans follow the same path with an \"on import\" replication rule.",
@@ -19,7 +19,7 @@
     "format_version": 1,
     "name": "Hybrid Music Library",
     "description": "Keep the music at home and a verified copy in the cloud. When a recording is imported: check it's eligible (its file is present), skip it when an identical verified copy is already in the cloud, check the transfer allowance, make a streaming-optimized variant (turn that step on if you use variants), then upload, verify and register the copy on your cloud location. Remote clients then stream the cloud copy and local clients the original (network-aware routing). Files found by library scans follow the same path with an \"on import\" replication rule.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "Zoey Hart",
     "min_sonara": "1.6.0",
     "scope": "system",
@@ -110,7 +110,7 @@
           },
           "config": {
             "track_id": "{{trigger.track.id}}",
-            "profile": "opus-128"
+            "profile": "remote_opus_128"
           },
           "group": null,
           "disabled": true

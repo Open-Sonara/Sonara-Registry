@@ -1,0 +1,283 @@
+{
+  "id": "io.github.open-sonara.flow.quality-budget-protection",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Quality budget protection",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Quality work waits when limits are reached: at 90 % of the estimated cloud budget, replication, audio backup and analysis transfers (Sonara Quality's analysis and verification of files in the cloud included) wait for the next billing period; at 90 % of a transfer allowance they wait 24 hours; the administrators are told. When the backup quota is full, they're told that replacements needing a backup wait. Upgrade downloads already count against the shared automatic-acquisition limits.",
+  "minimum_sonara_version": "1.8.0",
+  "tags": [
+    "quality",
+    "storage",
+    "budget"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Quality budget protection",
+    "description": "Quality work waits when limits are reached: at 90 % of the estimated cloud budget, replication, audio backup and analysis transfers (Sonara Quality's analysis and verification of files in the cloud included) wait for the next billing period; at 90 % of a transfer allowance they wait 24 hours; the administrators are told. When the backup quota is full, they're told that replacements needing a backup wait. Upgrade downloads already count against the shared automatic-acquisition limits.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.8.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "budget",
+          "type": "trigger.storage.budget_threshold_reached",
+          "label": "Budget threshold",
+          "position": {
+            "x": 0,
+            "y": -160
+          },
+          "config": {
+            "filter": {
+              "field": "expr:trigger.scope",
+              "op": "eq",
+              "value": "installation"
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "bandwidth",
+          "type": "trigger.storage.bandwidth_threshold_reached",
+          "label": "Transfer threshold",
+          "position": {
+            "x": 0,
+            "y": 40
+          },
+          "config": {
+            "filter": {
+              "field": "expr:trigger.scope",
+              "op": "eq",
+              "value": "installation"
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "budget_high",
+          "type": "logic.if",
+          "label": "Budget at 90 % or more?",
+          "position": {
+            "x": 300,
+            "y": -160
+          },
+          "config": {
+            "condition": {
+              "field": "expr:trigger.percent",
+              "op": "gte",
+              "value": 90
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "bandwidth_high",
+          "type": "logic.if",
+          "label": "Transfer at 90 % or more?",
+          "position": {
+            "x": 300,
+            "y": 40
+          },
+          "config": {
+            "condition": {
+              "field": "expr:trigger.percent",
+              "op": "gte",
+              "value": 90
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "defer",
+          "type": "action.storage.pause_background",
+          "label": "Wait for the billing period",
+          "position": {
+            "x": 600,
+            "y": -160
+          },
+          "config": {
+            "kinds": [
+              "replication",
+              "backups",
+              "analysis"
+            ],
+            "reason": "quality budget protection",
+            "until": "billing_period"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "downloads",
+          "type": "action.storage.pause_acquisitions",
+          "label": "Pause downloads too",
+          "position": {
+            "x": 600,
+            "y": -320
+          },
+          "config": {},
+          "group": null,
+          "disabled": true
+        },
+        {
+          "id": "pause_day",
+          "type": "action.storage.pause_background",
+          "label": "Wait 24 hours",
+          "position": {
+            "x": 600,
+            "y": 40
+          },
+          "config": {
+            "kinds": [
+              "replication",
+              "backups",
+              "analysis"
+            ],
+            "reason": "quality budget protection",
+            "until": "hours",
+            "hours": 24
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "alert",
+          "type": "action.notify.admin_alert",
+          "label": "Tell the administrators",
+          "position": {
+            "x": 900,
+            "y": -60
+          },
+          "config": {
+            "title": "Quality transfers paused at {{trigger.percent}} %",
+            "body": "Replication, audio backups and analysis of files in the cloud wait. Estimates and allowances are Sonara's, not the provider's bill. Resume them from Settings → Storage.",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "quota",
+          "type": "trigger.quality.backup_quota_reached",
+          "label": "Backup quota full",
+          "position": {
+            "x": 0,
+            "y": 240
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "quota_alert",
+          "type": "action.notify.admin_alert",
+          "label": "Report the full backup quota",
+          "position": {
+            "x": 300,
+            "y": 240
+          },
+          "config": {
+            "title": "Audio backup storage is full",
+            "body": "Replacements that need a backup wait until there is room. Review backups (Quality → Backups) or raise the quota.",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "budget",
+          "source_port": "out",
+          "target": "budget_high",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "bandwidth",
+          "source_port": "out",
+          "target": "bandwidth_high",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "budget_high",
+          "source_port": "true",
+          "target": "defer",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "budget_high",
+          "source_port": "true",
+          "target": "downloads",
+          "target_port": "in"
+        },
+        {
+          "id": "e5",
+          "source": "bandwidth_high",
+          "source_port": "true",
+          "target": "pause_day",
+          "target_port": "in"
+        },
+        {
+          "id": "e6",
+          "source": "defer",
+          "source_port": "out",
+          "target": "alert",
+          "target_port": "in"
+        },
+        {
+          "id": "e7",
+          "source": "pause_day",
+          "source_port": "out",
+          "target": "alert",
+          "target_port": "in"
+        },
+        {
+          "id": "e8",
+          "source": "quota",
+          "source_port": "out",
+          "target": "quota_alert",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Sonara's own budget protection (the emergency suspension, the background request allowance) already holds Quality's backup copies to cloud locations; this pauses them earlier. “Pause downloads too” is off: it would pause everyone's downloads, upgrades included, not only quality work. Turn it on if that's what you want; resume them from Downloads.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 420,
+            "h": 180
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "acquisition.manage",
+        "storage.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "io.github.open-sonara.flow.hybrid-quality-streaming",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Hybrid quality streaming",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Originals stay at home at full quality, optimized copies serve remote playback: when a quality upgrade completes (also one another workflow started), the recording is copied to your cloud location with its variants, verified, for network-aware playback. Sonara makes the new file's streaming variants by itself after every upgrade: the ones the previous file had. The original is never changed, and local playback keeps using it.",
+  "minimum_sonara_version": "1.8.0",
+  "tags": [
+    "quality",
+    "storage",
+    "cloud"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Hybrid quality streaming",
+    "description": "Originals stay at home at full quality, optimized copies serve remote playback: when a quality upgrade completes (also one another workflow started), the recording is copied to your cloud location with its variants, verified, for network-aware playback. Sonara makes the new file's streaming variants by itself after every upgrade: the ones the previous file had. The original is never changed, and local playback keeps using it.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.8.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "completed",
+          "type": "trigger.quality.upgrade_completed",
+          "label": "Upgrade completed",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "replicate",
+          "type": "action.storage.replicate",
+          "label": "Copy it to the cloud",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "what": "track",
+            "track_id": "{{trigger.track.id}}",
+            "location_id": null,
+            "role": "replica",
+            "media": "audio",
+            "variants": true
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "completed",
+          "source_port": "out",
+          "target": "replicate",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Variants of the previous file aren't reused for the better one: Sonara makes them again from the new file after every upgrade (Settings → Storage → “Make variants of new files” adds the enabled profiles to every upgraded file too). Pair it with Remote Opus Streaming for the delivery side.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 420,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {
+      "chain_events": true
+    },
+    "requires": {
+      "permissions": [
+        "storage.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "replicate",
+        "field": "location_id"
+      }
+    ]
+  }
+}

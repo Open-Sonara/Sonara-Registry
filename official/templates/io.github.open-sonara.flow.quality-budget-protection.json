@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.quality-budget-protection",
+  "name": "Quality budget protection",
+  "description": "Quality work waits when limits are reached: at 90 % of the estimated cloud budget, replication, audio backup and analysis transfers (Sonara Quality's analysis and verification of files in the cloud included) wait for the next billing period; at 90 % of a transfer allowance they wait 24 hours; the administrators are told. When the backup quota is full, they're told that replacements needing a backup wait. Upgrade downloads already count against the shared automatic-acquisition limits.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/quality-budget-protection.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-quality-budget-protection/releases/1.0.0/template.json",
+      "manifest_sha256": "67512f088a58caa0ad774052d079e54a03746d49a132b40a291c08ba8b762028",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.8.0",
+      "manifest_signature": "UkPbHF2/PM3t6hdC4egBJwnH9EM9R8SeziN+hO+ktvO+PMnbp0Z/g3znoTAzC7LZbInMOf2zVTz49845w/KlCg=="
+    }
+  ],
+  "categories": [
+    "quality",
+    "storage",
+    "budget"
+  ],
+  "requires": {
+    "permissions": [
+      "acquisition.manage",
+      "storage.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "+P8RVk0ejmI6nGjXkDQZE3BpAv19tmAf8IKEroaZqgywDYhe3g5UQk3oaoAOu2TuPzkmvSIRcNch6Aep6kBlCA=="
+}

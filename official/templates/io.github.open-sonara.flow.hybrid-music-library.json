@@ -14,6 +14,14 @@
   },
   "releases": [
     {
+      "version": "1.0.1",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-hybrid-music-library/releases/1.0.1/template.json",
+      "manifest_sha256": "68a8386d90665b576749155889cfa29ac6584cee75351a7f6340d8867d3001ae",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.6.0",
+      "manifest_signature": "yEzjD33y5os1m3ma6qn8jbP7+r0EBaevkvfCah55PId8oEwRl1TDwQHed4kxoKW66dNhs93OHM7gMZ91MgndBA=="
+    },
+    {
       "version": "1.0.0",
       "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-hybrid-music-library/releases/1.0.0/template.json",
       "manifest_sha256": "8c9b6d42dc9bc85a3b6fd4f85bb98c04d7d588143473a067be41dc8c6b9c52f3",
@@ -34,5 +42,5 @@
     ],
     "modules": []
   },
-  "official_signature": "yRLvGyKnp2LIlbg0ndRalxbkU4J9a5JPBt5FdairaFVArd/oGWqsOzEmOAYOz5GFwHZq7zFUQcJugNVwWMjBBA=="
+  "official_signature": "fyCqLhnDpfczHozQcJxhoBxl/YJAF7+w7IrJfLIxWPnCQ0AsJN7KuXsqKRa8ZQaEGm4Gnj9G+re9A1XQdFpHBg=="
 }

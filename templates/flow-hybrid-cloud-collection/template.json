@@ -3,7 +3,7 @@
   "type": "template",
   "kind": "workflow",
   "name": "Hybrid cloud collection",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Zoey Hart",
   "license": "AGPL-3.0-or-later",
   "description": "When a collection's recording arrives (verified against what the collection needs): keep the original as it is, make a streaming-optimized variant if you turn that step on, and copy it to your cloud location; network-aware playback then serves remote listeners from the cloud.",
@@ -18,7 +18,7 @@
     "format_version": 1,
     "name": "Hybrid cloud collection",
     "description": "When a collection's recording arrives (verified against what the collection needs): keep the original as it is, make a streaming-optimized variant if you turn that step on, and copy it to your cloud location; network-aware playback then serves remote listeners from the cloud.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "Zoey Hart",
     "min_sonara": "1.7.0",
     "scope": "system",
@@ -70,7 +70,7 @@
           },
           "config": {
             "track_id": "{{trigger.track.id}}",
-            "profile": "opus-128"
+            "profile": "remote_opus_128"
           },
           "group": null,
           "disabled": true

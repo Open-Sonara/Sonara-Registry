@@ -282,6 +282,44 @@
     {
       "type": "template",
       "kind": "workflow",
+      "id": "io.github.open-sonara.flow.automatic-corruption-recovery",
+      "name": "Automatic corruption recovery",
+      "description": "When a file fails its integrity check: check it again to confirm, then bring back a verified backup when there is one, or ask Sonara Quality for a replacement from the sources the recording's profile allows (also when the restore fails). The administrators are told either way. A file that couldn't be read because storage was unavailable never counts as damaged.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/automatic-corruption-recovery.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-automatic-corruption-recovery/releases/1.0.0/template.json",
+          "manifest_sha256": "68393084d1bf991155950c950ec07d43cba446e440a99c12d8aae487cb0d1dff",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.8.0",
+          "manifest_signature": "7LrFUXX6uYQInskmkgu2QIlBR/E5B7KlgGbstrMsQHUmD/oI5Df103Y+wpcW8LM3gZuG2MuN92jBGC/Dr+wiCQ=="
+        }
+      ],
+      "categories": [
+        "quality",
+        "integrity",
+        "backups"
+      ],
+      "requires": {
+        "permissions": [
+          "quality.manage",
+          "quality.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "vGJZLvSYGgQHy1zj6j/VSjhFL5fi16IXwmkB2ifER07eNz8IkC6oEYfA0eGncPJnud+thJOkL09zRuDJ0a5OBA=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
       "id": "io.github.open-sonara.flow.automatic-discography-completion",
       "name": "Automatic discography completion",
       "description": "When a monitored artist's discography gains recordings, request the missing ones through the artist's acquisition mode, as long as the Collections limits allow it (per day, per week, storage, free space); otherwise tell you they wait.",
@@ -353,6 +391,80 @@
         "modules": []
       },
       "official_signature": "hn41I7+yHCz84rg6kAXgufhCvoswi8fCyM0jKHqZ4ijeTRgVEDvOAJnjRhMOeP6pXX2v09HzZhyJRV+nqL1aDg=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.automatic-quality-upgrades",
+      "name": "Automatic quality upgrades",
+      "description": "When a recording is imported: analyse it and, when it's below the quality its profile wants (a temporary fallback or below the minimum), ask Sonara Quality for a better version. Requests go to the one upgrade watchlist and follow the recording's quality profile: searches spend Quality's own budget, and a better file replaces the current one only as the profile's replacement policy allows (verified first, with a backup, or after your approval).",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/automatic-quality-upgrades.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-automatic-quality-upgrades/releases/1.0.0/template.json",
+          "manifest_sha256": "451de641f0a53b2c493e9afc3f738485a98ab081c4a07a065c14c1668a4f25af",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.8.0",
+          "manifest_signature": "I0EpnavtVMB80G3MuqtYEkasRuICNjWQgjok5L7PU/T706N59wg3iH7bN+2xgManx/wvfa5R7nsdrhkeQGcIDg=="
+        }
+      ],
+      "categories": [
+        "quality",
+        "upgrades",
+        "library"
+      ],
+      "requires": {
+        "permissions": [
+          "quality.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "DVRh3hsTR7qvGLXvK3aGgNuj2kGkac1ctDnrxNtesw2w5b1cPDZVHTGxiBPGYPVdrS32Ur4wmuUTqhQCBAEZBg=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.backup-retention-manager",
+      "name": "Backup retention manager",
+      "description": "Before backups of replaced files reach the end of their retention, each is verified again, and the administrators are asked to review them. When backups expire and automatic cleanup is off, they're told what waits. This workflow never deletes anything: removal follows Quality's retention settings, which only remove verified backups past retention.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/backup-retention-manager.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-backup-retention-manager/releases/1.0.0/template.json",
+          "manifest_sha256": "ea54d089d4f070beb74c429e1df0694b2b83e8e378aa5f9629a6504eace71156",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.8.0",
+          "manifest_signature": "pLGtgk5luJG7vg8gBFQ8CHD3s3KQiD5XPnCINBFQblA+Wvg0QoWAwFDcXRvVQkMXyEkVgFFxb9R9qWWqIyGIAw=="
+        }
+      ],
+      "categories": [
+        "quality",
+        "backups",
+        "system"
+      ],
+      "requires": {
+        "permissions": [
+          "quality.manage"
+        ],
+        "modules": []
+      },
+      "official_signature": "U5i8YMUw8p6Rn9MozWjdYJ/a/tjctQE/mH+pqv0DlaaQeGCWK8kK5THfcNmtDsOQErnMzFK+SLjGNRNOv+doCg=="
     },
     {
       "type": "template",
@@ -657,6 +769,43 @@
     {
       "type": "template",
       "kind": "workflow",
+      "id": "io.github.open-sonara.flow.flexible-lossless-collection",
+      "name": "Flexible lossless collection",
+      "description": "Prefer verified lossless recordings for your collections, and accept good lossy ones as temporary fallbacks while Sonara keeps looking. When a collection's recording arrives it's analysed: a temporary fallback stays owned and counted, and its quality monitoring is turned on; one below the minimum goes to the upgrade watchlist. Use it with collections whose profile asks for the Flexible Audiophile quality profile.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/flexible-lossless-collection.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-flexible-lossless-collection/releases/1.0.0/template.json",
+          "manifest_sha256": "69f0757c4701493f801755ecb0aaaec2a41b41b8522af3a957347b044e016831",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.8.0",
+          "manifest_signature": "E4Vhr672hlmBQqYcg/cKr0I+t3GBKiFlFLhkfvJ59SOUy6Kk2we0CIMM8HBH3Eqr9mxBlxw69rTuhf/i/Fb+Dg=="
+        }
+      ],
+      "categories": [
+        "quality",
+        "collections",
+        "lossless"
+      ],
+      "requires": {
+        "permissions": [
+          "quality.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "/0h/8YksU8j4DkNF5LJARUOOtDvBd8fskMWo6uMWu5daSG+g8Zl0owrGl8ZRo91xzE6RKsLZvsAYfFGRd5XxDg=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
       "id": "io.github.open-sonara.flow.genre-playlist",
       "name": "Add new tracks of a genre to a playlist",
       "description": "When a track is imported and has one of your genres or moods, add it to a playlist you choose.",
@@ -706,6 +855,14 @@
       },
       "releases": [
         {
+          "version": "1.0.1",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-hybrid-cloud-collection/releases/1.0.1/template.json",
+          "manifest_sha256": "a4eeec49c48c2eec5e594721025abd0178283048c64a4650b4dbd1ba4e0299e3",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.7.0",
+          "manifest_signature": "wckKvGSDPZ+medDqqImnjsQIgZvq6TS8sYShb73efsiGxcI5Sk25Rr6+EAKCAXiNPcty5sn3s6zQ+FtECZQ9CQ=="
+        },
+        {
           "version": "1.0.0",
           "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-hybrid-cloud-collection/releases/1.0.0/template.json",
           "manifest_sha256": "6db783b48bd8bedd01ddb8fb3de4bddd9caf97175e3036a422466ee58d785e48",
@@ -725,7 +882,7 @@
         ],
         "modules": []
       },
-      "official_signature": "IKwPLfmNo7pcr6maodTLJj5LbHUdKZai4CorQ1SriVf3DmlWbaCasAhl3mGrQypvyJ5P0t5U0/gofJF/tKqaDw=="
+      "official_signature": "Cdfwj5Hv5Adp0PlxQaLKfF/wzz547M6E2/dQom0Ek1Ami9uxoymFWs48N41ZgeAKcgscACScjk4ELY8AdsUCBw=="
     },
     {
       "type": "template",
@@ -742,6 +899,14 @@
         "reviewer": "Sonara maintainers"
       },
       "releases": [
+        {
+          "version": "1.0.1",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-hybrid-music-library/releases/1.0.1/template.json",
+          "manifest_sha256": "68a8386d90665b576749155889cfa29ac6584cee75351a7f6340d8867d3001ae",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.6.0",
+          "manifest_signature": "yEzjD33y5os1m3ma6qn8jbP7+r0EBaevkvfCah55PId8oEwRl1TDwQHed4kxoKW66dNhs93OHM7gMZ91MgndBA=="
+        },
         {
           "version": "1.0.0",
           "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-hybrid-music-library/releases/1.0.0/template.json",
@@ -763,7 +928,44 @@
         ],
         "modules": []
       },
-      "official_signature": "yRLvGyKnp2LIlbg0ndRalxbkU4J9a5JPBt5FdairaFVArd/oGWqsOzEmOAYOz5GFwHZq7zFUQcJugNVwWMjBBA=="
+      "official_signature": "fyCqLhnDpfczHozQcJxhoBxl/YJAF7+w7IrJfLIxWPnCQ0AsJN7KuXsqKRa8ZQaEGm4Gnj9G+re9A1XQdFpHBg=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.hybrid-quality-streaming",
+      "name": "Hybrid quality streaming",
+      "description": "Originals stay at home at full quality, optimized copies serve remote playback: when a quality upgrade completes (also one another workflow started), the recording is copied to your cloud location with its variants, verified, for network-aware playback. Sonara makes the new file's streaming variants by itself after every upgrade: the ones the previous file had. The original is never changed, and local playback keeps using it.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/hybrid-quality-streaming.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-hybrid-quality-streaming/releases/1.0.0/template.json",
+          "manifest_sha256": "cc4b3509bbb027da7ed337361d9041488802d19ae563f8b01e7f25f8cf1dbb3c",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.8.0",
+          "manifest_signature": "nomDZlXsYeW/JG8E7HNs9jN7zfgKBg6ACr2zFRxbCpjq+0xeAwzq69iRuotypEdvqkk87NxlhkGsjJ97cSs9Cw=="
+        }
+      ],
+      "categories": [
+        "quality",
+        "storage",
+        "cloud"
+      ],
+      "requires": {
+        "permissions": [
+          "storage.manage"
+        ],
+        "modules": []
+      },
+      "official_signature": "XZnC9mtoRT7HMgvcAKTC5aWPHlHn80a9ZI+xQAJCnQ3jnEI001FL4IpEUWv6RhnDhzc6wz3C2TlY0cxoI1uXAg=="
     },
     {
       "type": "template",
@@ -1217,6 +1419,81 @@
     {
       "type": "template",
       "kind": "workflow",
+      "id": "io.github.open-sonara.flow.preserve-original-audio",
+      "name": "Preserve original audio",
+      "description": "Keep each original file as it is and make separate playback copies: when a recording is imported, a verified copy of the original goes to the backup location you choose, and a streaming variant (Opus 128 kbps) is made for playback away from home. The original file is never changed; variants are independent copies of the same recording, and a lossy original never becomes a lossless copy.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/preserve-original-audio.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-preserve-original-audio/releases/1.0.0/template.json",
+          "manifest_sha256": "14136eb9ded2ee04ae7ac063ac2d075dd772f0f66247666e9be3a194574613b5",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.8.0",
+          "manifest_signature": "EkEcUY/yu1bTuw6XEd35KMGUsCzMJs54rc/RhJ3lh6o9U+9Wa2iMCSwuiGpI3+od/kJUks0srEHvWCPbkKydDA=="
+        }
+      ],
+      "categories": [
+        "quality",
+        "storage",
+        "backups"
+      ],
+      "requires": {
+        "permissions": [
+          "storage.manage"
+        ],
+        "modules": []
+      },
+      "official_signature": "7tqqywSHKP5neg8NkLpd0yqun3rd7ZLKo1oUXGcmuvnAsG31iDk4TfUlkHyrTVwLHujAgoed5ip577ra5OZeDw=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.quality-budget-protection",
+      "name": "Quality budget protection",
+      "description": "Quality work waits when limits are reached: at 90 % of the estimated cloud budget, replication, audio backup and analysis transfers (Sonara Quality's analysis and verification of files in the cloud included) wait for the next billing period; at 90 % of a transfer allowance they wait 24 hours; the administrators are told. When the backup quota is full, they're told that replacements needing a backup wait. Upgrade downloads already count against the shared automatic-acquisition limits.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/quality-budget-protection.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-quality-budget-protection/releases/1.0.0/template.json",
+          "manifest_sha256": "67512f088a58caa0ad774052d079e54a03746d49a132b40a291c08ba8b762028",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.8.0",
+          "manifest_signature": "UkPbHF2/PM3t6hdC4egBJwnH9EM9R8SeziN+hO+ktvO+PMnbp0Z/g3znoTAzC7LZbInMOf2zVTz49845w/KlCg=="
+        }
+      ],
+      "categories": [
+        "quality",
+        "storage",
+        "budget"
+      ],
+      "requires": {
+        "permissions": [
+          "acquisition.manage",
+          "storage.manage"
+        ],
+        "modules": []
+      },
+      "official_signature": "+P8RVk0ejmI6nGjXkDQZE3BpAv19tmAf8IKEroaZqgywDYhe3g5UQk3oaoAOu2TuPzkmvSIRcNch6Aep6kBlCA=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
       "id": "io.github.open-sonara.flow.remote-opus-streaming",
       "name": "Remote Opus Streaming",
       "description": "When someone starts playing from outside the home network, switch their streaming quality to Standard, which the server encodes as Opus (Settings → Audio → Transcoding); back home it returns to Original. When the connection isn't known, nothing changes.",
@@ -1328,6 +1605,44 @@
     {
       "type": "template",
       "kind": "workflow",
+      "id": "io.github.open-sonara.flow.safe-quality-replacement",
+      "name": "Safe quality replacement",
+      "description": "After every quality upgrade: verify the newly promoted file again with a comprehensive check (full decode and checksum). If it turns out damaged, the previous file comes back from its backup (the rollback history keeps both) and the administrators are told. A backup that couldn't be made is reported too; Sonara never replaces a file that needed one.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/safe-quality-replacement.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-safe-quality-replacement/releases/1.0.0/template.json",
+          "manifest_sha256": "9e9b1db35cab6c82b17b0030d90e8482c303966ee2ce84c7c33f18ebe0fd9159",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.8.0",
+          "manifest_signature": "/RU5U5/IVS173S7foO/j0b3P+eCgYTYPsG8HR9a6BwCgitodwgklVaK3mBulLk29qstrAJlJzYlHVKQXIIAvAw=="
+        }
+      ],
+      "categories": [
+        "quality",
+        "upgrades",
+        "backups"
+      ],
+      "requires": {
+        "permissions": [
+          "quality.manage",
+          "quality.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "DDxq3OTBsm7Q+MlX02w6b8FVKlCt7/ZPWtCzhi0brchgveVCRXP8p8lnVmEiV+I+PfGGBU/A8GIZ/0GXTVr4Bg=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
       "id": "io.github.open-sonara.flow.skipped-tracks-review",
       "name": "Review tracks you keep skipping",
       "description": "When you skip a track for the third time, recommend it less and put it in a playlist to review later.",
@@ -1362,6 +1677,43 @@
         "modules": []
       },
       "official_signature": "Yfght94Bbb0FcYKWmlcGXlmlBtRU0oR5sMLV5cclB2WsKOPROfI0V0ihITv/NFr/hI8hgF6B8tzJg1u9+r62DQ=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.strict-lossless-collection",
+      "name": "Strict lossless collection",
+      "description": "Lossy alternatives are turned down: when Sonara Quality finds a lossy candidate for a recording (an upgrade or a fallback that doesn't claim lossless), the candidate is rejected. The recording keeps its current file, its collection requirement stays unresolved (owned, below the quality wanted) and Quality keeps looking for lossless. Use it with collections whose profile asks for the Strict Audiophile quality profile.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/strict-lossless-collection.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-strict-lossless-collection/releases/1.0.0/template.json",
+          "manifest_sha256": "353d27a21df123aea47c6b70f17ff489e7175472c8ec9a29588523dd78317d2d",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.8.0",
+          "manifest_signature": "Y+bBsRoUM9g4V8pnSZskdLKi8oKQVn8tAyDBseCmpsCeojbZAF9geZK/f3/xmbSG0OtubCJ5nDWkWxVeOX4cBg=="
+        }
+      ],
+      "categories": [
+        "quality",
+        "collections",
+        "lossless"
+      ],
+      "requires": {
+        "permissions": [
+          "quality.manage"
+        ],
+        "modules": []
+      },
+      "official_signature": "28ZcqLyDmK9W8rXXoytWVgiBYTjFEWuQUQ3Wnr9yzq/ecW/Ge0pUiYw2CT/vO3TjrWjO6YxFZGM2b8BmJ3wJDQ=="
     },
     {
       "type": "template",
@@ -1436,6 +1788,42 @@
         "modules": []
       },
       "official_signature": "mDMeuQV54liGoY1wMGTHWXbZKF1E9bDSdH96FEmFj9iHrwH1RneePLL0vTuCH3yDZRYgnKq0ItaJHwx56bAaAQ=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.weekly-quality-report",
+      "name": "Weekly quality report",
+      "description": "Every Monday morning, a quality report for the last week: verified upgrades completed, upgrades found and failed, reviews waiting, integrity failures and suspected transcodes, temporary fallbacks accepted, backups made, failed and expiring, and the library's compliance now. Counted from Quality's history, sent as a notification.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/weekly-quality-report.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-weekly-quality-report/releases/1.0.0/template.json",
+          "manifest_sha256": "1219ef2ee72d32cf94aa82d9c0fdf0b6f4a696c9f92081c00afc6c5b7874ddcd",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.8.0",
+          "manifest_signature": "S8JP5UM6Twe+0GGg/sV8LRJU24AGtU5ScjtDtQkDsQtXT/QCSUPtrYritkhlGdKDP0bz6ePTwJfQraYqCMwYBw=="
+        }
+      ],
+      "categories": [
+        "quality",
+        "reports"
+      ],
+      "requires": {
+        "permissions": [
+          "quality.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "1QkW7xdLB0pspouq8CDD0DFpyamZZcavtqEV+aDeUJikFLX9lUCh1kfkOiLe9tPcviMHI+b9rz9HK0yLx6QnBQ=="
     },
     {
       "type": "template",

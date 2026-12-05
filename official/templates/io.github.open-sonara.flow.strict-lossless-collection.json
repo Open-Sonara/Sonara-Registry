@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.strict-lossless-collection",
+  "name": "Strict lossless collection",
+  "description": "Lossy alternatives are turned down: when Sonara Quality finds a lossy candidate for a recording (an upgrade or a fallback that doesn't claim lossless), the candidate is rejected. The recording keeps its current file, its collection requirement stays unresolved (owned, below the quality wanted) and Quality keeps looking for lossless. Use it with collections whose profile asks for the Strict Audiophile quality profile.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/strict-lossless-collection.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-strict-lossless-collection/releases/1.0.0/template.json",
+      "manifest_sha256": "353d27a21df123aea47c6b70f17ff489e7175472c8ec9a29588523dd78317d2d",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.8.0",
+      "manifest_signature": "Y+bBsRoUM9g4V8pnSZskdLKi8oKQVn8tAyDBseCmpsCeojbZAF9geZK/f3/xmbSG0OtubCJ5nDWkWxVeOX4cBg=="
+    }
+  ],
+  "categories": [
+    "quality",
+    "collections",
+    "lossless"
+  ],
+  "requires": {
+    "permissions": [
+      "quality.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "28ZcqLyDmK9W8rXXoytWVgiBYTjFEWuQUQ3Wnr9yzq/ecW/Ge0pUiYw2CT/vO3TjrWjO6YxFZGM2b8BmJ3wJDQ=="
+}

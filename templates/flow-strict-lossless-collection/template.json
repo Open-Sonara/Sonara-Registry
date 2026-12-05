@@ -1,0 +1,143 @@
+{
+  "id": "io.github.open-sonara.flow.strict-lossless-collection",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Strict lossless collection",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Lossy alternatives are turned down: when Sonara Quality finds a lossy candidate for a recording (an upgrade or a fallback that doesn't claim lossless), the candidate is rejected. The recording keeps its current file, its collection requirement stays unresolved (owned, below the quality wanted) and Quality keeps looking for lossless. Use it with collections whose profile asks for the Strict Audiophile quality profile.",
+  "minimum_sonara_version": "1.8.0",
+  "tags": [
+    "quality",
+    "collections",
+    "lossless"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Strict lossless collection",
+    "description": "Lossy alternatives are turned down: when Sonara Quality finds a lossy candidate for a recording (an upgrade or a fallback that doesn't claim lossless), the candidate is rejected. The recording keeps its current file, its collection requirement stays unresolved (owned, below the quality wanted) and Quality keeps looking for lossless. Use it with collections whose profile asks for the Strict Audiophile quality profile.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.8.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "fallback",
+          "type": "trigger.quality.fallback_available",
+          "label": "Fallback found",
+          "position": {
+            "x": 0,
+            "y": -100
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "upgrade",
+          "type": "trigger.quality.upgrade_available",
+          "label": "Upgrade found",
+          "position": {
+            "x": 0,
+            "y": 100
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "lossy",
+          "type": "logic.if",
+          "label": "Not lossless?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "field": "quality_candidate.lossless",
+              "op": "eq",
+              "value": false
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "reject",
+          "type": "action.quality.decide_candidate",
+          "label": "Turn it down",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "candidate_id": "{{trigger.candidate_id}}",
+            "decision": "reject",
+            "permanently": false,
+            "reason": "Strict lossless: lossy alternatives aren't accepted.",
+            "as_user": null
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "fallback",
+          "source_port": "out",
+          "target": "lossy",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "upgrade",
+          "source_port": "out",
+          "target": "lossy",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "lossy",
+          "source_port": "true",
+          "target": "reject",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Rejecting a candidate never stops Quality from looking, and nothing is deleted. Choose who decides (“For whom”: someone with quality.manage) when you use it.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 420,
+            "h": 120
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "quality.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "reject",
+        "field": "as_user"
+      }
+    ]
+  }
+}

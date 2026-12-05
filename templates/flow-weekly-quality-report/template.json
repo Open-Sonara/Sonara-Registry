@@ -1,0 +1,97 @@
+{
+  "id": "io.github.open-sonara.flow.weekly-quality-report",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Weekly quality report",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Every Monday morning, a quality report for the last week: verified upgrades completed, upgrades found and failed, reviews waiting, integrity failures and suspected transcodes, temporary fallbacks accepted, backups made, failed and expiring, and the library's compliance now. Counted from Quality's history, sent as a notification.",
+  "minimum_sonara_version": "1.8.0",
+  "tags": [
+    "quality",
+    "reports"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Weekly quality report",
+    "description": "Every Monday morning, a quality report for the last week: verified upgrades completed, upgrades found and failed, reviews waiting, integrity failures and suspected transcodes, temporary fallbacks accepted, backups made, failed and expiring, and the library's compliance now. Counted from Quality's history, sent as a notification.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.8.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "weekly",
+          "type": "trigger.schedule",
+          "label": "Every Monday",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "weekly",
+            "days": [
+              "mon"
+            ],
+            "time": "08:00",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "report",
+          "type": "action.quality.report",
+          "label": "Sum up the week",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "period": "week",
+            "send": true
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "weekly",
+          "source_port": "out",
+          "target": "report",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Set the schedule's time zone to yours.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 420,
+            "h": 80
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "quality.use"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

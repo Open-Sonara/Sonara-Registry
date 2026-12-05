@@ -1,0 +1,226 @@
+{
+  "id": "io.github.open-sonara.flow.safe-quality-replacement",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Safe quality replacement",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "After every quality upgrade: verify the newly promoted file again with a comprehensive check (full decode and checksum). If it turns out damaged, the previous file comes back from its backup (the rollback history keeps both) and the administrators are told. A backup that couldn't be made is reported too; Sonara never replaces a file that needed one.",
+  "minimum_sonara_version": "1.8.0",
+  "tags": [
+    "quality",
+    "upgrades",
+    "backups"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Safe quality replacement",
+    "description": "After every quality upgrade: verify the newly promoted file again with a comprehensive check (full decode and checksum). If it turns out damaged, the previous file comes back from its backup (the rollback history keeps both) and the administrators are told. A backup that couldn't be made is reported too; Sonara never replaces a file that needed one.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.8.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "completed",
+          "type": "trigger.quality.upgrade_completed",
+          "label": "Upgrade completed",
+          "position": {
+            "x": 0,
+            "y": -100
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "verify",
+          "type": "action.quality.verify",
+          "label": "Verify the new file",
+          "position": {
+            "x": 300,
+            "y": -100
+          },
+          "config": {
+            "track_id": "{{trigger.track.id}}",
+            "level": "comprehensive",
+            "wait": true,
+            "wait_timeout": 3600
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "damaged",
+          "type": "logic.if",
+          "label": "Damaged?",
+          "position": {
+            "x": 600,
+            "y": -100
+          },
+          "config": {
+            "condition": {
+              "field": "track.integrity_status",
+              "op": "eq",
+              "value": "failed"
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "restore",
+          "type": "action.quality.restore",
+          "label": "Bring back the previous file",
+          "position": {
+            "x": 900,
+            "y": -180
+          },
+          "config": {
+            "track_id": "{{trigger.track.id}}",
+            "retire_current": false,
+            "wait": true,
+            "wait_timeout": 3600
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "alert",
+          "type": "action.notify.admin_alert",
+          "label": "Tell the administrators",
+          "position": {
+            "x": 1200,
+            "y": -240
+          },
+          "config": {
+            "title": "Quality upgrade rolled back: {{track.title}}",
+            "body": "The upgraded file of {{track.title}} failed verification, so the previous file was restored from its backup. The damaged file was kept for you to look at (Quality → History).",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "restore_failed",
+          "type": "action.notify.admin_alert",
+          "label": "Report the failed restore",
+          "position": {
+            "x": 1200,
+            "y": -100
+          },
+          "config": {
+            "title": "Quality upgrade not rolled back: {{track.title}}",
+            "body": "The upgraded file of {{track.title}} failed verification, and the previous file couldn't be restored from its backup ({{nodes.restore.error.message}}). Both stay as they are: restore it from Quality → Backups when you can.",
+            "severity": "critical"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "backup_failed",
+          "type": "trigger.quality.backup_failed",
+          "label": "Backup failed",
+          "position": {
+            "x": 0,
+            "y": 160
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "backup_alert",
+          "type": "action.notify.admin_alert",
+          "label": "Report the backup",
+          "position": {
+            "x": 300,
+            "y": 160
+          },
+          "config": {
+            "title": "Audio backup failed: {{trigger.reason}}",
+            "body": "A replaced file couldn't be backed up, so the upgrade that needed it waits. Check the backup location (Settings → Quality).",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "completed",
+          "source_port": "out",
+          "target": "verify",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "verify",
+          "source_port": "out",
+          "target": "damaged",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "damaged",
+          "source_port": "true",
+          "target": "restore",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "restore",
+          "source_port": "out",
+          "target": "alert",
+          "target_port": "in"
+        },
+        {
+          "id": "e5",
+          "source": "restore",
+          "source_port": "error",
+          "target": "restore_failed",
+          "target_port": "in"
+        },
+        {
+          "id": "e6",
+          "source": "backup_failed",
+          "source_port": "out",
+          "target": "backup_alert",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Upgrades already verify a file before promoting it and back up the replaced one as the profile's replacement policy says; this checks again afterwards, also after upgrades another workflow started (“Start from events caused by workflows” is on). “Retire the current file” is off: the damaged file stays, nothing is deleted.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 420,
+            "h": 160
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {
+      "chain_events": true
+    },
+    "requires": {
+      "permissions": [
+        "quality.manage",
+        "quality.use"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

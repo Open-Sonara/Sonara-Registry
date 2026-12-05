@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.automatic-corruption-recovery",
+  "name": "Automatic corruption recovery",
+  "description": "When a file fails its integrity check: check it again to confirm, then bring back a verified backup when there is one, or ask Sonara Quality for a replacement from the sources the recording's profile allows (also when the restore fails). The administrators are told either way. A file that couldn't be read because storage was unavailable never counts as damaged.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/automatic-corruption-recovery.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-automatic-corruption-recovery/releases/1.0.0/template.json",
+      "manifest_sha256": "68393084d1bf991155950c950ec07d43cba446e440a99c12d8aae487cb0d1dff",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.8.0",
+      "manifest_signature": "7LrFUXX6uYQInskmkgu2QIlBR/E5B7KlgGbstrMsQHUmD/oI5Df103Y+wpcW8LM3gZuG2MuN92jBGC/Dr+wiCQ=="
+    }
+  ],
+  "categories": [
+    "quality",
+    "integrity",
+    "backups"
+  ],
+  "requires": {
+    "permissions": [
+      "quality.manage",
+      "quality.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "vGJZLvSYGgQHy1zj6j/VSjhFL5fi16IXwmkB2ifER07eNz8IkC6oEYfA0eGncPJnud+thJOkL09zRuDJ0a5OBA=="
+}

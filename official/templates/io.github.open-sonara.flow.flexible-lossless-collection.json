@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.flexible-lossless-collection",
+  "name": "Flexible lossless collection",
+  "description": "Prefer verified lossless recordings for your collections, and accept good lossy ones as temporary fallbacks while Sonara keeps looking. When a collection's recording arrives it's analysed: a temporary fallback stays owned and counted, and its quality monitoring is turned on; one below the minimum goes to the upgrade watchlist. Use it with collections whose profile asks for the Flexible Audiophile quality profile.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/flexible-lossless-collection.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-flexible-lossless-collection/releases/1.0.0/template.json",
+      "manifest_sha256": "69f0757c4701493f801755ecb0aaaec2a41b41b8522af3a957347b044e016831",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.8.0",
+      "manifest_signature": "E4Vhr672hlmBQqYcg/cKr0I+t3GBKiFlFLhkfvJ59SOUy6Kk2we0CIMM8HBH3Eqr9mxBlxw69rTuhf/i/Fb+Dg=="
+    }
+  ],
+  "categories": [
+    "quality",
+    "collections",
+    "lossless"
+  ],
+  "requires": {
+    "permissions": [
+      "quality.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "/0h/8YksU8j4DkNF5LJARUOOtDvBd8fskMWo6uMWu5daSG+g8Zl0owrGl8ZRo91xzE6RKsLZvsAYfFGRd5XxDg=="
+}

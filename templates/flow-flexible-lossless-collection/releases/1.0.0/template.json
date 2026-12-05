@@ -1,0 +1,190 @@
+{
+  "id": "io.github.open-sonara.flow.flexible-lossless-collection",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Flexible lossless collection",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Prefer verified lossless recordings for your collections, and accept good lossy ones as temporary fallbacks while Sonara keeps looking. When a collection's recording arrives it's analysed: a temporary fallback stays owned and counted, and its quality monitoring is turned on; one below the minimum goes to the upgrade watchlist. Use it with collections whose profile asks for the Flexible Audiophile quality profile.",
+  "minimum_sonara_version": "1.8.0",
+  "tags": [
+    "quality",
+    "collections",
+    "lossless"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Flexible lossless collection",
+    "description": "Prefer verified lossless recordings for your collections, and accept good lossy ones as temporary fallbacks while Sonara keeps looking. When a collection's recording arrives it's analysed: a temporary fallback stays owned and counted, and its quality monitoring is turned on; one below the minimum goes to the upgrade watchlist. Use it with collections whose profile asks for the Flexible Audiophile quality profile.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.8.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "satisfied",
+          "type": "trigger.collection.requirement_satisfied",
+          "label": "Collection recording arrived",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "filter": {
+              "field": "expr:trigger.track_id",
+              "op": "exists"
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "analyze",
+          "type": "action.quality.analyze",
+          "label": "Analyse it",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "track_id": "{{trigger.track.id}}",
+            "wait": true,
+            "wait_timeout": 3600
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "temporary",
+          "type": "logic.if",
+          "label": "A temporary fallback?",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "field": "track.quality_compliance",
+              "op": "eq",
+              "value": "temporary"
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "monitor",
+          "type": "action.quality.monitor",
+          "label": "Keep looking for lossless",
+          "position": {
+            "x": 900,
+            "y": -120
+          },
+          "config": {
+            "track_id": "{{trigger.track.id}}",
+            "enabled": true
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "below",
+          "type": "logic.if",
+          "label": "Below the minimum?",
+          "position": {
+            "x": 900,
+            "y": 120
+          },
+          "config": {
+            "condition": {
+              "field": "track.quality_compliance",
+              "op": "eq",
+              "value": "below_minimum"
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "request",
+          "type": "action.quality.request_upgrade",
+          "label": "Ask for a better version",
+          "position": {
+            "x": 1200,
+            "y": 120
+          },
+          "config": {
+            "track_id": "{{trigger.track.id}}"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "satisfied",
+          "source_port": "out",
+          "target": "analyze",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "analyze",
+          "source_port": "out",
+          "target": "temporary",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "temporary",
+          "source_port": "true",
+          "target": "monitor",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "temporary",
+          "source_port": "false",
+          "target": "below",
+          "target_port": "in"
+        },
+        {
+          "id": "e5",
+          "source": "below",
+          "source_port": "true",
+          "target": "request",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Choose a collection profile whose quality is Flexible Audiophile (Collections → Profiles → Quality) for the collections this is for, and narrow the trigger's filter to them if you like (collection.name). Recordings below the quality wanted still count as owned: they're never reported missing.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 420,
+            "h": 160
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "quality.use"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

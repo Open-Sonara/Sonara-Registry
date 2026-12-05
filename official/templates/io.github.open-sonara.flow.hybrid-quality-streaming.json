@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.hybrid-quality-streaming",
+  "name": "Hybrid quality streaming",
+  "description": "Originals stay at home at full quality, optimized copies serve remote playback: when a quality upgrade completes (also one another workflow started), the recording is copied to your cloud location with its variants, verified, for network-aware playback. Sonara makes the new file's streaming variants by itself after every upgrade: the ones the previous file had. The original is never changed, and local playback keeps using it.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/hybrid-quality-streaming.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-hybrid-quality-streaming/releases/1.0.0/template.json",
+      "manifest_sha256": "cc4b3509bbb027da7ed337361d9041488802d19ae563f8b01e7f25f8cf1dbb3c",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.8.0",
+      "manifest_signature": "nomDZlXsYeW/JG8E7HNs9jN7zfgKBg6ACr2zFRxbCpjq+0xeAwzq69iRuotypEdvqkk87NxlhkGsjJ97cSs9Cw=="
+    }
+  ],
+  "categories": [
+    "quality",
+    "storage",
+    "cloud"
+  ],
+  "requires": {
+    "permissions": [
+      "storage.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "XZnC9mtoRT7HMgvcAKTC5aWPHlHn80a9ZI+xQAJCnQ3jnEI001FL4IpEUWv6RhnDhzc6wz3C2TlY0cxoI1uXAg=="
+}

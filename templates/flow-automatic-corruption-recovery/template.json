@@ -1,0 +1,226 @@
+{
+  "id": "io.github.open-sonara.flow.automatic-corruption-recovery",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Automatic corruption recovery",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When a file fails its integrity check: check it again to confirm, then bring back a verified backup when there is one, or ask Sonara Quality for a replacement from the sources the recording's profile allows (also when the restore fails). The administrators are told either way. A file that couldn't be read because storage was unavailable never counts as damaged.",
+  "minimum_sonara_version": "1.8.0",
+  "tags": [
+    "quality",
+    "integrity",
+    "backups"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Automatic corruption recovery",
+    "description": "When a file fails its integrity check: check it again to confirm, then bring back a verified backup when there is one, or ask Sonara Quality for a replacement from the sources the recording's profile allows (also when the restore fails). The administrators are told either way. A file that couldn't be read because storage was unavailable never counts as damaged.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.8.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "failed",
+          "type": "trigger.quality.integrity_failed",
+          "label": "Integrity check failed",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "confirm",
+          "type": "action.quality.verify",
+          "label": "Check again",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "track_id": "{{trigger.track.id}}",
+            "level": "comprehensive",
+            "wait": true,
+            "wait_timeout": 3600
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "still",
+          "type": "logic.if",
+          "label": "Still damaged?",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "field": "track.integrity_status",
+              "op": "eq",
+              "value": "failed"
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "has_backup",
+          "type": "logic.if",
+          "label": "A verified backup?",
+          "position": {
+            "x": 900,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "field": "track.has_verified_backup",
+              "op": "eq",
+              "value": true
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "restore",
+          "type": "action.quality.restore",
+          "label": "Restore the backup",
+          "position": {
+            "x": 1200,
+            "y": -120
+          },
+          "config": {
+            "track_id": "{{trigger.track.id}}",
+            "retire_current": false,
+            "wait": true,
+            "wait_timeout": 3600
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "replace",
+          "type": "action.quality.request_upgrade",
+          "label": "Ask for a replacement",
+          "position": {
+            "x": 1200,
+            "y": 120
+          },
+          "config": {
+            "track_id": "{{trigger.track.id}}"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "alert",
+          "type": "action.notify.admin_alert",
+          "label": "Tell the administrators",
+          "position": {
+            "x": 1500,
+            "y": 0
+          },
+          "config": {
+            "title": "Damaged audio file: {{track.title}}",
+            "body": "{{track.title}} failed its integrity check twice ({{trigger.failure}}). Sonara restored a verified backup if it could, otherwise it asked for a replacement (Quality → Upgrades).",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "failed",
+          "source_port": "out",
+          "target": "confirm",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "confirm",
+          "source_port": "out",
+          "target": "still",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "still",
+          "source_port": "true",
+          "target": "has_backup",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "has_backup",
+          "source_port": "true",
+          "target": "restore",
+          "target_port": "in"
+        },
+        {
+          "id": "e5",
+          "source": "has_backup",
+          "source_port": "false",
+          "target": "replace",
+          "target_port": "in"
+        },
+        {
+          "id": "e6",
+          "source": "restore",
+          "source_port": "out",
+          "target": "alert",
+          "target_port": "in"
+        },
+        {
+          "id": "e7",
+          "source": "restore",
+          "source_port": "error",
+          "target": "replace",
+          "target_port": "in"
+        },
+        {
+          "id": "e8",
+          "source": "replace",
+          "source_port": "out",
+          "target": "alert",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "The damaged file is kept (“Retire the current file” is off). A restore that fails shows in the run and asks for a replacement instead. Replacements follow the recording's quality profile, its sources and approvals; turn “Ask for a replacement” off to decide yourself.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 420,
+            "h": 160
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "quality.manage",
+        "quality.use"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

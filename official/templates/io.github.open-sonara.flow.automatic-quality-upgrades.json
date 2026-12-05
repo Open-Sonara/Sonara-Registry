@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.automatic-quality-upgrades",
+  "name": "Automatic quality upgrades",
+  "description": "When a recording is imported: analyse it and, when it's below the quality its profile wants (a temporary fallback or below the minimum), ask Sonara Quality for a better version. Requests go to the one upgrade watchlist and follow the recording's quality profile: searches spend Quality's own budget, and a better file replaces the current one only as the profile's replacement policy allows (verified first, with a backup, or after your approval).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/automatic-quality-upgrades.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-automatic-quality-upgrades/releases/1.0.0/template.json",
+      "manifest_sha256": "451de641f0a53b2c493e9afc3f738485a98ab081c4a07a065c14c1668a4f25af",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.8.0",
+      "manifest_signature": "I0EpnavtVMB80G3MuqtYEkasRuICNjWQgjok5L7PU/T706N59wg3iH7bN+2xgManx/wvfa5R7nsdrhkeQGcIDg=="
+    }
+  ],
+  "categories": [
+    "quality",
+    "upgrades",
+    "library"
+  ],
+  "requires": {
+    "permissions": [
+      "quality.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "DVRh3hsTR7qvGLXvK3aGgNuj2kGkac1ctDnrxNtesw2w5b1cPDZVHTGxiBPGYPVdrS32Ur4wmuUTqhQCBAEZBg=="
+}

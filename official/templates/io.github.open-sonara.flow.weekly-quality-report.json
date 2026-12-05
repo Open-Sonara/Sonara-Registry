@@ -1,0 +1,36 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.weekly-quality-report",
+  "name": "Weekly quality report",
+  "description": "Every Monday morning, a quality report for the last week: verified upgrades completed, upgrades found and failed, reviews waiting, integrity failures and suspected transcodes, temporary fallbacks accepted, backups made, failed and expiring, and the library's compliance now. Counted from Quality's history, sent as a notification.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/weekly-quality-report.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-weekly-quality-report/releases/1.0.0/template.json",
+      "manifest_sha256": "1219ef2ee72d32cf94aa82d9c0fdf0b6f4a696c9f92081c00afc6c5b7874ddcd",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.8.0",
+      "manifest_signature": "S8JP5UM6Twe+0GGg/sV8LRJU24AGtU5ScjtDtQkDsQtXT/QCSUPtrYritkhlGdKDP0bz6ePTwJfQraYqCMwYBw=="
+    }
+  ],
+  "categories": [
+    "quality",
+    "reports"
+  ],
+  "requires": {
+    "permissions": [
+      "quality.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "1QkW7xdLB0pspouq8CDD0DFpyamZZcavtqEV+aDeUJikFLX9lUCh1kfkOiLe9tPcviMHI+b9rz9HK0yLx6QnBQ=="
+}

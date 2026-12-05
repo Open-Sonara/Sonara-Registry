@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.safe-quality-replacement",
+  "name": "Safe quality replacement",
+  "description": "After every quality upgrade: verify the newly promoted file again with a comprehensive check (full decode and checksum). If it turns out damaged, the previous file comes back from its backup (the rollback history keeps both) and the administrators are told. A backup that couldn't be made is reported too; Sonara never replaces a file that needed one.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/safe-quality-replacement.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-safe-quality-replacement/releases/1.0.0/template.json",
+      "manifest_sha256": "9e9b1db35cab6c82b17b0030d90e8482c303966ee2ce84c7c33f18ebe0fd9159",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.8.0",
+      "manifest_signature": "/RU5U5/IVS173S7foO/j0b3P+eCgYTYPsG8HR9a6BwCgitodwgklVaK3mBulLk29qstrAJlJzYlHVKQXIIAvAw=="
+    }
+  ],
+  "categories": [
+    "quality",
+    "upgrades",
+    "backups"
+  ],
+  "requires": {
+    "permissions": [
+      "quality.manage",
+      "quality.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "DDxq3OTBsm7Q+MlX02w6b8FVKlCt7/ZPWtCzhi0brchgveVCRXP8p8lnVmEiV+I+PfGGBU/A8GIZ/0GXTVr4Bg=="
+}

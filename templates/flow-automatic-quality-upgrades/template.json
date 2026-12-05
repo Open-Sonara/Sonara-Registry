@@ -1,0 +1,147 @@
+{
+  "id": "io.github.open-sonara.flow.automatic-quality-upgrades",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Automatic quality upgrades",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When a recording is imported: analyse it and, when it's below the quality its profile wants (a temporary fallback or below the minimum), ask Sonara Quality for a better version. Requests go to the one upgrade watchlist and follow the recording's quality profile: searches spend Quality's own budget, and a better file replaces the current one only as the profile's replacement policy allows (verified first, with a backup, or after your approval).",
+  "minimum_sonara_version": "1.8.0",
+  "tags": [
+    "quality",
+    "upgrades",
+    "library"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Automatic quality upgrades",
+    "description": "When a recording is imported: analyse it and, when it's below the quality its profile wants (a temporary fallback or below the minimum), ask Sonara Quality for a better version. Requests go to the one upgrade watchlist and follow the recording's quality profile: searches spend Quality's own budget, and a better file replaces the current one only as the profile's replacement policy allows (verified first, with a backup, or after your approval).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.8.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "imported",
+          "type": "trigger.track.imported",
+          "label": "Track imported",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "analyze",
+          "type": "action.quality.analyze",
+          "label": "Analyse it",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "track_id": "{{trigger.track.id}}",
+            "wait": true,
+            "wait_timeout": 3600
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "below",
+          "type": "logic.if",
+          "label": "Below the quality wanted?",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "any": [
+                {
+                  "field": "track.quality_compliance",
+                  "op": "eq",
+                  "value": "temporary"
+                },
+                {
+                  "field": "track.quality_compliance",
+                  "op": "eq",
+                  "value": "below_minimum"
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "request",
+          "type": "action.quality.request_upgrade",
+          "label": "Ask for a better version",
+          "position": {
+            "x": 900,
+            "y": -80
+          },
+          "config": {
+            "track_id": "{{trigger.track.id}}"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "imported",
+          "source_port": "out",
+          "target": "analyze",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "analyze",
+          "source_port": "out",
+          "target": "below",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "below",
+          "source_port": "true",
+          "target": "request",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "This workflow never replaces a file itself: the watchlist does, as the recording's quality profile allows. Upgrades never fire “Track imported”, so a completed upgrade can't start this again.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 420,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "quality.use"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

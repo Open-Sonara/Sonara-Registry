@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.preserve-original-audio",
+  "name": "Preserve original audio",
+  "description": "Keep each original file as it is and make separate playback copies: when a recording is imported, a verified copy of the original goes to the backup location you choose, and a streaming variant (Opus 128 kbps) is made for playback away from home. The original file is never changed; variants are independent copies of the same recording, and a lossy original never becomes a lossless copy.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/preserve-original-audio.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-preserve-original-audio/releases/1.0.0/template.json",
+      "manifest_sha256": "14136eb9ded2ee04ae7ac063ac2d075dd772f0f66247666e9be3a194574613b5",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.8.0",
+      "manifest_signature": "EkEcUY/yu1bTuw6XEd35KMGUsCzMJs54rc/RhJ3lh6o9U+9Wa2iMCSwuiGpI3+od/kJUks0srEHvWCPbkKydDA=="
+    }
+  ],
+  "categories": [
+    "quality",
+    "storage",
+    "backups"
+  ],
+  "requires": {
+    "permissions": [
+      "storage.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "7tqqywSHKP5neg8NkLpd0yqun3rd7ZLKo1oUXGcmuvnAsG31iDk4TfUlkHyrTVwLHujAgoed5ip577ra5OZeDw=="
+}

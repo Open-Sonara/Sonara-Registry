@@ -1,0 +1,182 @@
+{
+  "id": "io.github.open-sonara.flow.backup-retention-manager",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Backup retention manager",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Before backups of replaced files reach the end of their retention, each is verified again, and the administrators are asked to review them. When backups expire and automatic cleanup is off, they're told what waits. This workflow never deletes anything: removal follows Quality's retention settings, which only remove verified backups past retention.",
+  "minimum_sonara_version": "1.8.0",
+  "tags": [
+    "quality",
+    "backups",
+    "system"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Backup retention manager",
+    "description": "Before backups of replaced files reach the end of their retention, each is verified again, and the administrators are asked to review them. When backups expire and automatic cleanup is off, they're told what waits. This workflow never deletes anything: removal follows Quality's retention settings, which only remove verified backups past retention.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.8.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "expiring",
+          "type": "trigger.quality.backup_expiring",
+          "label": "Backups expiring",
+          "position": {
+            "x": 0,
+            "y": -100
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "each",
+          "type": "logic.foreach",
+          "label": "Each backup",
+          "position": {
+            "x": 300,
+            "y": -100
+          },
+          "config": {
+            "items": "{{trigger.backup_ids}}"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "verify",
+          "type": "action.quality.verify_backup",
+          "label": "Verify it",
+          "position": {
+            "x": 600,
+            "y": -180
+          },
+          "config": {
+            "backup_id": "{{item}}",
+            "as_user": null
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "review",
+          "type": "action.notify.admin_alert",
+          "label": "Ask for a review",
+          "position": {
+            "x": 600,
+            "y": -20
+          },
+          "config": {
+            "title": "{{trigger.count}} audio backups expire soon",
+            "body": "They reach the end of their retention before {{trigger.expires_before}} and were verified again. Review them in Quality → Backups.",
+            "severity": "info",
+            "permission": "system.manage"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "expired",
+          "type": "trigger.quality.backup_expired",
+          "label": "Backups expired",
+          "position": {
+            "x": 0,
+            "y": 160
+          },
+          "config": {
+            "filter": {
+              "field": "expr:trigger.deleted",
+              "op": "eq",
+              "value": false
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "waiting",
+          "type": "action.notify.admin_alert",
+          "label": "Say what waits",
+          "position": {
+            "x": 300,
+            "y": 160
+          },
+          "config": {
+            "title": "{{trigger.count}} expired audio backups wait for review",
+            "body": "Automatic cleanup is off, so they're kept until someone removes them (Quality → Backups).",
+            "severity": "info"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "expiring",
+          "source_port": "out",
+          "target": "each",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "each",
+          "source_port": "item",
+          "target": "verify",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "each",
+          "source_port": "done",
+          "target": "review",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "expired",
+          "source_port": "out",
+          "target": "waiting",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Choose who verifies (“For whom”: someone with quality.manage) when you use it.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 420,
+            "h": 80
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "quality.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "verify",
+        "field": "as_user"
+      }
+    ]
+  }
+}
