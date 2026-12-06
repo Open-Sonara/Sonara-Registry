@@ -1,0 +1,80 @@
+{
+  "id": "io.github.open-sonara.plan.hybrid-cloud-migration",
+  "type": "template",
+  "kind": "migration_plan",
+  "name": "Hybrid Cloud Migration",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Adopts the original audio on local storage (nothing moved or deleted) and imports the library, playlists and favorites, keeping Sonara Storage's references so streaming-optimized copies can be replicated to cloud storage afterwards under the storage policies and allowances an administrator approves. Nothing is uploaded by the import itself; cloud replication is a follow-up you approve.",
+  "minimum_sonara_version": "1.10.0",
+  "tags": [
+    "migration",
+    "storage",
+    "cloud",
+    "hybrid"
+  ],
+  "content": {
+    "format": "sonara-migration-plan",
+    "format_version": 1,
+    "name": "Hybrid Cloud Migration",
+    "description": "Adopts the original audio on local storage (nothing moved or deleted) and imports the library, playlists and favorites, keeping Sonara Storage's references so streaming-optimized copies can be replicated to cloud storage afterwards under the storage policies and allowances an administrator approves. Nothing is uploaded by the import itself; cloud replication is a follow-up you approve.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.10.0",
+    "plan": {
+      "adapters": [
+        "filesystem",
+        "files",
+        "plex",
+        "subsonic",
+        "jellyfin",
+        "emby"
+      ],
+      "mode": "simple",
+      "categories": {
+        "storage": {
+          "enabled": true,
+          "options": {}
+        },
+        "library": {
+          "enabled": true,
+          "options": {}
+        },
+        "metadata": {
+          "enabled": true,
+          "options": {}
+        },
+        "artwork": {
+          "enabled": true,
+          "options": {}
+        },
+        "playlists": {
+          "enabled": true,
+          "options": {}
+        },
+        "favorites": {
+          "enabled": true,
+          "options": {}
+        },
+        "media": {
+          "enabled": true,
+          "options": {},
+          "media_mode": "zero_copy"
+        }
+      },
+      "media_mode": "zero_copy",
+      "matching": {},
+      "metadata_policy": {
+        "mode": "preserve"
+      },
+      "playlist_conflict": "separate",
+      "automation_policy": {
+        "mode": "suppress"
+      },
+      "sync": {
+        "mode": "manual"
+      }
+    }
+  }
+}

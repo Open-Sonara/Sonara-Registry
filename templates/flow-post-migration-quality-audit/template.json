@@ -1,0 +1,169 @@
+{
+  "id": "io.github.open-sonara.flow.post-migration-quality-audit",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Post-Migration Quality Audit",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When a migration that brought in audio finishes, Sonara Quality analyzes the imported files in bounded batches (measured codec facts, effective bit depth, transcode detection) and you're told how many were queued. Format names from the old server never count as verified quality, and nothing is replaced or deleted because of the audit: upgrades follow your quality profiles and their approvals.",
+  "minimum_sonara_version": "1.10.0",
+  "tags": [
+    "migration",
+    "quality",
+    "audit"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Post-Migration Quality Audit",
+    "description": "When a migration that brought in audio finishes, Sonara Quality analyzes the imported files in bounded batches (measured codec facts, effective bit depth, transcode detection) and you're told how many were queued. Format names from the old server never count as verified quality, and nothing is replaced or deleted because of the audit: upgrades follow your quality profiles and their approvals.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.10.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "completed",
+          "type": "trigger.migration.completed",
+          "label": "Migration completed",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "partly",
+          "type": "trigger.migration.partially_completed",
+          "label": "Migration partly completed",
+          "position": {
+            "x": 0,
+            "y": 160
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "media",
+          "type": "logic.if",
+          "label": "Audio came in?",
+          "position": {
+            "x": 300,
+            "y": 80
+          },
+          "config": {
+            "condition": {
+              "all": [
+                {
+                  "field": "migration.media_mode",
+                  "op": "ne",
+                  "value": "metadata_only"
+                },
+                {
+                  "field": "migration.media_mode",
+                  "op": "ne",
+                  "value": "reference_only"
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "analyze",
+          "type": "action.migration.quality_analysis",
+          "label": "Analyze the imported audio",
+          "position": {
+            "x": 600,
+            "y": 80
+          },
+          "config": {
+            "migration_job_id": "{{trigger.migration_job_id}}",
+            "batch": 500
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell",
+          "type": "action.migration.notify",
+          "label": "Say what was queued",
+          "position": {
+            "x": 900,
+            "y": 80
+          },
+          "config": {
+            "migration_job_id": "{{trigger.migration_job_id}}",
+            "title": "Quality audit started",
+            "message": "Sonara Quality is analyzing {{nodes.analyze.requested}} imported files. Nothing is replaced because of it; see the results in Quality.",
+            "to": "owner"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "completed",
+          "source_port": "out",
+          "target": "media",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "partly",
+          "source_port": "out",
+          "target": "media",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "media",
+          "source_port": "true",
+          "target": "analyze",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "analyze",
+          "source_port": "out",
+          "target": "tell",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Needs Sonara Quality (quality.use) and FFmpeg on the server. Large imports are analyzed in batches of 500 files through Quality's own queue.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 420,
+            "h": 100
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "migration.use",
+        "quality.use"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

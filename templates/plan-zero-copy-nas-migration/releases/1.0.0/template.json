@@ -1,0 +1,64 @@
+{
+  "id": "io.github.open-sonara.plan.zero-copy-nas-migration",
+  "type": "template",
+  "kind": "migration_plan",
+  "name": "Zero-Copy NAS Migration",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Adopts an existing music folder (a NAS share, an external drive, any folder Sonara can read) where it is: no file is copied, moved, renamed or modified, and the folder is added read-only. Sonara reads the tags and builds the library from them, keeping its own copies of anything it changes in the database only. You choose the folder when you use the preset; automations stay quiet during the import.",
+  "minimum_sonara_version": "1.10.0",
+  "tags": [
+    "migration",
+    "library",
+    "nas",
+    "zero-copy"
+  ],
+  "content": {
+    "format": "sonara-migration-plan",
+    "format_version": 1,
+    "name": "Zero-Copy NAS Migration",
+    "description": "Adopts an existing music folder (a NAS share, an external drive, any folder Sonara can read) where it is: no file is copied, moved, renamed or modified, and the folder is added read-only. Sonara reads the tags and builds the library from them, keeping its own copies of anything it changes in the database only. You choose the folder when you use the preset; automations stay quiet during the import.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.10.0",
+    "plan": {
+      "adapters": [
+        "filesystem",
+        "files"
+      ],
+      "mode": "simple",
+      "categories": {
+        "library": {
+          "enabled": true,
+          "options": {}
+        },
+        "metadata": {
+          "enabled": true,
+          "options": {}
+        },
+        "artwork": {
+          "enabled": true,
+          "options": {}
+        },
+        "media": {
+          "enabled": true,
+          "options": {},
+          "media_mode": "read_only"
+        }
+      },
+      "media_mode": "read_only",
+      "matching": {},
+      "metadata_policy": {
+        "mode": "preserve"
+      },
+      "playlist_conflict": "separate",
+      "automation_policy": {
+        "mode": "suppress"
+      },
+      "sync": {
+        "mode": "manual"
+      }
+    }
+  }
+}

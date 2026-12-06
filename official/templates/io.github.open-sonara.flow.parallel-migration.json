@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.parallel-migration",
+  "name": "Parallel Migration",
+  "description": "Keeps Sonara in step with the server you're leaving while both run side by side: every night an incremental sync imports only what changed there since the last run (removals there never delete anything in Sonara), and every Monday a reminder asks whether you're ready to cut over. Cutover is always yours to mark in the Migration center; nothing switches over on its own.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/parallel-migration.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-parallel-migration/releases/1.0.0/template.json",
+      "manifest_sha256": "2624e7c10b9df58f3f45f9dc898d1d8ae5fb14b807f44605cecfb0d6ee260497",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.10.0",
+      "manifest_signature": "ysa615Ho+pF97I6aL/60ZhwqTNmowJrL3EilJOAL9hjksOVW4wjFrdha1QO7KerxY7y0CPjAitbUGLH26Ix8Cg=="
+    }
+  ],
+  "categories": [
+    "migration",
+    "sync",
+    "cutover"
+  ],
+  "requires": {
+    "permissions": [
+      "migration.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "wh7T4lLtRBp/fqmwBVYgYRach1D7sfSchYiIBf/A6QPlTaHAWRJ5+AyOJ2vQ9aU0lmvIywpsuXBaOywOY5xnBg=="
+}

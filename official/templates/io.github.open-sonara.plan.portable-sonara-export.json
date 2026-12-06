@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "migration_plan",
+  "id": "io.github.open-sonara.plan.portable-sonara-export",
+  "name": "Portable Sonara Export",
+  "description": "Moves your data to another Sonara installation through a versioned migration bundle: on the old server, export a bundle (Migration center → Exports); on this one, use this preset with the bundle as the source. Playlists, likes, ratings, follows, history, collections, monitoring and preferences come along; bundles never hold passwords, tokens or file paths, and monitoring arrives paused.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/plans/portable-sonara-export.sonara-migration-plan.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/plan-portable-sonara-export/releases/1.0.0/template.json",
+      "manifest_sha256": "8037673d8c45931e1c490c49e1aa24b8c14815fadf124efe39d263ae415e6784",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.10.0",
+      "manifest_signature": "zzeYbind5fkGDISAcQ0JAYjRoXO0o5fe9O+T9+j6fpZ5HfLjCMS43Z1Ji8l2WNaaHz0sZ50LBB3zAqIDtnznAg=="
+    }
+  ],
+  "categories": [
+    "migration",
+    "sonara",
+    "bundle",
+    "export"
+  ],
+  "requires": {
+    "permissions": [
+      "migration.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "bLZLK+zcgp+6dhqDkXb8jfRBvOrku44/EQdak2fw9Q9dP1hVdcQuSYck1p2H1NMRKpf5QGcyxcnE+2K8x1sPCw=="
+}

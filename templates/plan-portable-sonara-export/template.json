@@ -1,0 +1,86 @@
+{
+  "id": "io.github.open-sonara.plan.portable-sonara-export",
+  "type": "template",
+  "kind": "migration_plan",
+  "name": "Portable Sonara Export",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Moves your data to another Sonara installation through a versioned migration bundle: on the old server, export a bundle (Migration center → Exports); on this one, use this preset with the bundle as the source. Playlists, likes, ratings, follows, history, collections, monitoring and preferences come along; bundles never hold passwords, tokens or file paths, and monitoring arrives paused.",
+  "minimum_sonara_version": "1.10.0",
+  "tags": [
+    "migration",
+    "sonara",
+    "bundle",
+    "export"
+  ],
+  "content": {
+    "format": "sonara-migration-plan",
+    "format_version": 1,
+    "name": "Portable Sonara Export",
+    "description": "Moves your data to another Sonara installation through a versioned migration bundle: on the old server, export a bundle (Migration center → Exports); on this one, use this preset with the bundle as the source. Playlists, likes, ratings, follows, history, collections, monitoring and preferences come along; bundles never hold passwords, tokens or file paths, and monitoring arrives paused.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.10.0",
+    "plan": {
+      "adapters": [
+        "sonara_bundle"
+      ],
+      "mode": "simple",
+      "categories": {
+        "playlists": {
+          "enabled": true,
+          "options": {}
+        },
+        "smart_playlists": {
+          "enabled": true,
+          "options": {}
+        },
+        "favorites": {
+          "enabled": true,
+          "options": {}
+        },
+        "ratings": {
+          "enabled": true,
+          "options": {}
+        },
+        "follows": {
+          "enabled": true,
+          "options": {}
+        },
+        "play_counts": {
+          "enabled": true,
+          "options": {}
+        },
+        "history": {
+          "enabled": true,
+          "options": {}
+        },
+        "collections": {
+          "enabled": true,
+          "options": {}
+        },
+        "monitoring": {
+          "enabled": true,
+          "options": {}
+        },
+        "preferences": {
+          "enabled": true,
+          "options": {}
+        }
+      },
+      "media_mode": "reference_only",
+      "matching": {},
+      "metadata_policy": {
+        "mode": "preserve"
+      },
+      "playlist_conflict": "separate",
+      "automation_policy": {
+        "mode": "suppress"
+      },
+      "sync": {
+        "mode": "manual"
+      }
+    }
+  }
+}

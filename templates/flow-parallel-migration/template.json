@@ -1,0 +1,141 @@
+{
+  "id": "io.github.open-sonara.flow.parallel-migration",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Parallel Migration",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Keeps Sonara in step with the server you're leaving while both run side by side: every night an incremental sync imports only what changed there since the last run (removals there never delete anything in Sonara), and every Monday a reminder asks whether you're ready to cut over. Cutover is always yours to mark in the Migration center; nothing switches over on its own.",
+  "minimum_sonara_version": "1.10.0",
+  "tags": [
+    "migration",
+    "sync",
+    "cutover"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Parallel Migration",
+    "description": "Keeps Sonara in step with the server you're leaving while both run side by side: every night an incremental sync imports only what changed there since the last run (removals there never delete anything in Sonara), and every Monday a reminder asks whether you're ready to cut over. Cutover is always yours to mark in the Migration center; nothing switches over on its own.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.10.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "nightly",
+          "type": "trigger.schedule",
+          "label": "Every night",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "daily",
+            "time": "03:00",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "sync",
+          "type": "action.migration.sync",
+          "label": "Sync from the old server",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "migration_job_id": "",
+            "migration_source_id": ""
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "weekly",
+          "type": "trigger.schedule",
+          "label": "Every Monday",
+          "position": {
+            "x": 0,
+            "y": 200
+          },
+          "config": {
+            "mode": "weekly",
+            "days": [
+              "mon"
+            ],
+            "time": "09:00",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "remind",
+          "type": "action.notify.in_app",
+          "label": "Cutover reminder",
+          "position": {
+            "x": 300,
+            "y": 200
+          },
+          "config": {
+            "title": "Ready to cut over?",
+            "body": "Your parallel migration is still syncing every night. When the old server has nothing left you need, check the cutover list and mark the cutover in the Migration center (the plan's Cutover page), then switch this workflow off."
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "nightly",
+          "source_port": "out",
+          "target": "sync",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "weekly",
+          "source_port": "out",
+          "target": "remind",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Choose the migration source to sync (or one of its migrations) and set the schedules' time zone to yours. Each sync is previewed and applied under the plan's own automation policy.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 420,
+            "h": 100
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "migration.use"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "sync",
+        "field": "migration_source_id"
+      }
+    ]
+  }
+}

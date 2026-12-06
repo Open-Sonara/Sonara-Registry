@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "migration_plan",
+  "id": "io.github.open-sonara.plan.spotify-history-import",
+  "name": "Spotify History Import",
+  "description": "Imports the listening history from your Spotify data export (the extended streaming history you request from Spotify), plus your playlists, liked songs and followed artists. Plays are matched to recordings in Sonara where possible and kept as references otherwise; nothing is downloaded. Imported plays count in your statistics but never start automations, rewards or Now Playing.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/plans/spotify-history-import.sonara-migration-plan.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/plan-spotify-history-import/releases/1.0.0/template.json",
+      "manifest_sha256": "267a5beea711663073ae34bdc96211b1ee516f254fb963cecbfd68de81aec593",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.10.0",
+      "manifest_signature": "nwCiR6DDrzxeYZh+bfheSIubQgeXHzIZ07AgsZN+yjmUQdl+CwlzZQzR/wx8qkC6wank9cg4cKRBaSO5NmTqBg=="
+    }
+  ],
+  "categories": [
+    "migration",
+    "spotify",
+    "history",
+    "listening"
+  ],
+  "requires": {
+    "permissions": [
+      "migration.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "UGQppNSXxHxDXCnlOO+hyHMKPl9FW75i4CkS0GgguyjkgSpwfxq+EYQ09592pXWDeefZAA/whVFqsEp392gcDg=="
+}

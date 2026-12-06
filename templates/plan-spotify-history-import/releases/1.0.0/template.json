@@ -1,0 +1,62 @@
+{
+  "id": "io.github.open-sonara.plan.spotify-history-import",
+  "type": "template",
+  "kind": "migration_plan",
+  "name": "Spotify History Import",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Imports the listening history from your Spotify data export (the extended streaming history you request from Spotify), plus your playlists, liked songs and followed artists. Plays are matched to recordings in Sonara where possible and kept as references otherwise; nothing is downloaded. Imported plays count in your statistics but never start automations, rewards or Now Playing.",
+  "minimum_sonara_version": "1.10.0",
+  "tags": [
+    "migration",
+    "spotify",
+    "history",
+    "listening"
+  ],
+  "content": {
+    "format": "sonara-migration-plan",
+    "format_version": 1,
+    "name": "Spotify History Import",
+    "description": "Imports the listening history from your Spotify data export (the extended streaming history you request from Spotify), plus your playlists, liked songs and followed artists. Plays are matched to recordings in Sonara where possible and kept as references otherwise; nothing is downloaded. Imported plays count in your statistics but never start automations, rewards or Now Playing.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.10.0",
+    "plan": {
+      "adapters": [
+        "spotify_export"
+      ],
+      "mode": "simple",
+      "categories": {
+        "history": {
+          "enabled": true,
+          "options": {}
+        },
+        "playlists": {
+          "enabled": true,
+          "options": {}
+        },
+        "favorites": {
+          "enabled": true,
+          "options": {}
+        },
+        "follows": {
+          "enabled": true,
+          "options": {}
+        }
+      },
+      "media_mode": "reference_only",
+      "matching": {},
+      "metadata_policy": {
+        "mode": "preserve"
+      },
+      "playlist_conflict": "separate",
+      "automation_policy": {
+        "mode": "suppress"
+      },
+      "sync": {
+        "mode": "manual"
+      }
+    }
+  }
+}

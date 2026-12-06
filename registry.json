@@ -1457,6 +1457,43 @@
     {
       "type": "template",
       "kind": "workflow",
+      "id": "io.github.open-sonara.flow.parallel-migration",
+      "name": "Parallel Migration",
+      "description": "Keeps Sonara in step with the server you're leaving while both run side by side: every night an incremental sync imports only what changed there since the last run (removals there never delete anything in Sonara), and every Monday a reminder asks whether you're ready to cut over. Cutover is always yours to mark in the Migration center; nothing switches over on its own.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/parallel-migration.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-parallel-migration/releases/1.0.0/template.json",
+          "manifest_sha256": "2624e7c10b9df58f3f45f9dc898d1d8ae5fb14b807f44605cecfb0d6ee260497",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.10.0",
+          "manifest_signature": "ysa615Ho+pF97I6aL/60ZhwqTNmowJrL3EilJOAL9hjksOVW4wjFrdha1QO7KerxY7y0CPjAitbUGLH26Ix8Cg=="
+        }
+      ],
+      "categories": [
+        "migration",
+        "sync",
+        "cutover"
+      ],
+      "requires": {
+        "permissions": [
+          "migration.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "wh7T4lLtRBp/fqmwBVYgYRach1D7sfSchYiIBf/A6QPlTaHAWRJ5+AyOJ2vQ9aU0lmvIywpsuXBaOywOY5xnBg=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
       "id": "io.github.open-sonara.flow.playlist-sync-discord",
       "name": "Discord summary after a playlist sync",
       "description": "When a monitored playlist finishes synchronizing, post a summary to a Discord webhook you set up in Settings → Notifications.",
@@ -1488,6 +1525,44 @@
         "modules": []
       },
       "official_signature": "UP1lxjYThZ/Z+rkLiSIJ/GsbySBsAIdYh5tA4kZ28z5/LmLTg6IRR1mtLOe2eXN7e8S+Ih795VapuEPsefeUCQ=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.post-migration-quality-audit",
+      "name": "Post-Migration Quality Audit",
+      "description": "When a migration that brought in audio finishes, Sonara Quality analyzes the imported files in bounded batches (measured codec facts, effective bit depth, transcode detection) and you're told how many were queued. Format names from the old server never count as verified quality, and nothing is replaced or deleted because of the audit: upgrades follow your quality profiles and their approvals.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/post-migration-quality-audit.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-post-migration-quality-audit/releases/1.0.0/template.json",
+          "manifest_sha256": "cfa0b9c0b1e68502c3bde10f78e07bfea486effe18d33c5cf2c9a0d28ca74dbf",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.10.0",
+          "manifest_signature": "82d9CCnzJ6aTEB6nz8sGbLUDnBkVTJkWb1DCrUje94k7qteyxt2VIAeimF5l24gpnsQTTBkYdVOrc9ghn+faBA=="
+        }
+      ],
+      "categories": [
+        "migration",
+        "quality",
+        "audit"
+      ],
+      "requires": {
+        "permissions": [
+          "migration.use",
+          "quality.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "zTCMAonW7rBpmDoPt8cMEC6XghzrdBeRo6OcDxYlFWmW4qD/wegOzT1TwsWTo1tD8AkvCT2FtrT+c3kvkJRkCQ=="
     },
     {
       "type": "template",
@@ -2034,6 +2109,310 @@
         }
       ],
       "official_signature": "HOawt69DPokOj5FF6PMl4KQEHdjFen/SwMHsChvS5bxXvYVbfjolgQp2/zxY7Eie0LqVnqzbMzjce7gTds4ZDQ=="
+    },
+    {
+      "type": "template",
+      "kind": "migration_plan",
+      "id": "io.github.open-sonara.plan.hybrid-cloud-migration",
+      "name": "Hybrid Cloud Migration",
+      "description": "Adopts the original audio on local storage (nothing moved or deleted) and imports the library, playlists and favorites, keeping Sonara Storage's references so streaming-optimized copies can be replicated to cloud storage afterwards under the storage policies and allowances an administrator approves. Nothing is uploaded by the import itself; cloud replication is a follow-up you approve.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/plans/hybrid-cloud-migration.sonara-migration-plan.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/plan-hybrid-cloud-migration/releases/1.0.0/template.json",
+          "manifest_sha256": "e020abb2a2e8cbda8f2a9c5090dd9d81d89f181948ca9a58a4103d02892d5c13",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.10.0",
+          "manifest_signature": "FR280sA4LfBPyZfQy21jUXDbn46tAmzpP6mJjvjr1VEEeQ2RidU82RqRmosd9F44P+Oku9cxI85gEXcIkUubDA=="
+        }
+      ],
+      "categories": [
+        "migration",
+        "storage",
+        "cloud",
+        "hybrid"
+      ],
+      "requires": {
+        "permissions": [
+          "migration.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "ZfTSZn0GmCiCBLx6XOhempP7oRjyEKV+AKvKO/2jjyrYPAyWQiz+EZj/lkMHLRnVQ7z65J5WAH7T3eP0Vt4/Cg=="
+    },
+    {
+      "type": "template",
+      "kind": "migration_plan",
+      "id": "io.github.open-sonara.plan.lastfm-historical-merge",
+      "name": "Last.fm Historical Merge",
+      "description": "Merges your Last.fm scrobbles and loved tracks into your Sonara history with conservative duplicate reconciliation: a scrobble that matches a play Sonara already has (same recording, a minute apart, from another source) is kept once. Last.fm now answers history requests only for API keys whose owner has Last.fm Pro; without such a key, import your Last.fm history into ListenBrainz first and use this preset with the ListenBrainz source (your user name is enough). Imported plays never start automations.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/plans/lastfm-historical-merge.sonara-migration-plan.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/plan-lastfm-historical-merge/releases/1.0.0/template.json",
+          "manifest_sha256": "b8550def1a3ed7bde8e23c48c45321979f226731c091b6a7b3bbdb647677f702",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.10.0",
+          "manifest_signature": "DNI1PdTyfc325nwOOBxtTog3+qouAarjL0NQYf4S4HoyPqUupyDnR7attm0rPCXO7PNQtDN/xknOri91iNq0BA=="
+        }
+      ],
+      "categories": [
+        "migration",
+        "lastfm",
+        "listenbrainz",
+        "history"
+      ],
+      "requires": {
+        "permissions": [
+          "migration.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "QUkhN2kuuMi1ZEg0dzxvPfUlcLbi8HqGQgsIloxxUG+yhlsWd4TDCO0wOimpzS2dj0xEjEPQQ7sj4atyrPX8DA=="
+    },
+    {
+      "type": "template",
+      "kind": "migration_plan",
+      "id": "io.github.open-sonara.plan.lidarr-collection-migration",
+      "name": "Lidarr Collection Migration",
+      "description": "Translates a Lidarr setup into Sonara: monitored artists and releases become Sonara Collections and Sonara Watch monitoring, its quality profiles become Sonara Quality profiles, and the music folder is adopted where it is. Everything imported waits paused for your review: monitoring starts only when you activate it (spread over the refresh interval), automatic acquisition stays off, quality profiles keep backups and wait for approval, and what Sonara can't express goes to the review queue. Held-back automations are offered after the import.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/plans/lidarr-collection-migration.sonara-migration-plan.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/plan-lidarr-collection-migration/releases/1.0.0/template.json",
+          "manifest_sha256": "eb068ba79fdebb2462f406fde3b6d3d53a352df6082abee5d880dd0efd5fbd59",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.10.0",
+          "manifest_signature": "nbhYjNmeOrw65EcY0l6X+GFmmkeJf6pti9KjGadPo5ue9YpdoOF+A/ycv4a8uT4dxhNe1QCO8YD3GzZ3y+lcAA=="
+        }
+      ],
+      "categories": [
+        "migration",
+        "lidarr",
+        "collections",
+        "watch",
+        "quality"
+      ],
+      "requires": {
+        "permissions": [
+          "migration.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "P70vfGiOoQPAARY29TOZ1EO0P2fttimxXZbkExt8o3EZ4JA9sr+4v55b2Pl/27cqTteSCixFW7Ps0uulb2VmDQ=="
+    },
+    {
+      "type": "template",
+      "kind": "migration_plan",
+      "id": "io.github.open-sonara.plan.navidrome-to-sonara",
+      "name": "Navidrome to Sonara",
+      "description": "Brings a Navidrome (or another Subsonic-compatible) server to Sonara through its Subsonic API: library metadata, playlists, ratings, favorites and play counts for each mapped user, with the music folder adopted where it is through path mappings. Navidrome's own database isn't read. Automations stay quiet during the import.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/plans/navidrome-to-sonara.sonara-migration-plan.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/plan-navidrome-to-sonara/releases/1.0.0/template.json",
+          "manifest_sha256": "56749fc4da6d0d20216ff1ed5d77345a8aff4e0d1f83ce67a22e9f15c333b3d0",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.10.0",
+          "manifest_signature": "8i8aAXi8T49CRbz3Iqyvmu6WsFKII7ThuRHEffQvXlEN6/V9GKjmKRP7Ka6AmExctsAVdDtioneDXQdUQXxEBw=="
+        }
+      ],
+      "categories": [
+        "migration",
+        "navidrome",
+        "subsonic",
+        "server"
+      ],
+      "requires": {
+        "permissions": [
+          "migration.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "RJEEjKaQbBzjPJJDSOe1E+jlZ51v8sgc4QCIo8LAcy2beW55U8PWs6c/k93DOMUUUv+owA7aYKQB58NYfk68Dg=="
+    },
+    {
+      "type": "template",
+      "kind": "migration_plan",
+      "id": "io.github.open-sonara.plan.plex-to-sonara",
+      "name": "Plex to Sonara",
+      "description": "Brings a Plex Media Server music library to Sonara: the audio adopted where it is through verified path mappings (nothing copied or moved), the library's information, playlists and smart playlists, and each mapped user's ratings, play counts and listening history. Plex accounts are mapped to Sonara accounts by an administrator before anything is imported; passwords and tokens are never copied. Automations stay quiet during the import.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/plans/plex-to-sonara.sonara-migration-plan.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/plan-plex-to-sonara/releases/1.0.0/template.json",
+          "manifest_sha256": "07fefe5d49cf7b7f39d0aaf6f577527aacb78af34b215d5d27e80165b317f004",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.10.0",
+          "manifest_signature": "G4NJB56XdA6XKSSf5CyNJhWzZmm+sh2IHVh3a4iUq6haR1vB7b3HLjbjsWD5FkMQe3nkWYr00Ri2iGrF/Fk1BA=="
+        }
+      ],
+      "categories": [
+        "migration",
+        "plex",
+        "server"
+      ],
+      "requires": {
+        "permissions": [
+          "migration.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "1POQgHuxhD3Bz97NC2UZcyXjs2L+hoCJwdqr/d2kJ4oYmRLCBwzi55tnU4RKNN7x75V/WlkFn7taiFOTsKlGDg=="
+    },
+    {
+      "type": "template",
+      "kind": "migration_plan",
+      "id": "io.github.open-sonara.plan.portable-sonara-export",
+      "name": "Portable Sonara Export",
+      "description": "Moves your data to another Sonara installation through a versioned migration bundle: on the old server, export a bundle (Migration center → Exports); on this one, use this preset with the bundle as the source. Playlists, likes, ratings, follows, history, collections, monitoring and preferences come along; bundles never hold passwords, tokens or file paths, and monitoring arrives paused.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/plans/portable-sonara-export.sonara-migration-plan.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/plan-portable-sonara-export/releases/1.0.0/template.json",
+          "manifest_sha256": "8037673d8c45931e1c490c49e1aa24b8c14815fadf124efe39d263ae415e6784",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.10.0",
+          "manifest_signature": "zzeYbind5fkGDISAcQ0JAYjRoXO0o5fe9O+T9+j6fpZ5HfLjCMS43Z1Ji8l2WNaaHz0sZ50LBB3zAqIDtnznAg=="
+        }
+      ],
+      "categories": [
+        "migration",
+        "sonara",
+        "bundle",
+        "export"
+      ],
+      "requires": {
+        "permissions": [
+          "migration.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "bLZLK+zcgp+6dhqDkXb8jfRBvOrku44/EQdak2fw9Q9dP1hVdcQuSYck1p2H1NMRKpf5QGcyxcnE+2K8x1sPCw=="
+    },
+    {
+      "type": "template",
+      "kind": "migration_plan",
+      "id": "io.github.open-sonara.plan.spotify-history-import",
+      "name": "Spotify History Import",
+      "description": "Imports the listening history from your Spotify data export (the extended streaming history you request from Spotify), plus your playlists, liked songs and followed artists. Plays are matched to recordings in Sonara where possible and kept as references otherwise; nothing is downloaded. Imported plays count in your statistics but never start automations, rewards or Now Playing.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/plans/spotify-history-import.sonara-migration-plan.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/plan-spotify-history-import/releases/1.0.0/template.json",
+          "manifest_sha256": "267a5beea711663073ae34bdc96211b1ee516f254fb963cecbfd68de81aec593",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.10.0",
+          "manifest_signature": "nwCiR6DDrzxeYZh+bfheSIubQgeXHzIZ07AgsZN+yjmUQdl+CwlzZQzR/wx8qkC6wank9cg4cKRBaSO5NmTqBg=="
+        }
+      ],
+      "categories": [
+        "migration",
+        "spotify",
+        "history",
+        "listening"
+      ],
+      "requires": {
+        "permissions": [
+          "migration.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "UGQppNSXxHxDXCnlOO+hyHMKPl9FW75i4CkS0GgguyjkgSpwfxq+EYQ09592pXWDeefZAA/whVFqsEp392gcDg=="
+    },
+    {
+      "type": "template",
+      "kind": "migration_plan",
+      "id": "io.github.open-sonara.plan.zero-copy-nas-migration",
+      "name": "Zero-Copy NAS Migration",
+      "description": "Adopts an existing music folder (a NAS share, an external drive, any folder Sonara can read) where it is: no file is copied, moved, renamed or modified, and the folder is added read-only. Sonara reads the tags and builds the library from them, keeping its own copies of anything it changes in the database only. You choose the folder when you use the preset; automations stay quiet during the import.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/plans/zero-copy-nas-migration.sonara-migration-plan.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/plan-zero-copy-nas-migration/releases/1.0.0/template.json",
+          "manifest_sha256": "3b1952e18ba4c54cc9e8245c9063618f9776177c09c9ed20f7055abbaf4ae094",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.10.0",
+          "manifest_signature": "oKcmzX0uuL2eCOM7nKcdrA50jiDCn1ExNh3jy/Sy7+nXAGNeehTAM59YOk9y8zDddn0hAz8KG91A6LGFSLSSAQ=="
+        }
+      ],
+      "categories": [
+        "migration",
+        "library",
+        "nas",
+        "zero-copy"
+      ],
+      "requires": {
+        "permissions": [
+          "migration.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "e/eJrhr9uL0vObltqK27DkSpqx9mms0LabSTiBz0vxeiPqZRvbd2HXw8h6I5ZJfWfD0SByhemjZ+1/LHGicJAA=="
     },
     {
       "type": "template",

@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.post-migration-quality-audit",
+  "name": "Post-Migration Quality Audit",
+  "description": "When a migration that brought in audio finishes, Sonara Quality analyzes the imported files in bounded batches (measured codec facts, effective bit depth, transcode detection) and you're told how many were queued. Format names from the old server never count as verified quality, and nothing is replaced or deleted because of the audit: upgrades follow your quality profiles and their approvals.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/post-migration-quality-audit.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-post-migration-quality-audit/releases/1.0.0/template.json",
+      "manifest_sha256": "cfa0b9c0b1e68502c3bde10f78e07bfea486effe18d33c5cf2c9a0d28ca74dbf",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.10.0",
+      "manifest_signature": "82d9CCnzJ6aTEB6nz8sGbLUDnBkVTJkWb1DCrUje94k7qteyxt2VIAeimF5l24gpnsQTTBkYdVOrc9ghn+faBA=="
+    }
+  ],
+  "categories": [
+    "migration",
+    "quality",
+    "audit"
+  ],
+  "requires": {
+    "permissions": [
+      "migration.use",
+      "quality.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "zTCMAonW7rBpmDoPt8cMEC6XghzrdBeRo6OcDxYlFWmW4qD/wegOzT1TwsWTo1tD8AkvCT2FtrT+c3kvkJRkCQ=="
+}

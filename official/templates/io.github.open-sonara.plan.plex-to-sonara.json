@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "migration_plan",
+  "id": "io.github.open-sonara.plan.plex-to-sonara",
+  "name": "Plex to Sonara",
+  "description": "Brings a Plex Media Server music library to Sonara: the audio adopted where it is through verified path mappings (nothing copied or moved), the library's information, playlists and smart playlists, and each mapped user's ratings, play counts and listening history. Plex accounts are mapped to Sonara accounts by an administrator before anything is imported; passwords and tokens are never copied. Automations stay quiet during the import.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/plans/plex-to-sonara.sonara-migration-plan.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/plan-plex-to-sonara/releases/1.0.0/template.json",
+      "manifest_sha256": "07fefe5d49cf7b7f39d0aaf6f577527aacb78af34b215d5d27e80165b317f004",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.10.0",
+      "manifest_signature": "G4NJB56XdA6XKSSf5CyNJhWzZmm+sh2IHVh3a4iUq6haR1vB7b3HLjbjsWD5FkMQe3nkWYr00Ri2iGrF/Fk1BA=="
+    }
+  ],
+  "categories": [
+    "migration",
+    "plex",
+    "server"
+  ],
+  "requires": {
+    "permissions": [
+      "migration.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "1POQgHuxhD3Bz97NC2UZcyXjs2L+hoCJwdqr/d2kJ4oYmRLCBwzi55tnU4RKNN7x75V/WlkFn7taiFOTsKlGDg=="
+}

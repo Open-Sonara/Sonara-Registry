@@ -1,0 +1,79 @@
+{
+  "id": "io.github.open-sonara.plan.navidrome-to-sonara",
+  "type": "template",
+  "kind": "migration_plan",
+  "name": "Navidrome to Sonara",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Brings a Navidrome (or another Subsonic-compatible) server to Sonara through its Subsonic API: library metadata, playlists, ratings, favorites and play counts for each mapped user, with the music folder adopted where it is through path mappings. Navidrome's own database isn't read. Automations stay quiet during the import.",
+  "minimum_sonara_version": "1.10.0",
+  "tags": [
+    "migration",
+    "navidrome",
+    "subsonic",
+    "server"
+  ],
+  "content": {
+    "format": "sonara-migration-plan",
+    "format_version": 1,
+    "name": "Navidrome to Sonara",
+    "description": "Brings a Navidrome (or another Subsonic-compatible) server to Sonara through its Subsonic API: library metadata, playlists, ratings, favorites and play counts for each mapped user, with the music folder adopted where it is through path mappings. Navidrome's own database isn't read. Automations stay quiet during the import.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.10.0",
+    "plan": {
+      "adapters": [
+        "subsonic"
+      ],
+      "mode": "simple",
+      "categories": {
+        "users": {
+          "enabled": true,
+          "options": {}
+        },
+        "library": {
+          "enabled": true,
+          "options": {}
+        },
+        "metadata": {
+          "enabled": true,
+          "options": {}
+        },
+        "playlists": {
+          "enabled": true,
+          "options": {}
+        },
+        "favorites": {
+          "enabled": true,
+          "options": {}
+        },
+        "ratings": {
+          "enabled": true,
+          "options": {}
+        },
+        "play_counts": {
+          "enabled": true,
+          "options": {}
+        },
+        "media": {
+          "enabled": true,
+          "options": {},
+          "media_mode": "zero_copy"
+        }
+      },
+      "media_mode": "zero_copy",
+      "matching": {},
+      "metadata_policy": {
+        "mode": "preserve"
+      },
+      "playlist_conflict": "separate",
+      "automation_policy": {
+        "mode": "suppress"
+      },
+      "sync": {
+        "mode": "manual"
+      }
+    }
+  }
+}

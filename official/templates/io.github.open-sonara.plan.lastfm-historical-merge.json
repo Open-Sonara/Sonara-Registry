@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "migration_plan",
+  "id": "io.github.open-sonara.plan.lastfm-historical-merge",
+  "name": "Last.fm Historical Merge",
+  "description": "Merges your Last.fm scrobbles and loved tracks into your Sonara history with conservative duplicate reconciliation: a scrobble that matches a play Sonara already has (same recording, a minute apart, from another source) is kept once. Last.fm now answers history requests only for API keys whose owner has Last.fm Pro; without such a key, import your Last.fm history into ListenBrainz first and use this preset with the ListenBrainz source (your user name is enough). Imported plays never start automations.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/plans/lastfm-historical-merge.sonara-migration-plan.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/plan-lastfm-historical-merge/releases/1.0.0/template.json",
+      "manifest_sha256": "b8550def1a3ed7bde8e23c48c45321979f226731c091b6a7b3bbdb647677f702",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.10.0",
+      "manifest_signature": "DNI1PdTyfc325nwOOBxtTog3+qouAarjL0NQYf4S4HoyPqUupyDnR7attm0rPCXO7PNQtDN/xknOri91iNq0BA=="
+    }
+  ],
+  "categories": [
+    "migration",
+    "lastfm",
+    "listenbrainz",
+    "history"
+  ],
+  "requires": {
+    "permissions": [
+      "migration.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "QUkhN2kuuMi1ZEg0dzxvPfUlcLbi8HqGQgsIloxxUG+yhlsWd4TDCO0wOimpzS2dj0xEjEPQQ7sj4atyrPX8DA=="
+}

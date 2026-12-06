@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "migration_plan",
+  "id": "io.github.open-sonara.plan.hybrid-cloud-migration",
+  "name": "Hybrid Cloud Migration",
+  "description": "Adopts the original audio on local storage (nothing moved or deleted) and imports the library, playlists and favorites, keeping Sonara Storage's references so streaming-optimized copies can be replicated to cloud storage afterwards under the storage policies and allowances an administrator approves. Nothing is uploaded by the import itself; cloud replication is a follow-up you approve.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/plans/hybrid-cloud-migration.sonara-migration-plan.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/plan-hybrid-cloud-migration/releases/1.0.0/template.json",
+      "manifest_sha256": "e020abb2a2e8cbda8f2a9c5090dd9d81d89f181948ca9a58a4103d02892d5c13",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.10.0",
+      "manifest_signature": "FR280sA4LfBPyZfQy21jUXDbn46tAmzpP6mJjvjr1VEEeQ2RidU82RqRmosd9F44P+Oku9cxI85gEXcIkUubDA=="
+    }
+  ],
+  "categories": [
+    "migration",
+    "storage",
+    "cloud",
+    "hybrid"
+  ],
+  "requires": {
+    "permissions": [
+      "migration.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "ZfTSZn0GmCiCBLx6XOhempP7oRjyEKV+AKvKO/2jjyrYPAyWQiz+EZj/lkMHLRnVQ7z65J5WAH7T3eP0Vt4/Cg=="
+}

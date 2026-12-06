@@ -1,0 +1,86 @@
+{
+  "id": "io.github.open-sonara.plan.plex-to-sonara",
+  "type": "template",
+  "kind": "migration_plan",
+  "name": "Plex to Sonara",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Brings a Plex Media Server music library to Sonara: the audio adopted where it is through verified path mappings (nothing copied or moved), the library's information, playlists and smart playlists, and each mapped user's ratings, play counts and listening history. Plex accounts are mapped to Sonara accounts by an administrator before anything is imported; passwords and tokens are never copied. Automations stay quiet during the import.",
+  "minimum_sonara_version": "1.10.0",
+  "tags": [
+    "migration",
+    "plex",
+    "server"
+  ],
+  "content": {
+    "format": "sonara-migration-plan",
+    "format_version": 1,
+    "name": "Plex to Sonara",
+    "description": "Brings a Plex Media Server music library to Sonara: the audio adopted where it is through verified path mappings (nothing copied or moved), the library's information, playlists and smart playlists, and each mapped user's ratings, play counts and listening history. Plex accounts are mapped to Sonara accounts by an administrator before anything is imported; passwords and tokens are never copied. Automations stay quiet during the import.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.10.0",
+    "plan": {
+      "adapters": [
+        "plex"
+      ],
+      "mode": "simple",
+      "categories": {
+        "users": {
+          "enabled": true,
+          "options": {}
+        },
+        "library": {
+          "enabled": true,
+          "options": {}
+        },
+        "metadata": {
+          "enabled": true,
+          "options": {}
+        },
+        "artwork": {
+          "enabled": true,
+          "options": {}
+        },
+        "playlists": {
+          "enabled": true,
+          "options": {}
+        },
+        "smart_playlists": {
+          "enabled": true,
+          "options": {}
+        },
+        "ratings": {
+          "enabled": true,
+          "options": {}
+        },
+        "play_counts": {
+          "enabled": true,
+          "options": {}
+        },
+        "history": {
+          "enabled": true,
+          "options": {}
+        },
+        "media": {
+          "enabled": true,
+          "options": {},
+          "media_mode": "zero_copy"
+        }
+      },
+      "media_mode": "zero_copy",
+      "matching": {},
+      "metadata_policy": {
+        "mode": "preserve"
+      },
+      "playlist_conflict": "separate",
+      "automation_policy": {
+        "mode": "suppress"
+      },
+      "sync": {
+        "mode": "manual"
+      }
+    }
+  }
+}

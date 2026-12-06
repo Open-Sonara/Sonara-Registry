@@ -1,0 +1,72 @@
+{
+  "id": "io.github.open-sonara.plan.lidarr-collection-migration",
+  "type": "template",
+  "kind": "migration_plan",
+  "name": "Lidarr Collection Migration",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Translates a Lidarr setup into Sonara: monitored artists and releases become Sonara Collections and Sonara Watch monitoring, its quality profiles become Sonara Quality profiles, and the music folder is adopted where it is. Everything imported waits paused for your review: monitoring starts only when you activate it (spread over the refresh interval), automatic acquisition stays off, quality profiles keep backups and wait for approval, and what Sonara can't express goes to the review queue. Held-back automations are offered after the import.",
+  "minimum_sonara_version": "1.10.0",
+  "tags": [
+    "migration",
+    "lidarr",
+    "collections",
+    "watch",
+    "quality"
+  ],
+  "content": {
+    "format": "sonara-migration-plan",
+    "format_version": 1,
+    "name": "Lidarr Collection Migration",
+    "description": "Translates a Lidarr setup into Sonara: monitored artists and releases become Sonara Collections and Sonara Watch monitoring, its quality profiles become Sonara Quality profiles, and the music folder is adopted where it is. Everything imported waits paused for your review: monitoring starts only when you activate it (spread over the refresh interval), automatic acquisition stays off, quality profiles keep backups and wait for approval, and what Sonara can't express goes to the review queue. Held-back automations are offered after the import.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.10.0",
+    "plan": {
+      "adapters": [
+        "lidarr"
+      ],
+      "mode": "simple",
+      "categories": {
+        "library": {
+          "enabled": true,
+          "options": {}
+        },
+        "metadata": {
+          "enabled": true,
+          "options": {}
+        },
+        "monitoring": {
+          "enabled": true,
+          "options": {}
+        },
+        "collections": {
+          "enabled": true,
+          "options": {}
+        },
+        "quality_profiles": {
+          "enabled": true,
+          "options": {}
+        },
+        "media": {
+          "enabled": true,
+          "options": {},
+          "media_mode": "zero_copy"
+        }
+      },
+      "media_mode": "zero_copy",
+      "matching": {},
+      "metadata_policy": {
+        "mode": "fill_missing"
+      },
+      "playlist_conflict": "separate",
+      "automation_policy": {
+        "mode": "defer"
+      },
+      "sync": {
+        "mode": "manual"
+      }
+    }
+  }
+}

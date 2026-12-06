@@ -1,0 +1,39 @@
+{
+  "type": "template",
+  "kind": "migration_plan",
+  "id": "io.github.open-sonara.plan.lidarr-collection-migration",
+  "name": "Lidarr Collection Migration",
+  "description": "Translates a Lidarr setup into Sonara: monitored artists and releases become Sonara Collections and Sonara Watch monitoring, its quality profiles become Sonara Quality profiles, and the music folder is adopted where it is. Everything imported waits paused for your review: monitoring starts only when you activate it (spread over the refresh interval), automatic acquisition stays off, quality profiles keep backups and wait for approval, and what Sonara can't express goes to the review queue. Held-back automations are offered after the import.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/plans/lidarr-collection-migration.sonara-migration-plan.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/plan-lidarr-collection-migration/releases/1.0.0/template.json",
+      "manifest_sha256": "eb068ba79fdebb2462f406fde3b6d3d53a352df6082abee5d880dd0efd5fbd59",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.10.0",
+      "manifest_signature": "nbhYjNmeOrw65EcY0l6X+GFmmkeJf6pti9KjGadPo5ue9YpdoOF+A/ycv4a8uT4dxhNe1QCO8YD3GzZ3y+lcAA=="
+    }
+  ],
+  "categories": [
+    "migration",
+    "lidarr",
+    "collections",
+    "watch",
+    "quality"
+  ],
+  "requires": {
+    "permissions": [
+      "migration.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "P70vfGiOoQPAARY29TOZ1EO0P2fttimxXZbkExt8o3EZ4JA9sr+4v55b2Pl/27cqTteSCixFW7Ps0uulb2VmDQ=="
+}

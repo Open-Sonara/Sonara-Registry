@@ -1,0 +1,55 @@
+{
+  "id": "io.github.open-sonara.plan.lastfm-historical-merge",
+  "type": "template",
+  "kind": "migration_plan",
+  "name": "Last.fm Historical Merge",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Merges your Last.fm scrobbles and loved tracks into your Sonara history with conservative duplicate reconciliation: a scrobble that matches a play Sonara already has (same recording, a minute apart, from another source) is kept once. Last.fm now answers history requests only for API keys whose owner has Last.fm Pro; without such a key, import your Last.fm history into ListenBrainz first and use this preset with the ListenBrainz source (your user name is enough). Imported plays never start automations.",
+  "minimum_sonara_version": "1.10.0",
+  "tags": [
+    "migration",
+    "lastfm",
+    "listenbrainz",
+    "history"
+  ],
+  "content": {
+    "format": "sonara-migration-plan",
+    "format_version": 1,
+    "name": "Last.fm Historical Merge",
+    "description": "Merges your Last.fm scrobbles and loved tracks into your Sonara history with conservative duplicate reconciliation: a scrobble that matches a play Sonara already has (same recording, a minute apart, from another source) is kept once. Last.fm now answers history requests only for API keys whose owner has Last.fm Pro; without such a key, import your Last.fm history into ListenBrainz first and use this preset with the ListenBrainz source (your user name is enough). Imported plays never start automations.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.10.0",
+    "plan": {
+      "adapters": [
+        "lastfm",
+        "listenbrainz"
+      ],
+      "mode": "simple",
+      "categories": {
+        "history": {
+          "enabled": true,
+          "options": {}
+        },
+        "favorites": {
+          "enabled": true,
+          "options": {}
+        }
+      },
+      "media_mode": "reference_only",
+      "matching": {},
+      "metadata_policy": {
+        "mode": "preserve"
+      },
+      "playlist_conflict": "separate",
+      "automation_policy": {
+        "mode": "suppress"
+      },
+      "sync": {
+        "mode": "manual"
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "migration_plan",
+  "id": "io.github.open-sonara.plan.zero-copy-nas-migration",
+  "name": "Zero-Copy NAS Migration",
+  "description": "Adopts an existing music folder (a NAS share, an external drive, any folder Sonara can read) where it is: no file is copied, moved, renamed or modified, and the folder is added read-only. Sonara reads the tags and builds the library from them, keeping its own copies of anything it changes in the database only. You choose the folder when you use the preset; automations stay quiet during the import.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/plans/zero-copy-nas-migration.sonara-migration-plan.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/plan-zero-copy-nas-migration/releases/1.0.0/template.json",
+      "manifest_sha256": "3b1952e18ba4c54cc9e8245c9063618f9776177c09c9ed20f7055abbaf4ae094",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.10.0",
+      "manifest_signature": "oKcmzX0uuL2eCOM7nKcdrA50jiDCn1ExNh3jy/Sy7+nXAGNeehTAM59YOk9y8zDddn0hAz8KG91A6LGFSLSSAQ=="
+    }
+  ],
+  "categories": [
+    "migration",
+    "library",
+    "nas",
+    "zero-copy"
+  ],
+  "requires": {
+    "permissions": [
+      "migration.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "e/eJrhr9uL0vObltqK27DkSpqx9mms0LabSTiBz0vxeiPqZRvbd2HXw8h6I5ZJfWfD0SByhemjZ+1/LHGicJAA=="
+}

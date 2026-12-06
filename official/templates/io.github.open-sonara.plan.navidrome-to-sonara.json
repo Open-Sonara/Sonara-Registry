@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "migration_plan",
+  "id": "io.github.open-sonara.plan.navidrome-to-sonara",
+  "name": "Navidrome to Sonara",
+  "description": "Brings a Navidrome (or another Subsonic-compatible) server to Sonara through its Subsonic API: library metadata, playlists, ratings, favorites and play counts for each mapped user, with the music folder adopted where it is through path mappings. Navidrome's own database isn't read. Automations stay quiet during the import.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/plans/navidrome-to-sonara.sonara-migration-plan.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/plan-navidrome-to-sonara/releases/1.0.0/template.json",
+      "manifest_sha256": "56749fc4da6d0d20216ff1ed5d77345a8aff4e0d1f83ce67a22e9f15c333b3d0",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.10.0",
+      "manifest_signature": "8i8aAXi8T49CRbz3Iqyvmu6WsFKII7ThuRHEffQvXlEN6/V9GKjmKRP7Ka6AmExctsAVdDtioneDXQdUQXxEBw=="
+    }
+  ],
+  "categories": [
+    "migration",
+    "navidrome",
+    "subsonic",
+    "server"
+  ],
+  "requires": {
+    "permissions": [
+      "migration.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "RJEEjKaQbBzjPJJDSOe1E+jlZ51v8sgc4QCIo8LAcy2beW55U8PWs6c/k93DOMUUUv+owA7aYKQB58NYfk68Dg=="
+}
