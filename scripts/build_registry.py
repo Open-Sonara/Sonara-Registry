@@ -4,7 +4,7 @@
     python scripts/build_registry.py --release-template NAME    # freeze templates/NAME/template.json as a release
     python scripts/build_registry.py --key PATH                 # also sign official templates and the index
     python scripts/build_registry.py --check                    # fail when out of date or badly signed
-    python scripts/build_registry.py --workflows ../Sonara-Templates   # copy in the official workflows and profiles
+    python scripts/build_registry.py --workflows ../Sonara-Templates   # copy in the official workflows, profiles and plans
 
 Where entries come from:
 
@@ -17,7 +17,8 @@ Where entries come from:
   changed file whose version wasn't bumped stops the build). From there they are released and signed like the other
   official templates, so Sonara downloads them from this repository with their checksums and signatures. The official
   **monitoring profiles** (Sonara Collections and Sonara Watch) listed under ``profiles`` in the same file come in the
-  same way, into ``templates/profile-<name>/`` as ``kind: collection_profile`` templates.
+  same way, into ``templates/profile-<name>/`` as ``kind: collection_profile`` templates, and the Sonara Migration
+  plan presets listed under ``plans`` into ``templates/plan-<name>/`` as ``kind: migration_plan`` templates.
 * ``entries/<id>.json`` — community submissions, one file per entry (``type``: module, theme or template). They are
   never official.
 
@@ -43,7 +44,8 @@ RAW = "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main"
 TYPES = {"modules": "module", "themes": "theme", "templates": "template"}
 TEMPLATE_KINDS = {"layout", "smart_playlist", "widget", "organization", "inbox_rules", "workflow",
                   "collection_profile", "collection",  # collection kinds: Sonara Collections (Phase 35)
-                  "quality_profile"}  # Sonara Quality (Phase 36)
+                  "quality_profile",  # Sonara Quality (Phase 36)
+                  "migration_plan"}  # Sonara Migration (Phase 38)
 WORKFLOWS_REPO = "https://github.com/Open-Sonara/Sonara-Templates"
 WORKFLOW_LICENSE = "AGPL-3.0-or-later"
 # Sonara-Templates' templates.json lists: the kind they become, the folder prefix here, their folder and file suffix
@@ -51,7 +53,10 @@ WORKFLOW_LICENSE = "AGPL-3.0-or-later"
 OFFICIAL_LISTS = {
     "templates": ("workflow", "flow-", "workflows", ".sonara-flow.json"),
     "profiles": ("collection_profile", "profile-", "profiles", ".sonara-collection-profile.json"),
+    "plans": ("migration_plan", "plan-", "plans", ".sonara-migration-plan.json"),  # Sonara Migration (Phase 38)
 }
+# what using each kind needs in Sonara (workflow templates list their own ``requires``)
+KIND_PERMISSIONS = {"collection_profile": ["collections.use"], "migration_plan": ["migration.use"]}
 
 
 def canonical(entry: dict[str, Any]) -> bytes:
@@ -117,16 +122,18 @@ def release_template(name: str) -> Path:
 
 
 def import_workflows(source: Path) -> list[str]:
-    """Copy the official workflow templates (``templates``) and monitoring profiles (``profiles``) of a
-    Sonara-Templates checkout into templates/flow-<name>/ and templates/profile-<name>/, freezing a release for each
-    new version. Returns the releases written."""
-    from check_registry import check_profile, check_workflow
+    """Copy the official workflow templates (``templates``), monitoring profiles (``profiles``) and migration plan
+    presets (``plans``) of a Sonara-Templates checkout into templates/flow-<name>/, templates/profile-<name>/ and
+    templates/plan-<name>/, freezing a release for each new version. Returns the releases written."""
+    from check_registry import check_migration_plan, check_profile, check_workflow
+
+    checks = {"workflow": check_workflow, "collection_profile": check_profile, "migration_plan": check_migration_plan}
 
     listing = json.loads((source / "templates.json").read_text(encoding="utf-8"))
     written: list[str] = []
     seen: set[str] = set()
     for key, (kind, prefix, _, suffix) in OFFICIAL_LISTS.items():
-        check = check_workflow if kind == "workflow" else check_profile
+        check = checks[kind]
         for item in listing.get(key) or []:
             file = str(item["file"])
             content = json.loads((source / file).read_text(encoding="utf-8"))
@@ -209,8 +216,8 @@ def template_entries(key: Any) -> None:
                 requires = latest["content"].get("requires") or {}
                 entry["requires"] = {"permissions": list(requires.get("permissions") or []),
                                      "modules": list(requires.get("modules") or [])}  # fmt: skip
-            else:  # a monitoring profile is created for you with Sonara Collections
-                entry["requires"] = {"permissions": ["collections.use"], "modules": []}
+            else:  # a monitoring profile is created with Sonara Collections, a plan preset with Sonara Migration
+                entry["requires"] = {"permissions": list(KIND_PERMISSIONS.get(latest["kind"], [])), "modules": []}
         target = ROOT / "official" / "templates" / f"{latest['id']}.json"
         old = json.loads(target.read_text(encoding="utf-8")) if target.exists() else {}
         if old and canonical(old) == canonical(entry) and old.get("official_signature"):
@@ -268,7 +275,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--key", type=Path, help="Ed25519 private key (PEM): sign official templates and the index")
     parser.add_argument("--check", action="store_true", help="fail when registry.json is out of date or badly signed")
     parser.add_argument("--workflows", type=Path, metavar="PATH",
-                        help="a Sonara-Templates checkout: copy in its official workflows and profiles")  # fmt: skip
+                        help="a Sonara-Templates checkout: copy in its official workflows, profiles and plans")  # fmt: skip
     args = parser.parse_args(argv)
     if args.workflows:
         for path in import_workflows(args.workflows):

@@ -326,3 +326,111 @@ def test_quality_profile_template_kind() -> None:
     assert "quality_profile" in build_registry.TEMPLATE_KINDS
     index["entries"][1]["kind"] = "quality_profiles"
     assert any(".kind: one of" in p for p in check_index(index))
+
+
+def plan(**extra: object) -> dict:
+    return {"format": "sonara-migration-plan", "format_version": 1, "name": "Plex to Sonara",
+            "description": "A Plex library adopted where it is.", "version": "1.0.0", "author": "Zoey Hart",
+            "min_sonara": "1.10.0",
+            "plan": {"adapters": ["plex"], "mode": "simple",
+                     "categories": {"users": {"enabled": True, "options": {}},
+                                    "media": {"enabled": True, "media_mode": "zero_copy", "options": {}},
+                                    "playlists": {"enabled": True, "options": {}}},
+                     "media_mode": "zero_copy", "matching": {}, "metadata_policy": {"mode": "preserve"},
+                     "playlist_conflict": "separate", "automation_policy": {"mode": "suppress"},
+                     "sync": {"mode": "manual"}},
+            **extra}  # fmt: skip
+
+
+def test_migration_plan_files_are_checked() -> None:
+    """Sonara Migration (Phase 38): plan presets follow Sonara's rules: known categories, modes and policies, and
+    never a credential, an address, a path, an account or an id of someone's server ("users" as a category is fine)."""
+    from check_registry import check_migration_plan
+
+    assert check_migration_plan("p", plan()) == []
+
+    def inner(**changes: object) -> dict:
+        body = copy.deepcopy(plan())
+        body["plan"].update(changes)
+        return body
+
+    cases = (
+        (plan(format="sonara-flow"), 'p.format: "sonara-migration-plan"'),
+        (plan(min_sonara="soon"), "p.min_sonara"),
+        (plan(extra=1), "unknown keys extra"),
+        (inner(automation_policy={"mode": "allow_all"}), "automation_policy"),
+        (inner(automation_policy={"mode": "allow_selected", "workflow_ids": []}), "automation_policy"),
+        (inner(categories={"playlists": {"enabled": False}}), "enable at least one"),
+        (inner(categories={"everything": {"enabled": True}}), "unknown category"),
+        (inner(media_mode="teleport"), "media_mode"),
+        (inner(sync={"mode": "scheduled", "interval_hours": 0}), "plan.sync"),
+        (inner(metadata_policy={"mode": "overwrite"}), "metadata_policy"),
+        (inner(matching={"base_url": "plex.local"}), "never hold credentials"),
+        (inner(matching={"api_key": "x"}), "never hold credentials"),
+        (inner(matching={"note": "http://user:pass@plex.local:32400"}), "address"),
+        (inner(matching={"note": "admin:hunter2@nas.home"}), "address"),
+        (inner(matching={"root": "/mnt/music"}), "file path"),
+        (inner(matching={"root": "C:\\Music"}), "file path"),
+        (inner(matching={"who": "0f8fad5b-d9cb-469f-a165-70867728950e"}), "UUID"),
+        (inner(matching={"secretish": "enc:v1:abcdef"}), "encrypted"),
+        (inner(matching={"note": "Zm9vYmFyYmF6cXV4MTIzNDU2Nzg5MGFiY2RlZg"}), "token"),
+        (inner(categories={"playlists": {"enabled": True, "options": {"source_user_id": "1"}}}), "never hold"),
+    )
+    for body, problem in cases:
+        found = check_migration_plan("p", body)
+        assert any(problem in p for p in found), (problem, found)
+
+
+def test_migration_plans_are_copied_in_from_sonara_templates(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The official plan presets listed under "plans" become migration_plan templates (using one needs
+    migration.use), next to the workflows and profiles; a bad preset stops the build."""
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+    source, root = tmp_path / "Sonara-Templates", tmp_path / "registry"
+    (source / "plans").mkdir(parents=True)
+    (root / "templates").mkdir(parents=True)
+    file = source / "plans" / "plex.sonara-migration-plan.json"
+    file.write_text(json.dumps(plan()), encoding="utf-8")
+    listing = {"templates": [], "plans": [{"file": "plans/plex.sonara-migration-plan.json",
+                                           "id": "io.github.open-sonara.plan.plex", "tags": ["migration", "plex"]}]}  # fmt: skip
+    (source / "templates.json").write_text(json.dumps(listing), encoding="utf-8")
+    monkeypatch.setattr(build_registry, "ROOT", root)
+    assert build_registry.import_workflows(source) == ["templates/plan-plex/releases/1.0.0/template.json"]
+    copied = json.loads((root / "templates" / "plan-plex" / "template.json").read_text(encoding="utf-8"))
+    assert copied["kind"] == "migration_plan" and copied["content"] == plan()
+    assert copied["minimum_sonara_version"] == "1.10.0"
+    bad = plan(version="1.1.0")
+    bad["plan"]["matching"] = {"password": "hunter2"}
+    file.write_text(json.dumps(bad), encoding="utf-8")
+    with pytest.raises(SystemExit, match="never hold credentials"):
+        build_registry.import_workflows(source)
+    file.write_text(json.dumps(plan(version="1.1.0", description="Changed")), encoding="utf-8")
+    assert build_registry.import_workflows(source) == ["templates/plan-plex/releases/1.1.0/template.json"]
+
+    key = Ed25519PrivateKey.generate()  # a throwaway key: the official one signs only at the integrator's build
+    pub = key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+    (root / "registry.pub").write_text(base64.b64encode(pub).decode() + "\n", encoding="ascii")
+    build_registry.template_entries(key)
+    entry = json.loads(
+        (root / "official" / "templates" / "io.github.open-sonara.plan.plex.json").read_text(encoding="utf-8")
+    )
+    assert entry["kind"] == "migration_plan" and entry["categories"] == ["migration", "plex"]
+    assert entry["requires"] == {"permissions": ["migration.use"], "modules": []}
+    assert entry["documentation"].endswith("/plans/plex.sonara-migration-plan.json")
+    (root / "entries").mkdir()
+    built, _, problems = build_registry.build()
+    assert problems == [] and len(json.loads(built)["entries"]) == 1
+    assert check_local_templates(root) == []
+
+
+def test_migration_plan_template_kind_and_command_line(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    index = copy.deepcopy(GOOD)
+    index["entries"][1]["kind"] = "migration_plan"
+    assert check_index(index) == [] and "migration_plan" in build_registry.TEMPLATE_KINDS
+    good, bad = tmp_path / "good.json", tmp_path / "bad.json"
+    good.write_text(json.dumps(plan()), encoding="utf-8")
+    bad.write_text(json.dumps(plan(format_version=2)), encoding="utf-8")
+    assert main(["--plan", str(good)]) == 0
+    assert main(["--plan", str(good), "--plan", str(bad)]) == 1
+    assert "bad.json.format_version: 1" in capsys.readouterr().err
