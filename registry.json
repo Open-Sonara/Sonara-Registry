@@ -432,6 +432,78 @@
     {
       "type": "template",
       "kind": "workflow",
+      "id": "io.github.open-sonara.flow.backup-failure-notifications",
+      "name": "Backup Failure Notifications",
+      "description": "Sends a message through a webhook you choose (for example to a chat or a monitoring service) when a backup fails for good (not while it will retry), when a policy's backup is overdue, and when a recovery point fails verification. The webhook is chosen when you use it; its address and secret stay in Sonara and never in the template. Messages carry the policy's name and the error, never paths, keys or addresses of destinations.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/backup-failure-notifications.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-backup-failure-notifications/releases/1.0.0/template.json",
+          "manifest_sha256": "6be9e542b2e21ecf78a085de4779267f044065380b5c7e41ea6089cacd076b13",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.12.0",
+          "manifest_signature": "fGqWMSs7xYZ3K+JAsAZ3xQetaOLfHAdwENVANJ62ThP8Y977EIHRXBct7mwAFwGe1pBcuOqkgZAugiePeyH4Cg=="
+        }
+      ],
+      "categories": [
+        "vault",
+        "notifications",
+        "backup"
+      ],
+      "requires": {
+        "permissions": [],
+        "modules": []
+      },
+      "official_signature": "928P7a7XT6l3uFg2V8XLM8PLI4kgwW5+vZKPyQOSGcAkiGQ/6RQtsDX7XZ5HaqH8NQZU1hiQa73L8rMSIZyoBw=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.backup-integrity-monitoring",
+      "name": "Backup Integrity Monitoring",
+      "description": "Every completed backup is verified against its checksums. When a policy's recovery point fails a verification, the administrators are told what failed; when the failure breaks its backup chain (later incremental points can't be restored), a full backup of the policy starts at once and they're told (critical). Nothing needs choosing: it works for every policy.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/backup-integrity-monitoring.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-backup-integrity-monitoring/releases/1.0.0/template.json",
+          "manifest_sha256": "04f01e0b42ad0dbc6ada003a943697343111cf61ebf626adcf46dab00fc55721",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.12.0",
+          "manifest_signature": "+6v6Vdh9sseVxIIchn/RuajGnFHXFv3wIZPMmJaIOaB6wb/kU6gk6pa12AyUEjUhF1Xxkhbs0YDoPEnTn6lUCw=="
+        }
+      ],
+      "categories": [
+        "vault",
+        "verification",
+        "backup"
+      ],
+      "requires": {
+        "permissions": [
+          "vault.manage"
+        ],
+        "modules": []
+      },
+      "official_signature": "3EbIKpQj+5LfQV/VDK1MzTSCAgyQwI/GyorE6HYHWGiOJrhCmknc0fQ76uj2m24Or1B/vLaOf+q1oryskzc0Dg=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
       "id": "io.github.open-sonara.flow.backup-retention-manager",
       "name": "Backup retention manager",
       "description": "Before backups of replaced files reach the end of their retention, each is verified again, and the administrators are asked to review them. When backups expire and automatic cleanup is off, they're told what waits. This workflow never deletes anything: removal follows Quality's retention settings, which only remove verified backups past retention.",
@@ -469,6 +541,43 @@
     {
       "type": "template",
       "kind": "workflow",
+      "id": "io.github.open-sonara.flow.bulk-deletion-protection",
+      "name": "Bulk Deletion Protection",
+      "description": "Every morning at 07:00 (UTC) the workflow checks that purging tracks, deleting audio files and removing a library folder still require a recovery point (Vault → Protection), and that the destination protecting them is reachable. The administrators are told what isn't so: a deletion that requires a recovery point is blocked, deleting nothing, while its protection can't be made. The protection itself happens inside Sonara for every way of deleting (the website, apps, workflows); this template only watches it.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/bulk-deletion-protection.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-bulk-deletion-protection/releases/1.0.0/template.json",
+          "manifest_sha256": "52f3362a0bb730ca93b3d3d933175e9cd70c00d4da49d3a67ecaede182d56be9",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.12.0",
+          "manifest_signature": "u+p/CAF+Jg+xXnC9mi49KCH2TzOI7ud2wuPy5lMrfarcerUVclmczIhtWjHqiBnUlgW8aCTX98yS8WPSDHtMAw=="
+        }
+      ],
+      "categories": [
+        "vault",
+        "protection",
+        "library"
+      ],
+      "requires": {
+        "permissions": [
+          "vault.manage"
+        ],
+        "modules": []
+      },
+      "official_signature": "5OKJ7HLlmLPfLP+meDDNWE0uN47qBHBw0tixStic9P7UWM7EcCV1Dr4z1N5dsIfeTOv/mSRy++n2yRFIEIWhCA=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
       "id": "io.github.open-sonara.flow.cache-frequently-played",
       "name": "Cache Frequently Played Music",
       "description": "When a remote track finishes playing and it has been played at least 10 times on this server, keep it in the local cache, so it plays without another download and during an outage of its provider. Tracks whose files are on this server already are left as they are.",
@@ -502,6 +611,43 @@
         "modules": []
       },
       "official_signature": "P1Nc7zzO0x3AUIp6u0Qsk0AOWfj8v7XHU4K7ItaTE4DBz4w0Ji/G94bWth0UPbeFc3ZkaSmgOufB8b72fRHgBw=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.cloud-backup-budget-protection",
+      "name": "Cloud Backup Budget Protection",
+      "description": "Every night at 01:30 (UTC) an incremental backup to your cloud destination starts only when its storage, transfer and cost limits allow it; otherwise the administrators are told it waits. When a limit stops a backup on its way, a 30-day usage report is made and the administrators are told which limit it was. Limits are the destination's own (Vault → Destinations) and costs are estimates, never the provider's bill. You choose the destination and the policy when you use it.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/cloud-backup-budget-protection.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-cloud-backup-budget-protection/releases/1.0.0/template.json",
+          "manifest_sha256": "7be8d2b89e70891d710b7b86be9a1bfac0852449774155c2618d7916fc436ed5",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.12.0",
+          "manifest_signature": "powPCPgGwoRWN00LenOO/08OFS5UPhNs7q79PF/phPuszPy4Be41vcr/BxR0IJlMtMElNd+drUOcY4BLODNwBA=="
+        }
+      ],
+      "categories": [
+        "vault",
+        "cloud",
+        "budget"
+      ],
+      "requires": {
+        "permissions": [
+          "vault.manage"
+        ],
+        "modules": []
+      },
+      "official_signature": "YZyynHynuR2dUqa6mcCvIo4diICbZKNJhfeS0DvQBbRmKdhjUek8Wk05FZIifPZ6vwN0VAmj1PSxx5OL2B1dCA=="
     },
     {
       "type": "template",
@@ -702,6 +848,43 @@
     {
       "type": "template",
       "kind": "workflow",
+      "id": "io.github.open-sonara.flow.daily-database-protection",
+      "name": "Daily Database Protection",
+      "description": "Every night at 02:00 (UTC) the backup policy you choose backs up Sonara's database, waits for the backup and checks that the database in it can be restored (verification level database). At 06:00 the workflow checks that a verified recovery point holding the database is less than a day old, and tells the administrators (critical) when there isn't one. It never deletes anything; retention follows the policy.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/daily-database-protection.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-daily-database-protection/releases/1.0.0/template.json",
+          "manifest_sha256": "c88d9516065ca19877949abee9ec000805a6178836f003993e956f989b3074f2",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.12.0",
+          "manifest_signature": "k9M7T0G2Nr78P74o4Fjc9yCdM4oKnmbFgtE8HFvgkWAygbw9hXVUdTA3i4QHRatUterqOM1263xRMcXQK+KsAg=="
+        }
+      ],
+      "categories": [
+        "vault",
+        "backup",
+        "database"
+      ],
+      "requires": {
+        "permissions": [
+          "vault.manage"
+        ],
+        "modules": []
+      },
+      "official_signature": "mGvt2rxAFVMX2PpXVKgtyRcGYU37qwp52obbZZ1IDFrTbLJI6A8imqb0gncJIWJbWXi0RU3Y3GDUWxN4+W59Aw=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
       "id": "io.github.open-sonara.flow.discover-new-covers",
       "name": "Discover new covers",
       "description": "When you like a song, Sonara watches it for new covers, acoustic and instrumental versions in the catalog. What's found goes to your Discovery Inbox; nothing is downloaded unless the target's acquisition mode and the server allow it.",
@@ -773,6 +956,44 @@
         "modules": []
       },
       "official_signature": "Xt+jA1pzvhxjJaAHH15s8BVZzjVQz29xzbTeoozO1hkDiS/3GqJXi1dAeWmKU3fAbFjFrFMAvnvMylKy7bf8Ag=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.encrypted-offsite-backup",
+      "name": "Encrypted Off-site Backup",
+      "description": "Every night at 01:00 (UTC), when the off-site destination is reachable and its storage, transfer and cost limits allow it, the encrypted policy you choose backs up to it; the workflow waits and checks that the new recovery point decrypts with your key. Otherwise the administrators are told why it waits. Destinations, credentials and keys are never part of the template: you choose the destination and the policy (with encryption on) when you use it.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/encrypted-offsite-backup.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-encrypted-offsite-backup/releases/1.0.0/template.json",
+          "manifest_sha256": "b62a61ce211ffdd89ec5dced20a53ef8881446309bb8b50867834a7b93180448",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.12.0",
+          "manifest_signature": "1A9bEL4bSxzg09p7hICBuP/1HBppswoBydqWeFzq3kf61N2YFk2j6n2v9BlZB1seOUSYjU/Fsyq2kOt91hRpAQ=="
+        }
+      ],
+      "categories": [
+        "vault",
+        "backup",
+        "encryption",
+        "cloud"
+      ],
+      "requires": {
+        "permissions": [
+          "vault.manage"
+        ],
+        "modules": []
+      },
+      "official_signature": "eRon9eE54tcoE4BlH7/Pm4idBPPWMOwiPzvME2Qm0ezN1rCldQK6HBfemqXi4BurmegFDkp/MPejLJcGJ3BrCg=="
     },
     {
       "type": "template",
@@ -1016,6 +1237,43 @@
     {
       "type": "template",
       "kind": "workflow",
+      "id": "io.github.open-sonara.flow.incremental-nas-backup",
+      "name": "Incremental NAS Backup",
+      "description": "Every six hours an incremental backup of the policy you choose goes to your NAS (what changed since the last recovery point). When the NAS destination isn't reachable, the backup isn't started and the administrators are told it was skipped. The NAS destination and the policy are chosen when you use it; the template holds no address or credentials.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/incremental-nas-backup.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-incremental-nas-backup/releases/1.0.0/template.json",
+          "manifest_sha256": "bc69ea0d43328c20635d1803f4d7ffb32f212c50a59e58fcf27d21e4e3716ffe",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.12.0",
+          "manifest_signature": "kSI5jEDKoNtRKASEowsuk1HmFxH3XTztoom6TMzZOz/h46BjCrJN1AOYPYGcD+7ZpgdGOwZYs4LndbWFrPWrBQ=="
+        }
+      ],
+      "categories": [
+        "vault",
+        "backup",
+        "nas"
+      ],
+      "requires": {
+        "permissions": [
+          "vault.manage"
+        ],
+        "modules": []
+      },
+      "official_signature": "9pIwllNUlaFNz2DgQCoMO3fLOJ7GfqXyHgCAQUnCQcsZA3oRZ76moJ2birETvTJ1EvUTcIN0tCdWgHXdvUhWDA=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
       "id": "io.github.open-sonara.flow.local-lossless-playback",
       "name": "Local Lossless Playback",
       "description": "When someone plays a lossless recording on the home network, make sure they get the original file: their streaming quality is set to Original. Away from home, the quality they chose stays as it is.",
@@ -1217,6 +1475,43 @@
         "modules": []
       },
       "official_signature": "4V+rljbblviL8oH6/3MBpXCBvH458a2yptRfEQnJf1Q2owQKmc9GOpqCpzf/zJtzXLwLQZvh4feQy4MuvOFABQ=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.monthly-disaster-recovery-drill",
+      "name": "Monthly Disaster Recovery Drill",
+      "description": "On the first of every month at 04:00 (UTC) the newest verified recovery point of the policy you choose is restored as a test: its database into a temporary database and a sample of its media into a temporary folder, then checked and removed. The administrators get the month's restore test report; when there's no verified point from the last 30 days to drill, a critical notice instead. Nothing in the library is restored or changed.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/monthly-disaster-recovery-drill.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-monthly-disaster-recovery-drill/releases/1.0.0/template.json",
+          "manifest_sha256": "35a54bc52e5485817c896f85ff9c30c26c6bcb0dc3c2b9a5eb894882504d932d",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.12.0",
+          "manifest_signature": "O/QTsEV8Jlu847sZqU5u7OOWF372ieebhxtCugxiHMpQMPjxUonnu7NhBtUtX1bgOdnz+pTwz1H1ceVlUQDtAQ=="
+        }
+      ],
+      "categories": [
+        "vault",
+        "restore",
+        "testing"
+      ],
+      "requires": {
+        "permissions": [
+          "vault.manage"
+        ],
+        "modules": []
+      },
+      "official_signature": "HsQ5CI/I76MbbgvNkwStPiWzXn1tPk8AWbF+gVBung4UcyX5DvCrdrUqqQV7GYEj2XkVEJDhrPQoWjayzz4dAg=="
     },
     {
       "type": "template",
@@ -1567,6 +1862,80 @@
     {
       "type": "template",
       "kind": "workflow",
+      "id": "io.github.open-sonara.flow.pre-migration-protection",
+      "name": "Pre-migration Protection",
+      "description": "When a migration is approved, a recovery point of Sonara's database is made on the destination Vault uses for protected operations, recorded as this workflow's checkpoint (Vault → Operations), and the administrators are told. When a migration fails, they're told where to roll it back or what to restore. Migration imports are also protected by Vault itself (Vault → Protection); this adds a point at approval time. Scheduled syncs approved under a standing approval get one too.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/pre-migration-protection.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-pre-migration-protection/releases/1.0.0/template.json",
+          "manifest_sha256": "239520f1b4a4482324f9040f0ef2b7e4295a7c79913db3f266aa3304f28bc1ee",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.12.0",
+          "manifest_signature": "sJEaVTQIYJbkeKGoKmRQATgtjBPX2wCZC8fvFJqruyeYMSDok0yg5brlneChk43tai47C5F5zHT1S1F7/GHyDQ=="
+        }
+      ],
+      "categories": [
+        "vault",
+        "migration",
+        "backup"
+      ],
+      "requires": {
+        "permissions": [
+          "vault.manage"
+        ],
+        "modules": []
+      },
+      "official_signature": "+/5/1MKFALUZkMJ6oGkAQlklImn07mF4wLrUn0aN8bOtWF5S0IUSsxNa2jgAAzl8rKGo778FtiD+EXyKiugHCQ=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.pre-update-recovery-point",
+      "name": "Pre-update Recovery Point",
+      "description": "Run it before you update Sonara: a full recovery point of the policy you choose (the database, the configuration and the secret key), checked that its database restores, kept for 30 days whatever the policy's retention says, and a notice when it's ready. If the backup or its check fails, the run fails and nothing tells you it's ready.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/pre-update-recovery-point.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-pre-update-recovery-point/releases/1.0.0/template.json",
+          "manifest_sha256": "a89e77aa294f16beb1f7dfdb08cd790f158f9835a2753356d76b84b8d27e52e2",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.12.0",
+          "manifest_signature": "/R26uNL5tZsf3ln3muL1rLA2bjfm0MTG33fMPw7c3gQ9xGBTdc6dCwtKtTcc9glZdac328XI/gwIHrkb6Q12DA=="
+        }
+      ],
+      "categories": [
+        "vault",
+        "backup",
+        "updates"
+      ],
+      "requires": {
+        "permissions": [
+          "vault.manage"
+        ],
+        "modules": []
+      },
+      "official_signature": "gCyncgkaokeTak2RtaT8CPjlg4Aav+XKU7Tg+XA3n0FqtA2051RW55RNZ7xtzJ+bt+cKzJBsW48VmQwlulPyDg=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
       "id": "io.github.open-sonara.flow.preserve-original-audio",
       "name": "Preserve original audio",
       "description": "Keep each original file as it is and make separate playback copies: when a recording is imported, a verified copy of the original goes to the backup location you choose, and a streaming variant (Opus 128 kbps) is made for playback away from home. The original file is never changed; variants are independent copies of the same recording, and a lossy original never becomes a lossless copy.",
@@ -1638,6 +2007,80 @@
         "modules": []
       },
       "official_signature": "+P8RVk0ejmI6nGjXkDQZE3BpAv19tmAf8IKEroaZqgywDYhe3g5UQk3oaoAOu2TuPzkmvSIRcNch6Aep6kBlCA=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.recovery-objective-monitoring",
+      "name": "Recovery Objective Monitoring",
+      "description": "When a policy misses its recovery point objective (its newest usable point is too old), a backup of that policy starts at once and the administrators are told (critical); when it misses its recovery time objective (restoring would take too long), they're told what brings it down. Every morning at 08:00 (UTC) the policy you choose is checked, with an early warning when its objectives are at risk.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/recovery-objective-monitoring.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-recovery-objective-monitoring/releases/1.0.0/template.json",
+          "manifest_sha256": "de921360967244b4765d3eaf2a5561efdc65b0dc113f795f51190e54529336d9",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.12.0",
+          "manifest_signature": "BIrHj5u6DH+Onsssfc1xW8diMtYdE6FnAXydOknnt404ISeMriT30nP3qzpXKKCVJwwFSDXRx9utQgwxJnEEBA=="
+        }
+      ],
+      "categories": [
+        "vault",
+        "objectives",
+        "backup"
+      ],
+      "requires": {
+        "permissions": [
+          "vault.manage"
+        ],
+        "modules": []
+      },
+      "official_signature": "BY1OJaABJMqtwFOBE0py3ynfGDizOPo8h0UP8v8wSe6Evy72HaEiEfyW0SpCN5jBZm3+9jOo3ucc9Hn3GwuMCQ=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.recycle-bin-retention",
+      "name": "Recycle Bin Retention",
+      "description": "Recovery points made before deletions and other protected operations hold what the recycle bin and operation rollback restore from. When retention is about to remove one, it's kept 30 days longer (once per point), so deleted items stay restorable as long as the recycle bin keeps them (30 days unless you changed it in Vault → Settings). Every Monday the administrators see which recovery points retention will remove next. The workflow never deletes anything; the recycle bin's own period stays as set.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/recycle-bin-retention.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-recycle-bin-retention/releases/1.0.0/template.json",
+          "manifest_sha256": "46f362801ab64a70e1df79de4a9860d3c132810a7c5e6033611e0c9b2e69b203",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.12.0",
+          "manifest_signature": "SGkjYgBfPX0Qs58wftYhqEJS1Yf98I7dMSvI3hzjf2tuLeqyDU9qGRB5iWplElX8OK7aHKjWqMSpQz4j5vxXAQ=="
+        }
+      ],
+      "categories": [
+        "vault",
+        "recycle-bin",
+        "retention"
+      ],
+      "requires": {
+        "permissions": [
+          "vault.manage"
+        ],
+        "modules": []
+      },
+      "official_signature": "Ib+jTyXjXWc+otlY5FU6N1d0gp7kuVmrCp5nnPEfVUFzCEewO9S+vktae+3ZLBi3MIo8i/wuHd9vlaelBX4nDQ=="
     },
     {
       "type": "template",
@@ -1754,6 +2197,44 @@
     {
       "type": "template",
       "kind": "workflow",
+      "id": "io.github.open-sonara.flow.restore-test-reporting",
+      "name": "Restore Test Reporting",
+      "description": "Every Monday at 05:00 (UTC): when the policy you choose is due for a restore test, its newest verified recovery point is restored into a temporary database and checked (metadata scope), then the administrators get the week's restore test report, which counts every test of the week, passed and failed. When nothing is due, the report alone. A policy without a verified point is reported instead of tested.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/restore-test-reporting.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-restore-test-reporting/releases/1.0.0/template.json",
+          "manifest_sha256": "36588146f7e7ead028eb5b5c0c2ebd135e4c7649a17a5f3d8398b5d2687fb60c",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.12.0",
+          "manifest_signature": "Z//aTSAdfdPJ21d5EPRcJiQdAxpIPP+s2t1bBK6OZkZDAmobC5njgGRiccBSj1YnsvQW+BCPNWTeFRCFhodpAg=="
+        }
+      ],
+      "categories": [
+        "vault",
+        "restore",
+        "testing",
+        "reports"
+      ],
+      "requires": {
+        "permissions": [
+          "vault.manage"
+        ],
+        "modules": []
+      },
+      "official_signature": "tscidVdmssEqItQbDBhUQ96VQUt2D13P52YPdK00dlMNuP4o+dtmAaXUskcejy2o4ndhF/KtSgoHqhCdzGIkAQ=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
       "id": "io.github.open-sonara.flow.review-uncertain-links",
       "name": "Send uncertain automatic links for review",
       "description": "When detection confirms a link between recordings on its own but isn't very sure (below 85 %), send it back to the versions review queue so a person checks it. Links people made or confirmed are never touched.",
@@ -1829,6 +2310,43 @@
     {
       "type": "template",
       "kind": "workflow",
+      "id": "io.github.open-sonara.flow.safe-quality-upgrade",
+      "name": "Safe Quality Upgrade",
+      "description": "When a quality upgrade waits for someone's approval, the workflow checks that the recording's current file has a backup off this server (another machine or a cloud provider). When it hasn't, an incremental backup of the policy you choose is made first. Then the library managers, who approve upgrades, are told it can be approved safely. The workflow never approves or replaces anything; Vault also keeps the replaced file when the upgrade goes ahead.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/safe-quality-upgrade.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-safe-quality-upgrade/releases/1.0.0/template.json",
+          "manifest_sha256": "ea752ff30fbaa5fbab64d0f12c4715a15fd53d79a325942225fb76a18523340a",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.12.0",
+          "manifest_signature": "XdMxerbIdIPbH5W/qyIOQfQH148u5KRfWlWcsLyeYPwbRhYG6X+AoJsLpRTXagUlVnCTLSIBjfDOkFYUzmvxAw=="
+        }
+      ],
+      "categories": [
+        "vault",
+        "quality",
+        "backup"
+      ],
+      "requires": {
+        "permissions": [
+          "vault.manage"
+        ],
+        "modules": []
+      },
+      "official_signature": "cWcM9l3MBgvRz9KBHmKWv+0APrK9EsSt1F6lmSjezjZcO+XgbxURL0EpBo8FdcufvwIm3rTuCKlxHFmfGzNdBw=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
       "id": "io.github.open-sonara.flow.skipped-tracks-review",
       "name": "Review tracks you keep skipping",
       "description": "When you skip a track for the third time, recommend it less and put it in a playlist to review later.",
@@ -1900,6 +2418,44 @@
         "modules": []
       },
       "official_signature": "28ZcqLyDmK9W8rXXoytWVgiBYTjFEWuQUQ3Wnr9yzq/ecW/Ge0pUiYw2CT/vO3TjrWjO6YxFZGM2b8BmJ3wJDQ=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.three-two-one-protection",
+      "name": "3-2-1 Protection",
+      "description": "Three copies of your music on two kinds of storage, one of them off-site: the library itself, an on-site destination and an off-site one. Every night at 02:30 (UTC), when both destinations are reachable, the policy you choose backs up to both; the workflow waits, checks the checksums of the new recovery point, and tells the administrators (critical) when the policy's recovery objectives still aren't met. A destination that isn't reachable is reported and the backup waits for the next night. You choose both destinations and the policy when you use it.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/three-two-one-protection.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-three-two-one-protection/releases/1.0.0/template.json",
+          "manifest_sha256": "5ab744206ebf5cb4f88176f73d7a47d190a8fd14fb2bf7c8e9457eca4d611af6",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.12.0",
+          "manifest_signature": "Npa73oEXONH3YOBuTNCHE9SbVaTgpHOqv+jPYV+uucCwHyAHS6AbNo+w38QDmXgetJQBkPEeNRWsWCG7+dDiDQ=="
+        }
+      ],
+      "categories": [
+        "vault",
+        "backup",
+        "cloud",
+        "nas"
+      ],
+      "requires": {
+        "permissions": [
+          "vault.manage"
+        ],
+        "modules": []
+      },
+      "official_signature": "uKPxkilWcgbknYhT19AhF23+jQ8zSQ/ul7eXrJVHuz85Y7TylkfAxlU0CS2L+57RCtDCMuhVtu/viLyKQIN7Cw=="
     },
     {
       "type": "template",
@@ -1983,6 +2539,43 @@
         "modules": []
       },
       "official_signature": "MUc1nZk9KrW1Eer734jK4j7v637sgptfV820dxc4wvcfy6qXRPvuVtEhd9vI1We1d4G5Kl3gE66VqKlq7NLkCg=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.weekly-full-library-backup",
+      "name": "Weekly Full Library Backup",
+      "description": "Every Sunday at 03:00 (UTC) a full backup of the policy you choose (audio, artwork, the database: what the policy holds), even when the policy usually backs up incrementally. The workflow waits for it, checks that every object of the new recovery point is stored with its size, and sends the administrators the week's backup summary. Content already stored on the destination is reused, so a full backup doesn't upload the same audio again.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/weekly-full-library-backup.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-weekly-full-library-backup/releases/1.0.0/template.json",
+          "manifest_sha256": "5b6ae58ea86f423c0e77e2dcb36d357926913b283f9daa4e14756401224ebb14",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.12.0",
+          "manifest_signature": "gQJsyxfNZPKL1sIoN4B/oBp1g9rT5ULrpJL/XMsPj3pq/ojSXJiLomWefSHfp+SNiJs5MJpEpuw2kMxSC44PAQ=="
+        }
+      ],
+      "categories": [
+        "vault",
+        "backup",
+        "library"
+      ],
+      "requires": {
+        "permissions": [
+          "vault.manage"
+        ],
+        "modules": []
+      },
+      "official_signature": "VobT5UPXUf6W9D3kPnZqYrQ58EF2GkmTl5VLHeoLzD1mKy3XkO36sJWg6iegFM+L8mnEBSuFuG0kHT/WDQnLAw=="
     },
     {
       "type": "template",

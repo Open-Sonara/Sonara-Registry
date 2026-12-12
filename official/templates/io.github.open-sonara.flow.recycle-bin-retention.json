@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.recycle-bin-retention",
+  "name": "Recycle Bin Retention",
+  "description": "Recovery points made before deletions and other protected operations hold what the recycle bin and operation rollback restore from. When retention is about to remove one, it's kept 30 days longer (once per point), so deleted items stay restorable as long as the recycle bin keeps them (30 days unless you changed it in Vault → Settings). Every Monday the administrators see which recovery points retention will remove next. The workflow never deletes anything; the recycle bin's own period stays as set.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/recycle-bin-retention.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-recycle-bin-retention/releases/1.0.0/template.json",
+      "manifest_sha256": "46f362801ab64a70e1df79de4a9860d3c132810a7c5e6033611e0c9b2e69b203",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.12.0",
+      "manifest_signature": "SGkjYgBfPX0Qs58wftYhqEJS1Yf98I7dMSvI3hzjf2tuLeqyDU9qGRB5iWplElX8OK7aHKjWqMSpQz4j5vxXAQ=="
+    }
+  ],
+  "categories": [
+    "vault",
+    "recycle-bin",
+    "retention"
+  ],
+  "requires": {
+    "permissions": [
+      "vault.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "Ib+jTyXjXWc+otlY5FU6N1d0gp7kuVmrCp5nnPEfVUFzCEewO9S+vktae+3ZLBi3MIo8i/wuHd9vlaelBX4nDQ=="
+}

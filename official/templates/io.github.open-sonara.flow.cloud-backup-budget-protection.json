@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.cloud-backup-budget-protection",
+  "name": "Cloud Backup Budget Protection",
+  "description": "Every night at 01:30 (UTC) an incremental backup to your cloud destination starts only when its storage, transfer and cost limits allow it; otherwise the administrators are told it waits. When a limit stops a backup on its way, a 30-day usage report is made and the administrators are told which limit it was. Limits are the destination's own (Vault → Destinations) and costs are estimates, never the provider's bill. You choose the destination and the policy when you use it.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/cloud-backup-budget-protection.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-cloud-backup-budget-protection/releases/1.0.0/template.json",
+      "manifest_sha256": "7be8d2b89e70891d710b7b86be9a1bfac0852449774155c2618d7916fc436ed5",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.12.0",
+      "manifest_signature": "powPCPgGwoRWN00LenOO/08OFS5UPhNs7q79PF/phPuszPy4Be41vcr/BxR0IJlMtMElNd+drUOcY4BLODNwBA=="
+    }
+  ],
+  "categories": [
+    "vault",
+    "cloud",
+    "budget"
+  ],
+  "requires": {
+    "permissions": [
+      "vault.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "YZyynHynuR2dUqa6mcCvIo4diICbZKNJhfeS0DvQBbRmKdhjUek8Wk05FZIifPZ6vwN0VAmj1PSxx5OL2B1dCA=="
+}

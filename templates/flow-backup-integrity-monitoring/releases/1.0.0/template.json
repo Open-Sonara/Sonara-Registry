@@ -1,0 +1,198 @@
+{
+  "id": "io.github.open-sonara.flow.backup-integrity-monitoring",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Backup Integrity Monitoring",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Every completed backup is verified against its checksums. When a policy's recovery point fails a verification, the administrators are told what failed; when the failure breaks its backup chain (later incremental points can't be restored), a full backup of the policy starts at once and they're told (critical). Nothing needs choosing: it works for every policy.",
+  "minimum_sonara_version": "1.12.0",
+  "tags": [
+    "vault",
+    "verification",
+    "backup"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Backup Integrity Monitoring",
+    "description": "Every completed backup is verified against its checksums. When a policy's recovery point fails a verification, the administrators are told what failed; when the failure breaks its backup chain (later incremental points can't be restored), a full backup of the policy starts at once and they're told (critical). Nothing needs choosing: it works for every policy.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.12.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "stored",
+          "type": "trigger.vault.backup_completed",
+          "label": "Backup completed",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "verify",
+          "type": "action.vault.verify",
+          "label": "Verify checksums",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "point_id": "{{trigger.point_id}}",
+            "level": "checksum"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "failed",
+          "type": "trigger.vault.verification_failed",
+          "label": "Verification failed",
+          "position": {
+            "x": 0,
+            "y": 200
+          },
+          "config": {
+            "filter": {
+              "field": "expr:trigger.policy_id",
+              "op": "not_empty"
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "chain",
+          "type": "condition.vault.chain_valid",
+          "label": "Chain still valid?",
+          "position": {
+            "x": 300,
+            "y": 200
+          },
+          "config": {
+            "point_id": "{{trigger.point_id}}"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "damaged",
+          "type": "action.vault.notify",
+          "label": "Report the damage",
+          "position": {
+            "x": 600,
+            "y": 140
+          },
+          "config": {
+            "title": "A recovery point failed verification",
+            "message": "{{trigger.failed}} of {{trigger.checked}} objects of a recovery point of {{trigger.policy_name}} failed the {{trigger.level}} check: {{trigger.error}}",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "full",
+          "type": "action.vault.create_backup",
+          "label": "Start a full backup",
+          "position": {
+            "x": 600,
+            "y": 280
+          },
+          "config": {
+            "policy_id": "{{trigger.policy_id}}",
+            "kind": "full",
+            "note": "A new full backup after a failed verification"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "broken",
+          "type": "action.vault.notify",
+          "label": "Report the broken chain",
+          "position": {
+            "x": 900,
+            "y": 280
+          },
+          "config": {
+            "title": "A backup chain is broken",
+            "message": "A recovery point of {{trigger.policy_name}} failed verification ({{trigger.error}}) and the incremental backups after it can't be restored, so a full backup was started.",
+            "severity": "critical"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "stored",
+          "source_port": "out",
+          "target": "verify",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "failed",
+          "source_port": "out",
+          "target": "chain",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "chain",
+          "source_port": "true",
+          "target": "damaged",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "chain",
+          "source_port": "false",
+          "target": "full",
+          "target_port": "in"
+        },
+        {
+          "id": "e5",
+          "source": "full",
+          "source_port": "out",
+          "target": "broken",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Checksum verification reads every new object back: on a cloud destination that counts as download traffic. Use “size” on the Verify step to check sizes only.",
+          "position": {
+            "x": 0,
+            "y": -130
+          },
+          "size": {
+            "w": 460,
+            "h": 90
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "vault.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

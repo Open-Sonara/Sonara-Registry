@@ -1,0 +1,149 @@
+{
+  "id": "io.github.open-sonara.flow.incremental-nas-backup",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Incremental NAS Backup",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Every six hours an incremental backup of the policy you choose goes to your NAS (what changed since the last recovery point). When the NAS destination isn't reachable, the backup isn't started and the administrators are told it was skipped. The NAS destination and the policy are chosen when you use it; the template holds no address or credentials.",
+  "minimum_sonara_version": "1.12.0",
+  "tags": [
+    "vault",
+    "backup",
+    "nas"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Incremental NAS Backup",
+    "description": "Every six hours an incremental backup of the policy you choose goes to your NAS (what changed since the last recovery point). When the NAS destination isn't reachable, the backup isn't started and the administrators are told it was skipped. The NAS destination and the policy are chosen when you use it; the template holds no address or credentials.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.12.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "every",
+          "type": "trigger.schedule",
+          "label": "Every 6 hours",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "interval",
+            "every_minutes": 360,
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "nas",
+          "type": "condition.vault.destination_available",
+          "label": "NAS reachable?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "destination_id": null
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "backup",
+          "type": "action.vault.create_backup",
+          "label": "Incremental backup",
+          "position": {
+            "x": 600,
+            "y": -60
+          },
+          "config": {
+            "policy_id": null,
+            "kind": "incremental",
+            "note": "Incremental NAS backup"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "offline",
+          "type": "action.vault.notify",
+          "label": "Say it was skipped",
+          "position": {
+            "x": 600,
+            "y": 80
+          },
+          "config": {
+            "title": "The NAS backup was skipped",
+            "message": "The NAS destination isn't reachable (health: {{nodes.nas.health}}), so this incremental backup didn't start. The next one is in six hours.",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "every",
+          "source_port": "out",
+          "target": "nas",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "nas",
+          "source_port": "true",
+          "target": "backup",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "nas",
+          "source_port": "false",
+          "target": "offline",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Choose the NAS destination and a policy that backs up to it. Incremental backups store only what changed since the policy's last point.",
+          "position": {
+            "x": 0,
+            "y": -130
+          },
+          "size": {
+            "w": 460,
+            "h": 90
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "vault.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "nas",
+        "field": "destination_id"
+      },
+      {
+        "node_id": "backup",
+        "field": "policy_id"
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.pre-migration-protection",
+  "name": "Pre-migration Protection",
+  "description": "When a migration is approved, a recovery point of Sonara's database is made on the destination Vault uses for protected operations, recorded as this workflow's checkpoint (Vault → Operations), and the administrators are told. When a migration fails, they're told where to roll it back or what to restore. Migration imports are also protected by Vault itself (Vault → Protection); this adds a point at approval time. Scheduled syncs approved under a standing approval get one too.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/pre-migration-protection.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-pre-migration-protection/releases/1.0.0/template.json",
+      "manifest_sha256": "239520f1b4a4482324f9040f0ef2b7e4295a7c79913db3f266aa3304f28bc1ee",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.12.0",
+      "manifest_signature": "sJEaVTQIYJbkeKGoKmRQATgtjBPX2wCZC8fvFJqruyeYMSDok0yg5brlneChk43tai47C5F5zHT1S1F7/GHyDQ=="
+    }
+  ],
+  "categories": [
+    "vault",
+    "migration",
+    "backup"
+  ],
+  "requires": {
+    "permissions": [
+      "vault.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "+/5/1MKFALUZkMJ6oGkAQlklImn07mF4wLrUn0aN8bOtWF5S0IUSsxNa2jgAAzl8rKGo778FtiD+EXyKiugHCQ=="
+}

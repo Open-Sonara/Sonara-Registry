@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.incremental-nas-backup",
+  "name": "Incremental NAS Backup",
+  "description": "Every six hours an incremental backup of the policy you choose goes to your NAS (what changed since the last recovery point). When the NAS destination isn't reachable, the backup isn't started and the administrators are told it was skipped. The NAS destination and the policy are chosen when you use it; the template holds no address or credentials.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/incremental-nas-backup.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-incremental-nas-backup/releases/1.0.0/template.json",
+      "manifest_sha256": "bc69ea0d43328c20635d1803f4d7ffb32f212c50a59e58fcf27d21e4e3716ffe",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.12.0",
+      "manifest_signature": "kSI5jEDKoNtRKASEowsuk1HmFxH3XTztoom6TMzZOz/h46BjCrJN1AOYPYGcD+7ZpgdGOwZYs4LndbWFrPWrBQ=="
+    }
+  ],
+  "categories": [
+    "vault",
+    "backup",
+    "nas"
+  ],
+  "requires": {
+    "permissions": [
+      "vault.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "9pIwllNUlaFNz2DgQCoMO3fLOJ7GfqXyHgCAQUnCQcsZA3oRZ76moJ2birETvTJ1EvUTcIN0tCdWgHXdvUhWDA=="
+}

@@ -1,0 +1,137 @@
+{
+  "id": "io.github.open-sonara.flow.pre-migration-protection",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Pre-migration Protection",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When a migration is approved, a recovery point of Sonara's database is made on the destination Vault uses for protected operations, recorded as this workflow's checkpoint (Vault → Operations), and the administrators are told. When a migration fails, they're told where to roll it back or what to restore. Migration imports are also protected by Vault itself (Vault → Protection); this adds a point at approval time. Scheduled syncs approved under a standing approval get one too.",
+  "minimum_sonara_version": "1.12.0",
+  "tags": [
+    "vault",
+    "migration",
+    "backup"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Pre-migration Protection",
+    "description": "When a migration is approved, a recovery point of Sonara's database is made on the destination Vault uses for protected operations, recorded as this workflow's checkpoint (Vault → Operations), and the administrators are told. When a migration fails, they're told where to roll it back or what to restore. Migration imports are also protected by Vault itself (Vault → Protection); this adds a point at approval time. Scheduled syncs approved under a standing approval get one too.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.12.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "approved",
+          "type": "trigger.migration.approved",
+          "label": "Migration approved",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "checkpoint",
+          "type": "action.vault.checkpoint",
+          "label": "Recovery point",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "note": "Before the migration from {{trigger.adapter}}",
+            "wait": true,
+            "wait_timeout": 7200
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "made",
+          "type": "action.vault.notify",
+          "label": "Say it's made",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "title": "Recovery point made before a migration",
+            "message": "Sonara's database was saved when the migration from {{trigger.adapter}} was approved.",
+            "severity": "info"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "failed",
+          "type": "trigger.migration.failed",
+          "label": "Migration failed",
+          "position": {
+            "x": 0,
+            "y": 200
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "advise",
+          "type": "action.vault.notify",
+          "label": "What to do",
+          "position": {
+            "x": 300,
+            "y": 200
+          },
+          "config": {
+            "title": "A migration failed",
+            "message": "The migration from {{trigger.adapter}} stopped at {{trigger.step}}: {{trigger.error}}. Roll it back in the Migration center, or restore the recovery point made before it (Vault → Recovery points).",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "approved",
+          "source_port": "out",
+          "target": "checkpoint",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "checkpoint",
+          "source_port": "out",
+          "target": "made",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "failed",
+          "source_port": "out",
+          "target": "advise",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "vault.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

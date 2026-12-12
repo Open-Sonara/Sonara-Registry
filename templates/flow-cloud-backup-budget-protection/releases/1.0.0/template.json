@@ -1,0 +1,210 @@
+{
+  "id": "io.github.open-sonara.flow.cloud-backup-budget-protection",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Cloud Backup Budget Protection",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Every night at 01:30 (UTC) an incremental backup to your cloud destination starts only when its storage, transfer and cost limits allow it; otherwise the administrators are told it waits. When a limit stops a backup on its way, a 30-day usage report is made and the administrators are told which limit it was. Limits are the destination's own (Vault → Destinations) and costs are estimates, never the provider's bill. You choose the destination and the policy when you use it.",
+  "minimum_sonara_version": "1.12.0",
+  "tags": [
+    "vault",
+    "cloud",
+    "budget"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Cloud Backup Budget Protection",
+    "description": "Every night at 01:30 (UTC) an incremental backup to your cloud destination starts only when its storage, transfer and cost limits allow it; otherwise the administrators are told it waits. When a limit stops a backup on its way, a 30-day usage report is made and the administrators are told which limit it was. Limits are the destination's own (Vault → Destinations) and costs are estimates, never the provider's bill. You choose the destination and the policy when you use it.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.12.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "nightly",
+          "type": "trigger.schedule",
+          "label": "Every night",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "daily",
+            "time": "01:30",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "budget",
+          "type": "condition.vault.quota_permits",
+          "label": "Within the limits?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "destination_id": null,
+            "policy_id": null,
+            "size": 0,
+            "direction": "upload"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "backup",
+          "type": "action.vault.create_backup",
+          "label": "Incremental backup",
+          "position": {
+            "x": 600,
+            "y": -60
+          },
+          "config": {
+            "policy_id": null,
+            "kind": "incremental",
+            "note": "Nightly cloud backup within its limits"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "held",
+          "type": "action.vault.notify",
+          "label": "Say it waits",
+          "position": {
+            "x": 600,
+            "y": 80
+          },
+          "config": {
+            "title": "Tonight's cloud backup was held back",
+            "message": "The cloud destination's storage, transfer or cost limit doesn't allow it ({{nodes.budget.reason}}). Raise the limit in Vault → Destinations only if you mean to spend more.",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "limit",
+          "type": "trigger.vault.backup_quota_reached",
+          "label": "A limit stopped backups",
+          "position": {
+            "x": 0,
+            "y": 220
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "usage",
+          "type": "action.vault.report",
+          "label": "Usage report",
+          "position": {
+            "x": 300,
+            "y": 220
+          },
+          "config": {
+            "kind": "usage",
+            "period": 2592000,
+            "notify": false
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "told",
+          "type": "action.vault.notify",
+          "label": "Tell the administrators",
+          "position": {
+            "x": 600,
+            "y": 220
+          },
+          "config": {
+            "title": "A limit stopped backups",
+            "message": "{{trigger.policy_name}}: {{trigger.reason}} ({{trigger.used}} of {{trigger.limit}}). The last 30 days of backup usage are in Vault → Reports.",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "nightly",
+          "source_port": "out",
+          "target": "budget",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "budget",
+          "source_port": "true",
+          "target": "backup",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "budget",
+          "source_port": "false",
+          "target": "held",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "limit",
+          "source_port": "out",
+          "target": "usage",
+          "target_port": "in"
+        },
+        {
+          "id": "e5",
+          "source": "usage",
+          "source_port": "out",
+          "target": "told",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Choose the cloud destination and a policy that backs up to it, and turn off the policy's own schedule so backups only start here. Limits are set on the destination (Vault → Destinations); costs are estimates, never the provider's bill.",
+          "position": {
+            "x": 0,
+            "y": -150
+          },
+          "size": {
+            "w": 460,
+            "h": 100
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "vault.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "budget",
+        "field": "destination_id"
+      },
+      {
+        "node_id": "backup",
+        "field": "policy_id"
+      }
+    ]
+  }
+}

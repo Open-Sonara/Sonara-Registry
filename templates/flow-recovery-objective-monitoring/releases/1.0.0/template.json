@@ -1,0 +1,262 @@
+{
+  "id": "io.github.open-sonara.flow.recovery-objective-monitoring",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Recovery Objective Monitoring",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When a policy misses its recovery point objective (its newest usable point is too old), a backup of that policy starts at once and the administrators are told (critical); when it misses its recovery time objective (restoring would take too long), they're told what brings it down. Every morning at 08:00 (UTC) the policy you choose is checked, with an early warning when its objectives are at risk.",
+  "minimum_sonara_version": "1.12.0",
+  "tags": [
+    "vault",
+    "objectives",
+    "backup"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Recovery Objective Monitoring",
+    "description": "When a policy misses its recovery point objective (its newest usable point is too old), a backup of that policy starts at once and the administrators are told (critical); when it misses its recovery time objective (restoring would take too long), they're told what brings it down. Every morning at 08:00 (UTC) the policy you choose is checked, with an early warning when its objectives are at risk.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.12.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "missed",
+          "type": "trigger.vault.recovery_objective_violated",
+          "label": "Objective missed",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "which",
+          "type": "logic.if",
+          "label": "Point objective?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "any": [
+                {
+                  "field": "expr:trigger.objective",
+                  "op": "eq",
+                  "value": "rpo"
+                },
+                {
+                  "field": "expr:trigger.objective",
+                  "op": "eq",
+                  "value": "recovery_point"
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "catch_up",
+          "type": "action.vault.create_backup",
+          "label": "Back up now",
+          "position": {
+            "x": 600,
+            "y": -60
+          },
+          "config": {
+            "policy_id": "{{trigger.policy_id}}",
+            "kind": "",
+            "note": "Catching up with the recovery point objective"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "told_rpo",
+          "type": "action.vault.notify",
+          "label": "Say a backup started",
+          "position": {
+            "x": 900,
+            "y": -60
+          },
+          "config": {
+            "title": "Recovery point objective missed: {{trigger.policy_name}}",
+            "message": "The newest usable recovery point is {{trigger.actual_minutes}} minutes old (target: {{trigger.target_minutes}}). A backup was started.",
+            "severity": "critical"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "told_rto",
+          "type": "action.vault.notify",
+          "label": "Say restoring is too slow",
+          "position": {
+            "x": 600,
+            "y": 80
+          },
+          "config": {
+            "title": "Recovery time objective missed: {{trigger.policy_name}}",
+            "message": "Restoring would take about {{trigger.actual_minutes}} minutes (target: {{trigger.target_minutes}}). A faster or closer destination, or a smaller policy, brings it down.",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "daily",
+          "type": "trigger.schedule",
+          "label": "Every morning",
+          "position": {
+            "x": 0,
+            "y": 220
+          },
+          "config": {
+            "mode": "daily",
+            "time": "08:00",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "state",
+          "type": "condition.vault.objective_met",
+          "label": "Objectives met?",
+          "position": {
+            "x": 300,
+            "y": 220
+          },
+          "config": {
+            "policy_id": null
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "at_risk",
+          "type": "logic.if",
+          "label": "At risk?",
+          "position": {
+            "x": 600,
+            "y": 280
+          },
+          "config": {
+            "condition": {
+              "field": "expr:nodes.state.status",
+              "op": "eq",
+              "value": "at_risk"
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "warn",
+          "type": "action.vault.notify",
+          "label": "Warn early",
+          "position": {
+            "x": 900,
+            "y": 280
+          },
+          "config": {
+            "title": "Recovery objectives at risk",
+            "message": "The policy will miss its recovery objectives soon: {{nodes.state.reasons}}",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "missed",
+          "source_port": "out",
+          "target": "which",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "which",
+          "source_port": "true",
+          "target": "catch_up",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "which",
+          "source_port": "false",
+          "target": "told_rto",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "catch_up",
+          "source_port": "out",
+          "target": "told_rpo",
+          "target_port": "in"
+        },
+        {
+          "id": "e5",
+          "source": "daily",
+          "source_port": "out",
+          "target": "state",
+          "target_port": "in"
+        },
+        {
+          "id": "e6",
+          "source": "state",
+          "source_port": "false",
+          "target": "at_risk",
+          "target_port": "in"
+        },
+        {
+          "id": "e7",
+          "source": "at_risk",
+          "source_port": "true",
+          "target": "warn",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Recovery objectives are set on each policy (Vault → Policies). Choose the policy to watch every morning; missed objectives of every policy start the upper part.",
+          "position": {
+            "x": 0,
+            "y": -130
+          },
+          "size": {
+            "w": 460,
+            "h": 90
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "vault.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "state",
+        "field": "policy_id"
+      }
+    ]
+  }
+}

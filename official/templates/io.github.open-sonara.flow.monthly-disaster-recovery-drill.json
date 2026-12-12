@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.monthly-disaster-recovery-drill",
+  "name": "Monthly Disaster Recovery Drill",
+  "description": "On the first of every month at 04:00 (UTC) the newest verified recovery point of the policy you choose is restored as a test: its database into a temporary database and a sample of its media into a temporary folder, then checked and removed. The administrators get the month's restore test report; when there's no verified point from the last 30 days to drill, a critical notice instead. Nothing in the library is restored or changed.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/monthly-disaster-recovery-drill.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-monthly-disaster-recovery-drill/releases/1.0.0/template.json",
+      "manifest_sha256": "35a54bc52e5485817c896f85ff9c30c26c6bcb0dc3c2b9a5eb894882504d932d",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.12.0",
+      "manifest_signature": "O/QTsEV8Jlu847sZqU5u7OOWF372ieebhxtCugxiHMpQMPjxUonnu7NhBtUtX1bgOdnz+pTwz1H1ceVlUQDtAQ=="
+    }
+  ],
+  "categories": [
+    "vault",
+    "restore",
+    "testing"
+  ],
+  "requires": {
+    "permissions": [
+      "vault.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "HsQ5CI/I76MbbgvNkwStPiWzXn1tPk8AWbF+gVBung4UcyX5DvCrdrUqqQV7GYEj2XkVEJDhrPQoWjayzz4dAg=="
+}

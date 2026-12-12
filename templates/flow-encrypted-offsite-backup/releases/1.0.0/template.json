@@ -1,0 +1,227 @@
+{
+  "id": "io.github.open-sonara.flow.encrypted-offsite-backup",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Encrypted Off-site Backup",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Every night at 01:00 (UTC), when the off-site destination is reachable and its storage, transfer and cost limits allow it, the encrypted policy you choose backs up to it; the workflow waits and checks that the new recovery point decrypts with your key. Otherwise the administrators are told why it waits. Destinations, credentials and keys are never part of the template: you choose the destination and the policy (with encryption on) when you use it.",
+  "minimum_sonara_version": "1.12.0",
+  "tags": [
+    "vault",
+    "backup",
+    "encryption",
+    "cloud"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Encrypted Off-site Backup",
+    "description": "Every night at 01:00 (UTC), when the off-site destination is reachable and its storage, transfer and cost limits allow it, the encrypted policy you choose backs up to it; the workflow waits and checks that the new recovery point decrypts with your key. Otherwise the administrators are told why it waits. Destinations, credentials and keys are never part of the template: you choose the destination and the policy (with encryption on) when you use it.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.12.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "nightly",
+          "type": "trigger.schedule",
+          "label": "Every night",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "daily",
+            "time": "01:00",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "reachable",
+          "type": "condition.vault.destination_available",
+          "label": "Off-site reachable?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "destination_id": null
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "quota",
+          "type": "condition.vault.quota_permits",
+          "label": "Within its limits?",
+          "position": {
+            "x": 600,
+            "y": -60
+          },
+          "config": {
+            "destination_id": null,
+            "policy_id": null,
+            "size": 0,
+            "direction": "upload"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "backup",
+          "type": "action.vault.create_backup",
+          "label": "Encrypted backup",
+          "position": {
+            "x": 900,
+            "y": -120
+          },
+          "config": {
+            "policy_id": null,
+            "kind": "",
+            "note": "Encrypted off-site backup",
+            "wait": true,
+            "wait_timeout": 43200
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "verify",
+          "type": "action.vault.verify",
+          "label": "Check it decrypts",
+          "position": {
+            "x": 1200,
+            "y": -120
+          },
+          "config": {
+            "point_id": "{{nodes.backup.point_id}}",
+            "level": "decrypt",
+            "wait": true,
+            "wait_timeout": 21600
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "over",
+          "type": "action.vault.notify",
+          "label": "Held back by a limit",
+          "position": {
+            "x": 900,
+            "y": 20
+          },
+          "config": {
+            "title": "Tonight's off-site backup waits",
+            "message": "The off-site destination's limits don't allow it now ({{nodes.quota.reason}}). It goes on when they do.",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "unreachable",
+          "type": "action.vault.notify",
+          "label": "Off-site unavailable",
+          "position": {
+            "x": 600,
+            "y": 120
+          },
+          "config": {
+            "title": "The off-site destination is unavailable",
+            "message": "Tonight's encrypted off-site backup didn't start (health: {{nodes.reachable.health}}).",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "nightly",
+          "source_port": "out",
+          "target": "reachable",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "reachable",
+          "source_port": "true",
+          "target": "quota",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "reachable",
+          "source_port": "false",
+          "target": "unreachable",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "quota",
+          "source_port": "true",
+          "target": "backup",
+          "target_port": "in"
+        },
+        {
+          "id": "e5",
+          "source": "quota",
+          "source_port": "false",
+          "target": "over",
+          "target_port": "in"
+        },
+        {
+          "id": "e6",
+          "source": "backup",
+          "source_port": "out",
+          "target": "verify",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Choose the off-site destination (twice: the reachability and the limits check) and a policy with encryption turned on that backs up to it. Keys stay in Sonara: keep a copy of the recovery kit somewhere safe.",
+          "position": {
+            "x": 0,
+            "y": -150
+          },
+          "size": {
+            "w": 460,
+            "h": 100
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "vault.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "reachable",
+        "field": "destination_id"
+      },
+      {
+        "node_id": "quota",
+        "field": "destination_id"
+      },
+      {
+        "node_id": "backup",
+        "field": "policy_id"
+      }
+    ]
+  }
+}

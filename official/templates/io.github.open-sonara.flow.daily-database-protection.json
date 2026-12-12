@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.daily-database-protection",
+  "name": "Daily Database Protection",
+  "description": "Every night at 02:00 (UTC) the backup policy you choose backs up Sonara's database, waits for the backup and checks that the database in it can be restored (verification level database). At 06:00 the workflow checks that a verified recovery point holding the database is less than a day old, and tells the administrators (critical) when there isn't one. It never deletes anything; retention follows the policy.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/daily-database-protection.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-daily-database-protection/releases/1.0.0/template.json",
+      "manifest_sha256": "c88d9516065ca19877949abee9ec000805a6178836f003993e956f989b3074f2",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.12.0",
+      "manifest_signature": "k9M7T0G2Nr78P74o4Fjc9yCdM4oKnmbFgtE8HFvgkWAygbw9hXVUdTA3i4QHRatUterqOM1263xRMcXQK+KsAg=="
+    }
+  ],
+  "categories": [
+    "vault",
+    "backup",
+    "database"
+  ],
+  "requires": {
+    "permissions": [
+      "vault.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "mGvt2rxAFVMX2PpXVKgtyRcGYU37qwp52obbZZ1IDFrTbLJI6A8imqb0gncJIWJbWXi0RU3Y3GDUWxN4+W59Aw=="
+}

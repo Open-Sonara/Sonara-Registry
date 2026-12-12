@@ -1,0 +1,153 @@
+{
+  "id": "io.github.open-sonara.flow.weekly-full-library-backup",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Weekly Full Library Backup",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Every Sunday at 03:00 (UTC) a full backup of the policy you choose (audio, artwork, the database: what the policy holds), even when the policy usually backs up incrementally. The workflow waits for it, checks that every object of the new recovery point is stored with its size, and sends the administrators the week's backup summary. Content already stored on the destination is reused, so a full backup doesn't upload the same audio again.",
+  "minimum_sonara_version": "1.12.0",
+  "tags": [
+    "vault",
+    "backup",
+    "library"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Weekly Full Library Backup",
+    "description": "Every Sunday at 03:00 (UTC) a full backup of the policy you choose (audio, artwork, the database: what the policy holds), even when the policy usually backs up incrementally. The workflow waits for it, checks that every object of the new recovery point is stored with its size, and sends the administrators the week's backup summary. Content already stored on the destination is reused, so a full backup doesn't upload the same audio again.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.12.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "weekly",
+          "type": "trigger.schedule",
+          "label": "Every Sunday",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "weekly",
+            "days": [
+              "sun"
+            ],
+            "time": "03:00",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "backup",
+          "type": "action.vault.create_backup",
+          "label": "Full backup",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "policy_id": null,
+            "kind": "full",
+            "note": "Weekly full library backup",
+            "wait": true,
+            "wait_timeout": 86400
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "verify",
+          "type": "action.vault.verify",
+          "label": "Check every object",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "point_id": "{{nodes.backup.point_id}}",
+            "level": "size",
+            "wait": true,
+            "wait_timeout": 43200
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "report",
+          "type": "action.vault.report",
+          "label": "Weekly summary",
+          "position": {
+            "x": 900,
+            "y": 0
+          },
+          "config": {
+            "kind": "backup_summary",
+            "period": 604800,
+            "notify": true
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "weekly",
+          "source_port": "out",
+          "target": "backup",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "backup",
+          "source_port": "out",
+          "target": "verify",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "verify",
+          "source_port": "out",
+          "target": "report",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Choose a policy that backs up the library's audio, artwork and the database. Verification checks every object is there with its size; “checksum” reads everything back, which costs downloads on a cloud destination.",
+          "position": {
+            "x": 0,
+            "y": -130
+          },
+          "size": {
+            "w": 460,
+            "h": 90
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "vault.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "backup",
+        "field": "policy_id"
+      }
+    ]
+  }
+}

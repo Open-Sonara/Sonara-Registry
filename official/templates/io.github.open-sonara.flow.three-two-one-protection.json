@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.three-two-one-protection",
+  "name": "3-2-1 Protection",
+  "description": "Three copies of your music on two kinds of storage, one of them off-site: the library itself, an on-site destination and an off-site one. Every night at 02:30 (UTC), when both destinations are reachable, the policy you choose backs up to both; the workflow waits, checks the checksums of the new recovery point, and tells the administrators (critical) when the policy's recovery objectives still aren't met. A destination that isn't reachable is reported and the backup waits for the next night. You choose both destinations and the policy when you use it.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/three-two-one-protection.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-three-two-one-protection/releases/1.0.0/template.json",
+      "manifest_sha256": "5ab744206ebf5cb4f88176f73d7a47d190a8fd14fb2bf7c8e9457eca4d611af6",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.12.0",
+      "manifest_signature": "Npa73oEXONH3YOBuTNCHE9SbVaTgpHOqv+jPYV+uucCwHyAHS6AbNo+w38QDmXgetJQBkPEeNRWsWCG7+dDiDQ=="
+    }
+  ],
+  "categories": [
+    "vault",
+    "backup",
+    "cloud",
+    "nas"
+  ],
+  "requires": {
+    "permissions": [
+      "vault.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "uKPxkilWcgbknYhT19AhF23+jQ8zSQ/ul7eXrJVHuz85Y7TylkfAxlU0CS2L+57RCtDCMuhVtu/viLyKQIN7Cw=="
+}

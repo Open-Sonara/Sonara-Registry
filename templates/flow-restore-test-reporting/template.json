@@ -1,0 +1,223 @@
+{
+  "id": "io.github.open-sonara.flow.restore-test-reporting",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Restore Test Reporting",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Every Monday at 05:00 (UTC): when the policy you choose is due for a restore test, its newest verified recovery point is restored into a temporary database and checked (metadata scope), then the administrators get the week's restore test report, which counts every test of the week, passed and failed. When nothing is due, the report alone. A policy without a verified point is reported instead of tested.",
+  "minimum_sonara_version": "1.12.0",
+  "tags": [
+    "vault",
+    "restore",
+    "testing",
+    "reports"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Restore Test Reporting",
+    "description": "Every Monday at 05:00 (UTC): when the policy you choose is due for a restore test, its newest verified recovery point is restored into a temporary database and checked (metadata scope), then the administrators get the week's restore test report, which counts every test of the week, passed and failed. When nothing is due, the report alone. A policy without a verified point is reported instead of tested.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.12.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "weekly",
+          "type": "trigger.schedule",
+          "label": "Every Monday",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "weekly",
+            "days": [
+              "mon"
+            ],
+            "time": "05:00",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "overdue",
+          "type": "condition.vault.restore_test_overdue",
+          "label": "Restore test overdue?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "policy_id": null
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "latest",
+          "type": "condition.vault.verified_backup",
+          "label": "Verified point?",
+          "position": {
+            "x": 600,
+            "y": -60
+          },
+          "config": {
+            "policy_id": null,
+            "category": "",
+            "max_age": null
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "test",
+          "type": "action.vault.restore_test",
+          "label": "Test a restore",
+          "position": {
+            "x": 900,
+            "y": -120
+          },
+          "config": {
+            "point_id": "{{nodes.latest.point_id}}",
+            "test_scope": "metadata",
+            "wait": true,
+            "wait_timeout": 21600
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tested_report",
+          "type": "action.vault.report",
+          "label": "Weekly report",
+          "position": {
+            "x": 1200,
+            "y": -120
+          },
+          "config": {
+            "kind": "restore_test",
+            "period": 604800,
+            "notify": true
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "nothing",
+          "type": "action.vault.notify",
+          "label": "Nothing to test",
+          "position": {
+            "x": 900,
+            "y": 20
+          },
+          "config": {
+            "title": "A restore test is overdue, with nothing to test",
+            "message": "The policy has no verified recovery point yet, so its restore test can't run.",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "report",
+          "type": "action.vault.report",
+          "label": "Weekly report",
+          "position": {
+            "x": 600,
+            "y": 120
+          },
+          "config": {
+            "kind": "restore_test",
+            "period": 604800,
+            "notify": true
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "weekly",
+          "source_port": "out",
+          "target": "overdue",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "overdue",
+          "source_port": "true",
+          "target": "latest",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "overdue",
+          "source_port": "false",
+          "target": "report",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "latest",
+          "source_port": "true",
+          "target": "test",
+          "target_port": "in"
+        },
+        {
+          "id": "e5",
+          "source": "latest",
+          "source_port": "false",
+          "target": "nothing",
+          "target_port": "in"
+        },
+        {
+          "id": "e6",
+          "source": "test",
+          "source_port": "out",
+          "target": "tested_report",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Choose the same policy on “Restore test overdue?” and “Verified point?”. The test restores the database into a temporary database, checks it and removes it; the library isn't touched.",
+          "position": {
+            "x": 0,
+            "y": -150
+          },
+          "size": {
+            "w": 460,
+            "h": 100
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "vault.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "overdue",
+        "field": "policy_id"
+      },
+      {
+        "node_id": "latest",
+        "field": "policy_id"
+      }
+    ]
+  }
+}

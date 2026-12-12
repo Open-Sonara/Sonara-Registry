@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.safe-quality-upgrade",
+  "name": "Safe Quality Upgrade",
+  "description": "When a quality upgrade waits for someone's approval, the workflow checks that the recording's current file has a backup off this server (another machine or a cloud provider). When it hasn't, an incremental backup of the policy you choose is made first. Then the library managers, who approve upgrades, are told it can be approved safely. The workflow never approves or replaces anything; Vault also keeps the replaced file when the upgrade goes ahead.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/safe-quality-upgrade.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-safe-quality-upgrade/releases/1.0.0/template.json",
+      "manifest_sha256": "ea752ff30fbaa5fbab64d0f12c4715a15fd53d79a325942225fb76a18523340a",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.12.0",
+      "manifest_signature": "XdMxerbIdIPbH5W/qyIOQfQH148u5KRfWlWcsLyeYPwbRhYG6X+AoJsLpRTXagUlVnCTLSIBjfDOkFYUzmvxAw=="
+    }
+  ],
+  "categories": [
+    "vault",
+    "quality",
+    "backup"
+  ],
+  "requires": {
+    "permissions": [
+      "vault.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "cWcM9l3MBgvRz9KBHmKWv+0APrK9EsSt1F6lmSjezjZcO+XgbxURL0EpBo8FdcufvwIm3rTuCKlxHFmfGzNdBw=="
+}

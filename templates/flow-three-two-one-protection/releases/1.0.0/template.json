@@ -1,0 +1,268 @@
+{
+  "id": "io.github.open-sonara.flow.three-two-one-protection",
+  "type": "template",
+  "kind": "workflow",
+  "name": "3-2-1 Protection",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Three copies of your music on two kinds of storage, one of them off-site: the library itself, an on-site destination and an off-site one. Every night at 02:30 (UTC), when both destinations are reachable, the policy you choose backs up to both; the workflow waits, checks the checksums of the new recovery point, and tells the administrators (critical) when the policy's recovery objectives still aren't met. A destination that isn't reachable is reported and the backup waits for the next night. You choose both destinations and the policy when you use it.",
+  "minimum_sonara_version": "1.12.0",
+  "tags": [
+    "vault",
+    "backup",
+    "cloud",
+    "nas"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "3-2-1 Protection",
+    "description": "Three copies of your music on two kinds of storage, one of them off-site: the library itself, an on-site destination and an off-site one. Every night at 02:30 (UTC), when both destinations are reachable, the policy you choose backs up to both; the workflow waits, checks the checksums of the new recovery point, and tells the administrators (critical) when the policy's recovery objectives still aren't met. A destination that isn't reachable is reported and the backup waits for the next night. You choose both destinations and the policy when you use it.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.12.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "nightly",
+          "type": "trigger.schedule",
+          "label": "Every night",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "daily",
+            "time": "02:30",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "local",
+          "type": "condition.vault.destination_available",
+          "label": "On-site copy reachable?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "destination_id": null
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "offsite",
+          "type": "condition.vault.destination_available",
+          "label": "Off-site copy reachable?",
+          "position": {
+            "x": 600,
+            "y": -60
+          },
+          "config": {
+            "destination_id": null
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "backup",
+          "type": "action.vault.create_backup",
+          "label": "Back up to both",
+          "position": {
+            "x": 900,
+            "y": -120
+          },
+          "config": {
+            "policy_id": null,
+            "kind": "",
+            "note": "3-2-1 protection",
+            "wait": true,
+            "wait_timeout": 43200
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "verify",
+          "type": "action.vault.verify",
+          "label": "Check the checksums",
+          "position": {
+            "x": 1200,
+            "y": -120
+          },
+          "config": {
+            "point_id": "{{nodes.backup.point_id}}",
+            "level": "checksum",
+            "wait": true,
+            "wait_timeout": 43200
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "objective",
+          "type": "condition.vault.objective_met",
+          "label": "Objectives met?",
+          "position": {
+            "x": 1500,
+            "y": -120
+          },
+          "config": {
+            "policy_id": "{{nodes.backup.policy_id}}"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "missed",
+          "type": "action.vault.notify",
+          "label": "3-2-1 at risk",
+          "position": {
+            "x": 1800,
+            "y": -60
+          },
+          "config": {
+            "title": "3-2-1 protection is at risk",
+            "message": "The policy's recovery objectives aren't met ({{nodes.objective.status}}): {{nodes.objective.reasons}}",
+            "severity": "critical"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "offsite_down",
+          "type": "action.vault.notify",
+          "label": "Off-site unavailable",
+          "position": {
+            "x": 900,
+            "y": 20
+          },
+          "config": {
+            "title": "The off-site backup copy is unavailable",
+            "message": "Tonight's 3-2-1 backup didn't start: the off-site destination isn't reachable (health: {{nodes.offsite.health}}).",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "local_down",
+          "type": "action.vault.notify",
+          "label": "On-site unavailable",
+          "position": {
+            "x": 600,
+            "y": 120
+          },
+          "config": {
+            "title": "The on-site backup copy is unavailable",
+            "message": "Tonight's 3-2-1 backup didn't start: the on-site destination isn't reachable (health: {{nodes.local.health}}).",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "nightly",
+          "source_port": "out",
+          "target": "local",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "local",
+          "source_port": "true",
+          "target": "offsite",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "local",
+          "source_port": "false",
+          "target": "local_down",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "offsite",
+          "source_port": "true",
+          "target": "backup",
+          "target_port": "in"
+        },
+        {
+          "id": "e5",
+          "source": "offsite",
+          "source_port": "false",
+          "target": "offsite_down",
+          "target_port": "in"
+        },
+        {
+          "id": "e6",
+          "source": "backup",
+          "source_port": "out",
+          "target": "verify",
+          "target_port": "in"
+        },
+        {
+          "id": "e7",
+          "source": "verify",
+          "source_port": "out",
+          "target": "objective",
+          "target_port": "in"
+        },
+        {
+          "id": "e8",
+          "source": "objective",
+          "source_port": "false",
+          "target": "missed",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Three copies on two kinds of storage, one of them off-site: your library, an on-site destination (a NAS or another disk) and an off-site one (another machine or a cloud provider). Choose both destinations and a policy that backs up to both.",
+          "position": {
+            "x": 0,
+            "y": -170
+          },
+          "size": {
+            "w": 520,
+            "h": 110
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "vault.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "local",
+        "field": "destination_id"
+      },
+      {
+        "node_id": "offsite",
+        "field": "destination_id"
+      },
+      {
+        "node_id": "backup",
+        "field": "policy_id"
+      }
+    ]
+  }
+}

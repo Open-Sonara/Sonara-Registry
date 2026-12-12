@@ -1,0 +1,179 @@
+{
+  "id": "io.github.open-sonara.flow.backup-failure-notifications",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Backup Failure Notifications",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Sends a message through a webhook you choose (for example to a chat or a monitoring service) when a backup fails for good (not while it will retry), when a policy's backup is overdue, and when a recovery point fails verification. The webhook is chosen when you use it; its address and secret stay in Sonara and never in the template. Messages carry the policy's name and the error, never paths, keys or addresses of destinations.",
+  "minimum_sonara_version": "1.12.0",
+  "tags": [
+    "vault",
+    "notifications",
+    "backup"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Backup Failure Notifications",
+    "description": "Sends a message through a webhook you choose (for example to a chat or a monitoring service) when a backup fails for good (not while it will retry), when a policy's backup is overdue, and when a recovery point fails verification. The webhook is chosen when you use it; its address and secret stay in Sonara and never in the template. Messages carry the policy's name and the error, never paths, keys or addresses of destinations.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.12.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "failed",
+          "type": "trigger.vault.backup_failed",
+          "label": "Backup failed",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "filter": {
+              "field": "expr:trigger.will_retry",
+              "op": "eq",
+              "value": false
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell_failed",
+          "type": "action.notify.webhook",
+          "label": "Send it out",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "webhook_id": null,
+            "title": "Backup failed: {{trigger.policy_name}}",
+            "body": "The {{trigger.kind}} backup failed after {{trigger.attempts}} attempts and won't retry: {{trigger.error}}"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "overdue",
+          "type": "trigger.vault.backup_overdue",
+          "label": "Backup overdue",
+          "position": {
+            "x": 0,
+            "y": 160
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell_overdue",
+          "type": "action.notify.webhook",
+          "label": "Send it out",
+          "position": {
+            "x": 300,
+            "y": 160
+          },
+          "config": {
+            "webhook_id": null,
+            "title": "Backup overdue: {{trigger.policy_name}}",
+            "body": "No successful backup for {{trigger.overdue_minutes}} minutes past its interval (last one: {{trigger.last_success_at}})."
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "unverified",
+          "type": "trigger.vault.verification_failed",
+          "label": "Verification failed",
+          "position": {
+            "x": 0,
+            "y": 320
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell_unverified",
+          "type": "action.notify.webhook",
+          "label": "Send it out",
+          "position": {
+            "x": 300,
+            "y": 320
+          },
+          "config": {
+            "webhook_id": null,
+            "title": "Backup verification failed: {{trigger.policy_name}}",
+            "body": "{{trigger.failed}} of {{trigger.checked}} objects failed the {{trigger.level}} check: {{trigger.error}}"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "failed",
+          "source_port": "out",
+          "target": "tell_failed",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "overdue",
+          "source_port": "out",
+          "target": "tell_overdue",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "unverified",
+          "source_port": "out",
+          "target": "tell_unverified",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Choose a generic webhook from Settings → Notifications on each of the three steps (its address and secret stay in Sonara). Sonara's own notifications about these keep coming as before.",
+          "position": {
+            "x": 0,
+            "y": -130
+          },
+          "size": {
+            "w": 460,
+            "h": 90
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "tell_failed",
+        "field": "webhook_id"
+      },
+      {
+        "node_id": "tell_overdue",
+        "field": "webhook_id"
+      },
+      {
+        "node_id": "tell_unverified",
+        "field": "webhook_id"
+      }
+    ]
+  }
+}

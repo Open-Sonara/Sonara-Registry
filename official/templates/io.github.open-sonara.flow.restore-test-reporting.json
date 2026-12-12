@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.restore-test-reporting",
+  "name": "Restore Test Reporting",
+  "description": "Every Monday at 05:00 (UTC): when the policy you choose is due for a restore test, its newest verified recovery point is restored into a temporary database and checked (metadata scope), then the administrators get the week's restore test report, which counts every test of the week, passed and failed. When nothing is due, the report alone. A policy without a verified point is reported instead of tested.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/restore-test-reporting.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-restore-test-reporting/releases/1.0.0/template.json",
+      "manifest_sha256": "36588146f7e7ead028eb5b5c0c2ebd135e4c7649a17a5f3d8398b5d2687fb60c",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.12.0",
+      "manifest_signature": "Z//aTSAdfdPJ21d5EPRcJiQdAxpIPP+s2t1bBK6OZkZDAmobC5njgGRiccBSj1YnsvQW+BCPNWTeFRCFhodpAg=="
+    }
+  ],
+  "categories": [
+    "vault",
+    "restore",
+    "testing",
+    "reports"
+  ],
+  "requires": {
+    "permissions": [
+      "vault.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "tscidVdmssEqItQbDBhUQ96VQUt2D13P52YPdK00dlMNuP4o+dtmAaXUskcejy2o4ndhF/KtSgoHqhCdzGIkAQ=="
+}

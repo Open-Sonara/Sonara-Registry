@@ -1,0 +1,192 @@
+{
+  "id": "io.github.open-sonara.flow.recycle-bin-retention",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Recycle Bin Retention",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Recovery points made before deletions and other protected operations hold what the recycle bin and operation rollback restore from. When retention is about to remove one, it's kept 30 days longer (once per point), so deleted items stay restorable as long as the recycle bin keeps them (30 days unless you changed it in Vault → Settings). Every Monday the administrators see which recovery points retention will remove next. The workflow never deletes anything; the recycle bin's own period stays as set.",
+  "minimum_sonara_version": "1.12.0",
+  "tags": [
+    "vault",
+    "recycle-bin",
+    "retention"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Recycle Bin Retention",
+    "description": "Recovery points made before deletions and other protected operations hold what the recycle bin and operation rollback restore from. When retention is about to remove one, it's kept 30 days longer (once per point), so deleted items stay restorable as long as the recycle bin keeps them (30 days unless you changed it in Vault → Settings). Every Monday the administrators see which recovery points retention will remove next. The workflow never deletes anything; the recycle bin's own period stays as set.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.12.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "expiring",
+          "type": "trigger.vault.recovery_point_expiring",
+          "label": "Operation point expiring",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "filter": {
+              "all": [
+                {
+                  "field": "expr:trigger.kind",
+                  "op": "eq",
+                  "value": "operation"
+                },
+                {
+                  "field": "expr:trigger.pinned",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "protected",
+          "type": "condition.vault.point_protected",
+          "label": "Already kept?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "point_id": "{{trigger.point_id}}"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "once",
+          "type": "logic.if",
+          "label": "Never extended?",
+          "position": {
+            "x": 600,
+            "y": 60
+          },
+          "config": {
+            "condition": {
+              "field": "expr:nodes.protected.protected_until",
+              "op": "empty"
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "keep",
+          "type": "action.vault.pin",
+          "label": "Keep it 30 more days",
+          "position": {
+            "x": 900,
+            "y": 60
+          },
+          "config": {
+            "point_id": "{{trigger.point_id}}",
+            "keep_for": 2592000
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "weekly",
+          "type": "trigger.schedule",
+          "label": "Every Monday",
+          "position": {
+            "x": 0,
+            "y": 220
+          },
+          "config": {
+            "mode": "weekly",
+            "days": [
+              "mon"
+            ],
+            "time": "09:00",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "review",
+          "type": "action.vault.review_expired",
+          "label": "What retention removes",
+          "position": {
+            "x": 300,
+            "y": 220
+          },
+          "config": {
+            "policy_id": null,
+            "notify": true
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "expiring",
+          "source_port": "out",
+          "target": "protected",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "protected",
+          "source_port": "false",
+          "target": "once",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "once",
+          "source_port": "true",
+          "target": "keep",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "weekly",
+          "source_port": "out",
+          "target": "review",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "The recycle bin keeps deleted items for the days set in Vault → Settings. Set “Keep it” to at least that many days. A point is extended once; after that, retention removes it as usual.",
+          "position": {
+            "x": 0,
+            "y": -130
+          },
+          "size": {
+            "w": 460,
+            "h": 90
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "vault.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

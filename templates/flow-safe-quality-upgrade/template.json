@@ -1,0 +1,168 @@
+{
+  "id": "io.github.open-sonara.flow.safe-quality-upgrade",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Safe Quality Upgrade",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When a quality upgrade waits for someone's approval, the workflow checks that the recording's current file has a backup off this server (another machine or a cloud provider). When it hasn't, an incremental backup of the policy you choose is made first. Then the library managers, who approve upgrades, are told it can be approved safely. The workflow never approves or replaces anything; Vault also keeps the replaced file when the upgrade goes ahead.",
+  "minimum_sonara_version": "1.12.0",
+  "tags": [
+    "vault",
+    "quality",
+    "backup"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Safe Quality Upgrade",
+    "description": "When a quality upgrade waits for someone's approval, the workflow checks that the recording's current file has a backup off this server (another machine or a cloud provider). When it hasn't, an incremental backup of the policy you choose is made first. Then the library managers, who approve upgrades, are told it can be approved safely. The workflow never approves or replaces anything; Vault also keeps the replaced file when the upgrade goes ahead.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.12.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "waiting",
+          "type": "trigger.quality.approval_required",
+          "label": "Upgrade waits for approval",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "covered",
+          "type": "condition.vault.independent_backup",
+          "label": "Backed up elsewhere?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "track_id": "{{trigger.track_id}}"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "backup",
+          "type": "action.vault.create_backup",
+          "label": "Back up first",
+          "position": {
+            "x": 600,
+            "y": 80
+          },
+          "config": {
+            "policy_id": null,
+            "kind": "incremental",
+            "note": "Before a quality upgrade",
+            "wait": true,
+            "wait_timeout": 21600
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "ready",
+          "type": "action.notify.admin_alert",
+          "label": "Safe to approve",
+          "position": {
+            "x": 600,
+            "y": -60
+          },
+          "config": {
+            "title": "A quality upgrade can be approved safely",
+            "body": "The recording's current file has a backup on another machine or a cloud provider. Review the upgrade in Quality → Approvals.",
+            "severity": "info",
+            "permission": "library.manage"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "backed_up",
+          "type": "action.notify.admin_alert",
+          "label": "Backed up, safe to approve",
+          "position": {
+            "x": 900,
+            "y": 80
+          },
+          "config": {
+            "title": "A quality upgrade can be approved safely",
+            "body": "The recording's current file had no independent backup, so a backup was made first. Review the upgrade in Quality → Approvals.",
+            "severity": "info",
+            "permission": "library.manage"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "waiting",
+          "source_port": "out",
+          "target": "covered",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "covered",
+          "source_port": "true",
+          "target": "ready",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "covered",
+          "source_port": "false",
+          "target": "backup",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "backup",
+          "source_port": "out",
+          "target": "backed_up",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Choose a policy that backs up audio to a destination off this server. Vault also keeps the replaced file itself when an upgrade replaces it (Vault → Protection, “Quality replacement”).",
+          "position": {
+            "x": 0,
+            "y": -150
+          },
+          "size": {
+            "w": 460,
+            "h": 100
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "vault.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "backup",
+        "field": "policy_id"
+      }
+    ]
+  }
+}

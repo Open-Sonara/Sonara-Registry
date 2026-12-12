@@ -1,0 +1,189 @@
+{
+  "id": "io.github.open-sonara.flow.daily-database-protection",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Daily Database Protection",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Every night at 02:00 (UTC) the backup policy you choose backs up Sonara's database, waits for the backup and checks that the database in it can be restored (verification level database). At 06:00 the workflow checks that a verified recovery point holding the database is less than a day old, and tells the administrators (critical) when there isn't one. It never deletes anything; retention follows the policy.",
+  "minimum_sonara_version": "1.12.0",
+  "tags": [
+    "vault",
+    "backup",
+    "database"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Daily Database Protection",
+    "description": "Every night at 02:00 (UTC) the backup policy you choose backs up Sonara's database, waits for the backup and checks that the database in it can be restored (verification level database). At 06:00 the workflow checks that a verified recovery point holding the database is less than a day old, and tells the administrators (critical) when there isn't one. It never deletes anything; retention follows the policy.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.12.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "nightly",
+          "type": "trigger.schedule",
+          "label": "Every night",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "daily",
+            "time": "02:00",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "backup",
+          "type": "action.vault.create_backup",
+          "label": "Back up the database",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "policy_id": null,
+            "kind": "",
+            "note": "Daily database protection",
+            "wait": true,
+            "wait_timeout": 7200
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "verify",
+          "type": "action.vault.verify",
+          "label": "Check it restores",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "point_id": "{{nodes.backup.point_id}}",
+            "level": "database",
+            "wait": true,
+            "wait_timeout": 7200
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "morning",
+          "type": "trigger.schedule",
+          "label": "Every morning",
+          "position": {
+            "x": 0,
+            "y": 200
+          },
+          "config": {
+            "mode": "daily",
+            "time": "06:00",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "fresh",
+          "type": "condition.vault.verified_backup",
+          "label": "Verified today?",
+          "position": {
+            "x": 300,
+            "y": 200
+          },
+          "config": {
+            "policy_id": null,
+            "category": "database",
+            "max_age": 86400
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "alert",
+          "type": "action.vault.notify",
+          "label": "Tell the administrators",
+          "position": {
+            "x": 600,
+            "y": 260
+          },
+          "config": {
+            "title": "No verified database backup today",
+            "message": "The newest verified recovery point that holds the database is older than a day. Look at the nightly backup and its verification in Vault → Jobs.",
+            "severity": "critical"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "nightly",
+          "source_port": "out",
+          "target": "backup",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "backup",
+          "source_port": "out",
+          "target": "verify",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "morning",
+          "source_port": "out",
+          "target": "fresh",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "fresh",
+          "source_port": "false",
+          "target": "alert",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Choose a backup policy that holds the database (with its configuration and secret key) when you use this template. Turn off the policy's own schedule if it has one, so it isn't backed up twice a night.",
+          "position": {
+            "x": 0,
+            "y": -130
+          },
+          "size": {
+            "w": 460,
+            "h": 90
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "vault.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "backup",
+        "field": "policy_id"
+      }
+    ]
+  }
+}

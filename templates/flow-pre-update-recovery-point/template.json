@@ -1,0 +1,170 @@
+{
+  "id": "io.github.open-sonara.flow.pre-update-recovery-point",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Pre-update Recovery Point",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Run it before you update Sonara: a full recovery point of the policy you choose (the database, the configuration and the secret key), checked that its database restores, kept for 30 days whatever the policy's retention says, and a notice when it's ready. If the backup or its check fails, the run fails and nothing tells you it's ready.",
+  "minimum_sonara_version": "1.12.0",
+  "tags": [
+    "vault",
+    "backup",
+    "updates"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Pre-update Recovery Point",
+    "description": "Run it before you update Sonara: a full recovery point of the policy you choose (the database, the configuration and the secret key), checked that its database restores, kept for 30 days whatever the policy's retention says, and a notice when it's ready. If the backup or its check fails, the run fails and nothing tells you it's ready.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.12.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.manual",
+          "label": "Before updating",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "entity": "none"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "backup",
+          "type": "action.vault.create_backup",
+          "label": "Recovery point",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "policy_id": null,
+            "kind": "full",
+            "note": "Before updating Sonara",
+            "wait": true,
+            "wait_timeout": 14400
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "verify",
+          "type": "action.vault.verify",
+          "label": "Check it restores",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "point_id": "{{nodes.backup.point_id}}",
+            "level": "database",
+            "wait": true,
+            "wait_timeout": 7200
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "keep",
+          "type": "action.vault.pin",
+          "label": "Keep it 30 days",
+          "position": {
+            "x": 900,
+            "y": 0
+          },
+          "config": {
+            "point_id": "{{nodes.backup.point_id}}",
+            "keep_for": 2592000
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "ready",
+          "type": "action.vault.notify",
+          "label": "Ready to update",
+          "position": {
+            "x": 1200,
+            "y": 0
+          },
+          "config": {
+            "title": "Ready to update Sonara",
+            "message": "A verified recovery point of the database and configuration was made and is kept for 30 days. You can update Sonara now.",
+            "severity": "info"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "start",
+          "source_port": "out",
+          "target": "backup",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "backup",
+          "source_port": "out",
+          "target": "verify",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "verify",
+          "source_port": "out",
+          "target": "keep",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "keep",
+          "source_port": "out",
+          "target": "ready",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Run it (Test run or Run now) before you update Sonara. Choose a policy that holds the database, the configuration and the secret key.",
+          "position": {
+            "x": 0,
+            "y": -130
+          },
+          "size": {
+            "w": 460,
+            "h": 90
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "vault.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "backup",
+        "field": "policy_id"
+      }
+    ]
+  }
+}

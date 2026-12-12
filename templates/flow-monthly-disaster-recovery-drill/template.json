@@ -1,0 +1,172 @@
+{
+  "id": "io.github.open-sonara.flow.monthly-disaster-recovery-drill",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Monthly Disaster Recovery Drill",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "On the first of every month at 04:00 (UTC) the newest verified recovery point of the policy you choose is restored as a test: its database into a temporary database and a sample of its media into a temporary folder, then checked and removed. The administrators get the month's restore test report; when there's no verified point from the last 30 days to drill, a critical notice instead. Nothing in the library is restored or changed.",
+  "minimum_sonara_version": "1.12.0",
+  "tags": [
+    "vault",
+    "restore",
+    "testing"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Monthly Disaster Recovery Drill",
+    "description": "On the first of every month at 04:00 (UTC) the newest verified recovery point of the policy you choose is restored as a test: its database into a temporary database and a sample of its media into a temporary folder, then checked and removed. The administrators get the month's restore test report; when there's no verified point from the last 30 days to drill, a critical notice instead. Nothing in the library is restored or changed.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.12.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "monthly",
+          "type": "trigger.schedule",
+          "label": "First of the month",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "monthly",
+            "day_of_month": 1,
+            "time": "04:00",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "latest",
+          "type": "condition.vault.verified_backup",
+          "label": "Verified point this month?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "policy_id": null,
+            "category": "database",
+            "max_age": 2592000
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "drill",
+          "type": "action.vault.restore_test",
+          "label": "Restore it to a test",
+          "position": {
+            "x": 600,
+            "y": -60
+          },
+          "config": {
+            "point_id": "{{nodes.latest.point_id}}",
+            "test_scope": "sample_media",
+            "wait": true,
+            "wait_timeout": 43200
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "report",
+          "type": "action.vault.report",
+          "label": "Drill report",
+          "position": {
+            "x": 900,
+            "y": -60
+          },
+          "config": {
+            "kind": "restore_test",
+            "period": 2678400,
+            "notify": true
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "none",
+          "type": "action.vault.notify",
+          "label": "No point to drill",
+          "position": {
+            "x": 600,
+            "y": 100
+          },
+          "config": {
+            "title": "This month's recovery drill couldn't run",
+            "message": "There is no verified recovery point of the policy from the last 30 days to restore.",
+            "severity": "critical"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "monthly",
+          "source_port": "out",
+          "target": "latest",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "latest",
+          "source_port": "true",
+          "target": "drill",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "latest",
+          "source_port": "false",
+          "target": "none",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "drill",
+          "source_port": "out",
+          "target": "report",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Choose the policy to drill. The test restores its newest verified point into a temporary database and a sample of its media into a temporary folder, runs the checks and removes both; the library isn't touched.",
+          "position": {
+            "x": 0,
+            "y": -150
+          },
+          "size": {
+            "w": 460,
+            "h": 100
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "vault.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "latest",
+        "field": "policy_id"
+      }
+    ]
+  }
+}

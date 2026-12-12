@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.encrypted-offsite-backup",
+  "name": "Encrypted Off-site Backup",
+  "description": "Every night at 01:00 (UTC), when the off-site destination is reachable and its storage, transfer and cost limits allow it, the encrypted policy you choose backs up to it; the workflow waits and checks that the new recovery point decrypts with your key. Otherwise the administrators are told why it waits. Destinations, credentials and keys are never part of the template: you choose the destination and the policy (with encryption on) when you use it.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/encrypted-offsite-backup.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-encrypted-offsite-backup/releases/1.0.0/template.json",
+      "manifest_sha256": "b62a61ce211ffdd89ec5dced20a53ef8881446309bb8b50867834a7b93180448",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.12.0",
+      "manifest_signature": "1A9bEL4bSxzg09p7hICBuP/1HBppswoBydqWeFzq3kf61N2YFk2j6n2v9BlZB1seOUSYjU/Fsyq2kOt91hRpAQ=="
+    }
+  ],
+  "categories": [
+    "vault",
+    "backup",
+    "encryption",
+    "cloud"
+  ],
+  "requires": {
+    "permissions": [
+      "vault.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "eRon9eE54tcoE4BlH7/Pm4idBPPWMOwiPzvME2Qm0ezN1rCldQK6HBfemqXi4BurmegFDkp/MPejLJcGJ3BrCg=="
+}

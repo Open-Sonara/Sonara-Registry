@@ -1,0 +1,257 @@
+{
+  "id": "io.github.open-sonara.flow.bulk-deletion-protection",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Bulk Deletion Protection",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Every morning at 07:00 (UTC) the workflow checks that purging tracks, deleting audio files and removing a library folder still require a recovery point (Vault → Protection), and that the destination protecting them is reachable. The administrators are told what isn't so: a deletion that requires a recovery point is blocked, deleting nothing, while its protection can't be made. The protection itself happens inside Sonara for every way of deleting (the website, apps, workflows); this template only watches it.",
+  "minimum_sonara_version": "1.12.0",
+  "tags": [
+    "vault",
+    "protection",
+    "library"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Bulk Deletion Protection",
+    "description": "Every morning at 07:00 (UTC) the workflow checks that purging tracks, deleting audio files and removing a library folder still require a recovery point (Vault → Protection), and that the destination protecting them is reachable. The administrators are told what isn't so: a deletion that requires a recovery point is blocked, deleting nothing, while its protection can't be made. The protection itself happens inside Sonara for every way of deleting (the website, apps, workflows); this template only watches it.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.12.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "daily",
+          "type": "trigger.schedule",
+          "label": "Every morning",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "daily",
+            "time": "07:00",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "purge",
+          "type": "condition.vault.operation_requires_point",
+          "label": "Purging tracks protected?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "operation": "tracks.purge",
+            "best_effort": false
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "files",
+          "type": "condition.vault.operation_requires_point",
+          "label": "Deleting files protected?",
+          "position": {
+            "x": 600,
+            "y": -60
+          },
+          "config": {
+            "operation": "audio_file.purge",
+            "best_effort": false
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "roots",
+          "type": "condition.vault.operation_requires_point",
+          "label": "Removing libraries protected?",
+          "position": {
+            "x": 900,
+            "y": -120
+          },
+          "config": {
+            "operation": "library_root.remove",
+            "best_effort": false
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "destination",
+          "type": "condition.vault.destination_available",
+          "label": "Protection destination reachable?",
+          "position": {
+            "x": 1200,
+            "y": -180
+          },
+          "config": {
+            "destination_id": null
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "purge_off",
+          "type": "action.vault.notify",
+          "label": "Purges unprotected",
+          "position": {
+            "x": 600,
+            "y": 120
+          },
+          "config": {
+            "title": "Purging tracks doesn't require a recovery point",
+            "message": "Turn it back to “required” in Vault → Protection (now: {{nodes.purge.requirement}}, from {{nodes.purge.source}}).",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "files_off",
+          "type": "action.vault.notify",
+          "label": "File deletion unprotected",
+          "position": {
+            "x": 900,
+            "y": 60
+          },
+          "config": {
+            "title": "Deleting audio files doesn't require a recovery point",
+            "message": "Turn it back to “required” in Vault → Protection (now: {{nodes.files.requirement}}, from {{nodes.files.source}}).",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "roots_off",
+          "type": "action.vault.notify",
+          "label": "Library removal unprotected",
+          "position": {
+            "x": 1200,
+            "y": 0
+          },
+          "config": {
+            "title": "Removing a library folder doesn't require a recovery point",
+            "message": "Turn it back to “required” in Vault → Protection (now: {{nodes.roots.requirement}}, from {{nodes.roots.source}}).",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "blocked",
+          "type": "action.vault.notify",
+          "label": "Deletions will be blocked",
+          "position": {
+            "x": 1500,
+            "y": -120
+          },
+          "config": {
+            "title": "Deletions are blocked until the backup destination is back",
+            "message": "The destination that protects deletions isn't reachable (health: {{nodes.destination.health}}), so deleting tracks, files or library folders waits; nothing is deleted unprotected.",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "daily",
+          "source_port": "out",
+          "target": "purge",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "purge",
+          "source_port": "true",
+          "target": "files",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "purge",
+          "source_port": "false",
+          "target": "purge_off",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "files",
+          "source_port": "true",
+          "target": "roots",
+          "target_port": "in"
+        },
+        {
+          "id": "e5",
+          "source": "files",
+          "source_port": "false",
+          "target": "files_off",
+          "target_port": "in"
+        },
+        {
+          "id": "e6",
+          "source": "roots",
+          "source_port": "true",
+          "target": "destination",
+          "target_port": "in"
+        },
+        {
+          "id": "e7",
+          "source": "roots",
+          "source_port": "false",
+          "target": "roots_off",
+          "target_port": "in"
+        },
+        {
+          "id": "e8",
+          "source": "destination",
+          "source_port": "false",
+          "target": "blocked",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Choose the destination Vault uses for protected operations (Vault → Protection). Deletions themselves are protected by Vault, not by this workflow: it checks every morning that they still are.",
+          "position": {
+            "x": 0,
+            "y": -150
+          },
+          "size": {
+            "w": 460,
+            "h": 100
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "vault.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "destination",
+        "field": "destination_id"
+      }
+    ]
+  }
+}

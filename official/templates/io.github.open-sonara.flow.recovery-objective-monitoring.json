@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.recovery-objective-monitoring",
+  "name": "Recovery Objective Monitoring",
+  "description": "When a policy misses its recovery point objective (its newest usable point is too old), a backup of that policy starts at once and the administrators are told (critical); when it misses its recovery time objective (restoring would take too long), they're told what brings it down. Every morning at 08:00 (UTC) the policy you choose is checked, with an early warning when its objectives are at risk.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/recovery-objective-monitoring.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-recovery-objective-monitoring/releases/1.0.0/template.json",
+      "manifest_sha256": "de921360967244b4765d3eaf2a5561efdc65b0dc113f795f51190e54529336d9",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.12.0",
+      "manifest_signature": "BIrHj5u6DH+Onsssfc1xW8diMtYdE6FnAXydOknnt404ISeMriT30nP3qzpXKKCVJwwFSDXRx9utQgwxJnEEBA=="
+    }
+  ],
+  "categories": [
+    "vault",
+    "objectives",
+    "backup"
+  ],
+  "requires": {
+    "permissions": [
+      "vault.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "BY1OJaABJMqtwFOBE0py3ynfGDizOPo8h0UP8v8wSe6Evy72HaEiEfyW0SpCN5jBZm3+9jOo3ucc9Hn3GwuMCQ=="
+}

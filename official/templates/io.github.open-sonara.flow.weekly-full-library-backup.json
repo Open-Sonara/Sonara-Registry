@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.weekly-full-library-backup",
+  "name": "Weekly Full Library Backup",
+  "description": "Every Sunday at 03:00 (UTC) a full backup of the policy you choose (audio, artwork, the database: what the policy holds), even when the policy usually backs up incrementally. The workflow waits for it, checks that every object of the new recovery point is stored with its size, and sends the administrators the week's backup summary. Content already stored on the destination is reused, so a full backup doesn't upload the same audio again.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/weekly-full-library-backup.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-weekly-full-library-backup/releases/1.0.0/template.json",
+      "manifest_sha256": "5b6ae58ea86f423c0e77e2dcb36d357926913b283f9daa4e14756401224ebb14",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.12.0",
+      "manifest_signature": "gQJsyxfNZPKL1sIoN4B/oBp1g9rT5ULrpJL/XMsPj3pq/ojSXJiLomWefSHfp+SNiJs5MJpEpuw2kMxSC44PAQ=="
+    }
+  ],
+  "categories": [
+    "vault",
+    "backup",
+    "library"
+  ],
+  "requires": {
+    "permissions": [
+      "vault.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "VobT5UPXUf6W9D3kPnZqYrQ58EF2GkmTl5VLHeoLzD1mKy3XkO36sJWg6iegFM+L8mnEBSuFuG0kHT/WDQnLAw=="
+}

@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.bulk-deletion-protection",
+  "name": "Bulk Deletion Protection",
+  "description": "Every morning at 07:00 (UTC) the workflow checks that purging tracks, deleting audio files and removing a library folder still require a recovery point (Vault → Protection), and that the destination protecting them is reachable. The administrators are told what isn't so: a deletion that requires a recovery point is blocked, deleting nothing, while its protection can't be made. The protection itself happens inside Sonara for every way of deleting (the website, apps, workflows); this template only watches it.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/bulk-deletion-protection.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-bulk-deletion-protection/releases/1.0.0/template.json",
+      "manifest_sha256": "52f3362a0bb730ca93b3d3d933175e9cd70c00d4da49d3a67ecaede182d56be9",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.12.0",
+      "manifest_signature": "u+p/CAF+Jg+xXnC9mi49KCH2TzOI7ud2wuPy5lMrfarcerUVclmczIhtWjHqiBnUlgW8aCTX98yS8WPSDHtMAw=="
+    }
+  ],
+  "categories": [
+    "vault",
+    "protection",
+    "library"
+  ],
+  "requires": {
+    "permissions": [
+      "vault.manage"
+    ],
+    "modules": []
+  },
+  "official_signature": "5OKJ7HLlmLPfLP+meDDNWE0uN47qBHBw0tixStic9P7UWM7EcCV1Dr4z1N5dsIfeTOv/mSRy++n2yRFIEIWhCA=="
+}
