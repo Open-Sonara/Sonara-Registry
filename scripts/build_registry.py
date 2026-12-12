@@ -45,7 +45,8 @@ TYPES = {"modules": "module", "themes": "theme", "templates": "template"}
 TEMPLATE_KINDS = {"layout", "smart_playlist", "widget", "organization", "inbox_rules", "workflow",
                   "collection_profile", "collection",  # collection kinds: Sonara Collections (Phase 35)
                   "quality_profile",  # Sonara Quality (Phase 36)
-                  "migration_plan"}  # Sonara Migration (Phase 38)
+                  "migration_plan",  # Sonara Migration (Phase 38)
+                  "backup_policy"}  # Sonara Vault (Phase 40)
 WORKFLOWS_REPO = "https://github.com/Open-Sonara/Sonara-Templates"
 WORKFLOW_LICENSE = "AGPL-3.0-or-later"
 # Sonara-Templates' templates.json lists: the kind they become, the folder prefix here, their folder and file suffix
@@ -56,7 +57,8 @@ OFFICIAL_LISTS = {
     "plans": ("migration_plan", "plan-", "plans", ".sonara-migration-plan.json"),  # Sonara Migration (Phase 38)
 }
 # what using each kind needs in Sonara (workflow templates list their own ``requires``)
-KIND_PERMISSIONS = {"collection_profile": ["collections.use"], "migration_plan": ["migration.use"]}
+KIND_PERMISSIONS = {"collection_profile": ["collections.use"], "migration_plan": ["migration.use"],
+                    "backup_policy": ["vault.manage"]}
 
 
 def canonical(entry: dict[str, Any]) -> bytes:

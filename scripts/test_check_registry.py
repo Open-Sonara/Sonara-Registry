@@ -381,6 +381,64 @@ def test_migration_plan_files_are_checked() -> None:
         assert any(problem in p for p in found), (problem, found)
 
 
+def backup_policy(**extra: object) -> dict:
+    """A portable backup policy as Sonara's Vault exports it (Essential Protection)."""
+    return {"format": "sonara.backup_policy", "version": 1, "name": "Essential Protection",
+            "description": "The database and settings every night.",
+            "policy": {"backup_type": "metadata", "categories": ["database", "configuration"],
+                       "schedule": {"mode": "daily", "time": "03:00", "jitter_s": 600, "catch_up": True},
+                       "full_every": {}, "encryption_required": False, "compression": "auto",
+                       "retention": {"daily": 7, "weekly": 4, "monthly": 6, "min_verified": 1},
+                       "verification": {"every_days": 7, "sample_percent": 100},
+                       "restore_test": {"every_days": 30, "scope": "metadata"}, "limits": {}, "priority": "essential",
+                       "failure": {"retries": 3, "notify_after": 1, "block_protected_operations": False},
+                       "notify": {"min_severity": "warning"}, "rpo_minutes": 2880, "rto_minutes": None,
+                       "protection_target": "none"},
+            "destinations": [{"offsite": True, "encrypted": True, "independent": True, "immutable": False,
+                              "label": "An encrypted off-site destination"}],
+            **extra}  # fmt: skip
+
+
+def test_backup_policy_files_are_checked() -> None:
+    """Sonara Vault (Phase 40): portable backup policies hold the policy's own rules and what its destinations should
+    be, never one server's destinations, libraries, keys or time zone, nor secrets, addresses, paths or ids."""
+    import build_registry
+    from check_registry import TEMPLATE_KINDS, check_backup_policy, check_template_manifest
+
+    assert check_backup_policy("b", backup_policy()) == []
+    assert "backup_policy" in TEMPLATE_KINDS and build_registry.KIND_PERMISSIONS["backup_policy"] == ["vault.manage"]
+    manifest = {"id": "io.example.policy.nightly", "kind": "backup_policy", "version": "1.0.0",
+                "content": backup_policy()}  # fmt: skip
+    assert check_template_manifest("t", manifest) == []  # the content's version is the format's
+
+    def inner(**changes: object) -> dict:
+        body = copy.deepcopy(backup_policy())
+        body["policy"].update(changes)
+        return body
+
+    cases = (
+        (backup_policy(format="sonara-flow"), 'b.format: "sonara.backup_policy"'),
+        (backup_policy(version=2), "b.version"),
+        (backup_policy(extra=1), "unknown keys extra"),
+        (backup_policy(name=""), "b.name"),
+        (inner(destination_ids=["0f8fad5b-d9cb-469f-a165-70867728950e"]), "destination_ids: one server's"),
+        (inner(library_root_ids=[]), "library_root_ids"),
+        (inner(key_id="vk_0123456789"), "key_id"),
+        (inner(schedule={"mode": "daily", "time": "03:00", "timezone": "Europe/Paris"}), "schedule.timezone"),
+        (inner(teleport=True), "unknown keys teleport"),
+        (inner(categories=[]), "policy.categories"),
+        (inner(limits={"note": "s3://bucket/prefix"}), "address"),
+        (inner(limits={"where": "/mnt/backups"}), "file path"),
+        (inner(failure={"api_key": "x"}), "never hold credentials"),
+        (backup_policy(destinations=[{"id": "0f8fad5b-d9cb-469f-a165-70867728950e"}]), "never a destination"),
+        (backup_policy(destinations=[{"offsite": "yes"}]), "true or false"),
+        (backup_policy(destinations=[{}] * 21), "up to 20"),
+    )
+    for body, problem in cases:
+        found = check_backup_policy("b", body)
+        assert any(problem in p for p in found), (problem, found)
+
+
 def test_migration_plans_are_copied_in_from_sonara_templates(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """The official plan presets listed under "plans" become migration_plan templates (using one needs
     migration.use), next to the workflows and profiles; a bad preset stops the build."""

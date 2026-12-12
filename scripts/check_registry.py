@@ -6,6 +6,7 @@
     python scripts/check_registry.py --workflow FILE  # check Sonara Flow workflow files (.sonara-flow.json)
     python scripts/check_registry.py --profile FILE   # check monitoring profile files (.sonara-collection-profile.json)
     python scripts/check_registry.py --plan FILE      # check migration plan presets (.sonara-migration-plan.json)
+    python scripts/check_registry.py --policy FILE    # check portable backup policies (Sonara Vault)
 
 Sonara skips entries that break these rules (and reports them), and refuses release manifests whose checksum,
 signature, id or version don't match. This script reports the same problems up front. Workflow templates
@@ -16,7 +17,9 @@ Monitoring profile templates (``kind: collection_profile`` whose ``content`` is 
 for their format and for ids of someone's server or secrets (:func:`check_profile`); Sonara checks the settings
 themselves when someone uses one. Migration plan templates (``kind: migration_plan``, Sonara Migration's plan presets)
 are checked with Sonara's own rules (:func:`check_migration_plan`): known categories, modes and policies, and never a
-credential, an address, a path, an account or an id of someone's server.
+credential, an address, a path, an account or an id of someone's server. Backup policy templates (``kind:
+backup_policy``, Sonara Vault's portable policies) are checked with Sonara's rules too (:func:`check_backup_policy`):
+the policy's own rules only, never a destination, a library, a key, a time zone or anything that could carry a secret.
 Standard library only, except for signature checks.
 """
 
@@ -42,7 +45,8 @@ TYPES = {"module", "theme", "template"}
 TEMPLATE_KINDS = {"layout", "smart_playlist", "widget", "organization", "inbox_rules", "workflow",
                   "collection_profile", "collection",  # collection kinds: Sonara Collections (Phase 35)
                   "quality_profile",  # Sonara Quality (Phase 36)
-                  "migration_plan"}  # Sonara Migration (Phase 38)
+                  "migration_plan",  # Sonara Migration (Phase 38)
+                  "backup_policy"}  # Sonara Vault (Phase 40)
 # Sonara Flow workflow files (format_version 1; the limits are Sonara's graph limits)
 WORKFLOW_KEYS = {"format", "format_version", "name", "description", "version", "author", "min_sonara", "scope",
                  "graph", "options", "requires", "needs_setup"}  # fmt: skip
@@ -399,6 +403,78 @@ def check_migration_plan(where: str, data: Any) -> list[str]:
     return problems
 
 
+# Sonara Vault portable backup policies (format "sonara.backup_policy", version 1; the template kind ``backup_policy``).
+# The same rules as Sonara's services/vault/policies_templates.py: keep the two in step.
+POLICY_FILE_KEYS = {"format", "version", "name", "description", "policy", "destinations"}
+POLICY_KEYS = {"backup_type", "categories", "schedule", "full_every", "encryption_required", "compression", "retention",
+               "verification", "restore_test", "limits", "priority", "failure", "notify", "rpo_minutes", "rto_minutes",
+               "protection_target"}  # fmt: skip
+# one server's things: chosen when someone imports the policy
+POLICY_SERVER_KEYS = ("destination_ids", "library_root_ids", "key_id", "enabled", "needs_review", "state")
+POLICY_REQUIREMENT_KEYS = {"offsite", "encrypted", "independent", "immutable", "label"}
+
+
+def check_backup_policy(where: str, data: Any) -> list[str]:
+    """A Sonara Vault portable backup policy: its format, the policy's own rules (Sonara validates their values when
+    someone imports it, switched off for review) and what its destinations should be, never one server's
+    destinations, libraries, keys or time zone, nor anything that could carry a secret, an address, a path or an id."""
+    if not isinstance(data, dict):
+        return [f"{where}: a backup policy file (a JSON object)"]
+    problems: list[str] = []
+    if data.get("format") != "sonara.backup_policy":
+        problems.append(f'{where}.format: "sonara.backup_policy"')
+    if data.get("version") != 1 or isinstance(data.get("version"), bool):
+        problems.append(f"{where}.version: 1 (the format version)")
+    unknown = sorted(set(data) - POLICY_FILE_KEYS)
+    if unknown:
+        problems.append(f"{where}: unknown keys {', '.join(unknown)}")
+    name = data.get("name")
+    if not isinstance(name, str) or not 0 < len(name.strip()) <= 100:
+        problems.append(f"{where}.name: 1 to 100 characters")
+    description = data.get("description")
+    if description is not None and (not isinstance(description, str) or len(description) > 2000):
+        problems.append(f"{where}.description: text of at most 2000 characters")
+    try:
+        if len(json.dumps(data, separators=(",", ":"), ensure_ascii=False).encode("utf-8")) > 64 * 1024:
+            problems.append(f"{where}: larger than 64 KB")
+    except (TypeError, ValueError):
+        problems.append(f"{where}: values that aren't JSON")
+    _plan_scan({"name": name, "description": description}, where, problems)
+    policy = data.get("policy")
+    if not isinstance(policy, dict):
+        return [*problems, f"{where}.policy: an object with the policy's rules"]
+    for key in POLICY_SERVER_KEYS:
+        if key in policy:
+            problems.append(f"{where}.policy.{key}: one server's setting, chosen when the policy is imported")
+    unknown = sorted(set(policy) - POLICY_KEYS - set(POLICY_SERVER_KEYS))
+    if unknown:
+        problems.append(f"{where}.policy: unknown keys {', '.join(unknown)}")
+    if isinstance(policy.get("schedule"), dict) and "timezone" in policy["schedule"]:
+        problems.append(f"{where}.policy.schedule.timezone: the time zone is the importing server's")
+    if not isinstance(policy.get("categories"), list) or not policy.get("categories"):
+        problems.append(f"{where}.policy.categories: the kinds of data it backs up")
+    _plan_scan(policy, f"{where}.policy", problems)
+    destinations = data.get("destinations", [])
+    if not isinstance(destinations, list) or len(destinations) > 20:
+        problems.append(f"{where}.destinations: a list of up to 20 destination requirements")
+        destinations = []
+    for index, item in enumerate(destinations):
+        here = f"{where}.destinations.{index}"
+        if not isinstance(item, dict):
+            problems.append(f"{here}: an object ({{offsite, encrypted, independent, immutable, label}})")
+            continue
+        unknown = sorted(set(item) - POLICY_REQUIREMENT_KEYS)
+        if unknown:
+            problems.append(f"{here}: unknown keys {', '.join(unknown)} (a requirement, never a destination)")
+        if any(not isinstance(item.get(k, False), bool) for k in POLICY_REQUIREMENT_KEYS - {"label"}):
+            problems.append(f"{here}: offsite, encrypted, independent and immutable are true or false")
+        label = item.get("label")
+        if label is not None and (not isinstance(label, str) or len(label) > 200):
+            problems.append(f"{here}.label: text of at most 200 characters")
+        _plan_scan({"label": label}, here, problems)
+    return problems
+
+
 def check_template_manifest(where: str, data: Any) -> list[str]:
     """A template release manifest (``template.json``); workflow templates' content is a workflow file."""
     if not isinstance(data, dict):
@@ -426,6 +502,8 @@ def check_template_manifest(where: str, data: Any) -> list[str]:
         problems += check_migration_plan(f"{where}.content", data["content"])
         if data["content"].get("version") not in (None, data.get("version")):
             problems.append(f"{where}: the plan's version and the template's version differ")
+    elif data.get("kind") == "backup_policy":  # its version is the file format's, not the template's
+        problems += check_backup_policy(f"{where}.content", data["content"])
     return problems
 
 
@@ -603,11 +681,14 @@ def main(argv: list[str] | None = None) -> int:
                         help="check a monitoring profile file instead (repeatable)")  # fmt: skip
     parser.add_argument("--plan", type=Path, action="append", default=[],
                         help="check a migration plan preset instead (repeatable)")  # fmt: skip
+    parser.add_argument("--policy", type=Path, action="append", default=[],
+                        help="check a portable backup policy instead (repeatable)")  # fmt: skip
     args = parser.parse_args(argv)
-    if args.workflow or args.profile or args.plan:
+    if args.workflow or args.profile or args.plan or args.policy:
         found = []
         files = ([(p, check_workflow) for p in args.workflow] + [(p, check_profile) for p in args.profile]
-                 + [(p, check_migration_plan) for p in args.plan])  # fmt: skip
+                 + [(p, check_migration_plan) for p in args.plan]
+                 + [(p, check_backup_policy) for p in args.policy])  # fmt: skip
         for path, check in files:
             try:
                 found += check(path.name, json.loads(path.read_text(encoding="utf-8")))
@@ -616,7 +697,7 @@ def main(argv: list[str] | None = None) -> int:
         for problem in found:
             print(problem, file=sys.stderr)
         print(f"{len(args.workflow)} workflow files, {len(args.profile)} profile files, {len(args.plan)} plan files, "
-              f"{len(found)} problems")  # fmt: skip
+              f"{len(args.policy)} policy files, {len(found)} problems")  # fmt: skip
         return 1 if found else 0
     raw = args.path.read_bytes()
     try:
