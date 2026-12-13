@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.flashback-friday",
+  "name": "Flashback Friday",
+  "description": "Every Friday, a soundtrack of a randomly chosen month of your listening history (one with enough data), and a notification when it's ready (Sonara 1.13.0 and later).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/flashback-friday.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-flashback-friday/releases/1.0.0/template.json",
+      "manifest_sha256": "d1e47b19e17488bcd8eb3d675290251f2676fd85518963957c4237d19f4941e8",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.13.0",
+      "manifest_signature": "y4t7SLpT2Z7z8hd9ylyGR1+9VV2hUeiLzyHJjSesMLZgNx132PRVWyj4VTqEl6hV9eEgG0/EzbUe1BQlTbqLDQ=="
+    }
+  ],
+  "categories": [
+    "timemachine",
+    "listening",
+    "playlists"
+  ],
+  "requires": {
+    "permissions": [
+      "library.stream"
+    ],
+    "modules": []
+  },
+  "official_signature": "SuuXygi1NM1G7UnPtSR0xzvGAB8SjsUvY/e9PdhrCJu8Fk3ZcafBxyy8v8m7FZInRmAFO5Bah8q2RIvRE5WVAA=="
+}

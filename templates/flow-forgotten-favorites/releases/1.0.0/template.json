@@ -1,0 +1,165 @@
+{
+  "id": "io.github.open-sonara.flow.forgotten-favorites",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Forgotten Favorites",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "On the 2nd of every month, look for recordings you used to play a lot and haven't played for a long time, and tell you when there are some to rediscover (Sonara 1.13.0 and later).",
+  "minimum_sonara_version": "1.13.0",
+  "tags": [
+    "timemachine",
+    "listening",
+    "rediscovery"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Forgotten Favorites",
+    "description": "On the 2nd of every month, look for recordings you used to play a lot and haven't played for a long time, and tell you when there are some to rediscover (Sonara 1.13.0 and later).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.13.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "monthly",
+          "type": "trigger.schedule",
+          "label": "Every month",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "monthly",
+            "day_of_month": 2,
+            "time": "12:00",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "find",
+          "type": "action.timemachine.discover_forgotten",
+          "label": "Find forgotten favorites",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "limit": 10,
+            "wait": true,
+            "wait_timeout": 7200
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "some",
+          "type": "logic.if",
+          "label": "Found some?",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "field": "expr:nodes.find.count",
+              "op": "gt",
+              "value": 0
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "allowed",
+          "type": "condition.timemachine.notifications_allowed",
+          "label": "Time Machine notifications on?",
+          "position": {
+            "x": 900,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell",
+          "type": "action.timemachine.notify",
+          "label": "Tell me",
+          "position": {
+            "x": 1200,
+            "y": 0
+          },
+          "config": {
+            "title": "Forgotten favorites to rediscover",
+            "message": "{{nodes.find.count}} recordings you used to play a lot are waiting in Time Machine's forgotten favorites.",
+            "once_per": "month",
+            "key": "forgotten-favorites"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "monthly",
+          "source_port": "out",
+          "target": "find",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "find",
+          "source_port": "out",
+          "target": "some",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "some",
+          "source_port": "true",
+          "target": "allowed",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "allowed",
+          "source_port": "true",
+          "target": "tell",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Forgotten favorites are measured from your own plays (how much you played a recording then, and how long ago the last play was). Open them in Time Machine to play, keep or dismiss them. Notifications go through Time Machine's own: only when you turned Time Machine notifications on, held during your quiet hours, and never more than once for the same thing.",
+          "position": {
+            "x": 0,
+            "y": -200
+          },
+          "size": {
+            "w": 460,
+            "h": 120
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "library.stream"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

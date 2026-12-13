@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.artist-anniversary",
+  "name": "Artist Anniversary",
+  "description": "On the 5th, 10th, 15th… anniversary of your first known listen to an artist you've played more than 50 times (Time Machine marks these every five years), generate a soundtrack of their journey through your listening history and tell you (Sonara 1.13.0 and later).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/artist-anniversary.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-artist-anniversary/releases/1.0.0/template.json",
+      "manifest_sha256": "d06515930a49a359236a9a260375e3ab520b3b6e4e09f8763218a1e475936227",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.13.0",
+      "manifest_signature": "wDqUdiIK+egDWAtY17CsvjWw9iw4sZxayefkZ3mJpeEds4NLBtAxnRfK/1RMTGAWs5dbujRMk3Jgk6XGFklxDg=="
+    }
+  ],
+  "categories": [
+    "timemachine",
+    "listening",
+    "artists"
+  ],
+  "requires": {
+    "permissions": [
+      "library.stream"
+    ],
+    "modules": []
+  },
+  "official_signature": "TyuaUCovMrx20t0uOXid7MhdbZp9mf6TD4u3iyePMA968NltUB+GEBRqoFX+iliBd7Cqa5oAIxPbpeorBc6kBA=="
+}

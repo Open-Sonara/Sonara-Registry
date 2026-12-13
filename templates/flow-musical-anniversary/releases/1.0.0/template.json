@@ -1,0 +1,165 @@
+{
+  "id": "io.github.open-sonara.flow.musical-anniversary",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Musical Anniversary",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Tell you about verified milestones of your listening history: when your recent plays reach one (a play count, a first…), and on each anniversary of one (your very first known listen every year, other milestones every five years) (Sonara 1.13.0 and later).",
+  "minimum_sonara_version": "1.13.0",
+  "tags": [
+    "timemachine",
+    "listening",
+    "notifications"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Musical Anniversary",
+    "description": "Tell you about verified milestones of your listening history: when your recent plays reach one (a play count, a first…), and on each anniversary of one (your very first known listen every year, other milestones every five years) (Sonara 1.13.0 and later).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.13.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "reached",
+          "type": "trigger.timemachine.milestone_discovered",
+          "label": "Milestone reached",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "allowed",
+          "type": "condition.timemachine.notifications_allowed",
+          "label": "Time Machine notifications on?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell",
+          "type": "action.timemachine.notify",
+          "label": "Tell me",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "title": "A new listening milestone",
+            "message": "Your recent plays reached a milestone in your listening history. See it in Time Machine.",
+            "once_per": "run"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "anniversary",
+          "type": "trigger.timemachine.anniversary_reached",
+          "label": "Musical anniversary",
+          "position": {
+            "x": 0,
+            "y": 200
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "allowed_anniversary",
+          "type": "condition.timemachine.notifications_allowed",
+          "label": "Time Machine notifications on?",
+          "position": {
+            "x": 300,
+            "y": 200
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell_anniversary",
+          "type": "action.timemachine.notify",
+          "label": "Tell me",
+          "position": {
+            "x": 600,
+            "y": 200
+          },
+          "config": {
+            "title": "A musical anniversary",
+            "message": "{{trigger.years}} {{trigger.years == 1 and 'year' or 'years'}} ago today: a milestone in your listening history. See it in Time Machine.",
+            "once_per": "run"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "reached",
+          "source_port": "out",
+          "target": "allowed",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "allowed",
+          "source_port": "true",
+          "target": "tell",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "anniversary",
+          "source_port": "out",
+          "target": "allowed_anniversary",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "allowed_anniversary",
+          "source_port": "true",
+          "target": "tell_anniversary",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Milestones come from your own plays, never from imported totals without dates, and at most three a day. Time Machine's own notifications already include one anniversary digest a day: remove the anniversary branch if the digest is enough. Notifications go through Time Machine's own: only when you turned Time Machine notifications on, held during your quiet hours, and never more than once for the same thing.",
+          "position": {
+            "x": 0,
+            "y": -200
+          },
+          "size": {
+            "w": 460,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "library.stream"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

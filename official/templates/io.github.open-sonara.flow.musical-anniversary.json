@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.musical-anniversary",
+  "name": "Musical Anniversary",
+  "description": "Tell you about verified milestones of your listening history: when your recent plays reach one (a play count, a first…), and on each anniversary of one (your very first known listen every year, other milestones every five years) (Sonara 1.13.0 and later).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/musical-anniversary.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-musical-anniversary/releases/1.0.0/template.json",
+      "manifest_sha256": "01c38684a9601f3345a8e795389d5f9b3f598a8e285df7dd0dcdf768dc40158c",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.13.0",
+      "manifest_signature": "99X1vM+VB+SJQJHxuALo/Yywy3DdI9qlRk7j2D+S4S3fUUwuvDmBGagiwNZ0/FWXjR8rjT3aKAzJFn61mdwpAw=="
+    }
+  ],
+  "categories": [
+    "timemachine",
+    "listening",
+    "notifications"
+  ],
+  "requires": {
+    "permissions": [
+      "library.stream"
+    ],
+    "modules": []
+  },
+  "official_signature": "WPDC+ebdD8VN2GgYwCgHatqpX58fgdddmgDGlLiK3dMacB8AIBm+8JXcArp5BwJyiOJmH7LXy2l8whfXBmzQBg=="
+}

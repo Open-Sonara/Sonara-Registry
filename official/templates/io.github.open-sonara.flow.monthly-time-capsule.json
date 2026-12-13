@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.monthly-time-capsule",
+  "name": "Monthly Time Capsule",
+  "description": "On the 2nd of every month, save a representative soundtrack of last month as a playlist (when your history covers it) and tell you (Sonara 1.13.0 and later).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/monthly-time-capsule.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-monthly-time-capsule/releases/1.0.0/template.json",
+      "manifest_sha256": "104ea40345e8b0792850840bedda96a587c0d266e81417123dfed59f28f5a198",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.13.0",
+      "manifest_signature": "bomi8Hq1CNmgxz2AVJes0w/q8n1XnQ89nzckH+BB4PphohCoL03+SmV0SN923b/gLyB5s+er6FlD/CKNzTAiAQ=="
+    }
+  ],
+  "categories": [
+    "timemachine",
+    "listening",
+    "playlists"
+  ],
+  "requires": {
+    "permissions": [
+      "library.stream",
+      "playlists.create"
+    ],
+    "modules": []
+  },
+  "official_signature": "49JOXwS24Yey9IBqRlXnushUNnfAO2XSajPSg+FywXZAoD51ka+wsyCP6t89TnZQaK7pzOHMJK02eyfFNHZsBA=="
+}

@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.annual-musical-era",
+  "name": "Annual Musical Era",
+  "description": "On 2 January, generate a representative soundtrack of the year before (when your history covers it) and tell you; turn on “Save as a playlist” to keep it (Sonara 1.13.0 and later).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/annual-musical-era.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-annual-musical-era/releases/1.0.0/template.json",
+      "manifest_sha256": "88ec8985359cb0856517f177f30e1be864603245ea8769aba98f9dd626609d38",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.13.0",
+      "manifest_signature": "oOGD+frC05Tpa4UwkxRDjS3Z2N7IEC+a8I1WHFpSkEhO/N/CUj7kQGPpdH7mc+mSNNBefbh32XRKOfrmX47YBg=="
+    }
+  ],
+  "categories": [
+    "timemachine",
+    "listening",
+    "playlists"
+  ],
+  "requires": {
+    "permissions": [
+      "library.stream"
+    ],
+    "modules": []
+  },
+  "official_signature": "prZ23DPAtSLINN1ON0T7zn77FjMCQn8tpmCuPK/aGa1PDVVeI9lT/QtzZSSbtoPGFERK37vXYsdqLrDPyk3yDg=="
+}

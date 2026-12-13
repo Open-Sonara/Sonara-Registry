@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.then-and-now",
+  "name": "Then and Now",
+  "description": "When Sonara Watch sees a new release by an artist you follow or monitor and have played more than 50 times, generate a soundtrack of that artist's journey through your listening history and tell you about both (Sonara 1.13.0 and later).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/then-and-now.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-then-and-now/releases/1.0.0/template.json",
+      "manifest_sha256": "05f9fb5d36602e1914979232a4882ea89ba8a1d95dee17a20afe75dd921f5339",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.13.0",
+      "manifest_signature": "HiaEaperLdqN+6Hi0pUK7NFyXdcXfMJjTb5IscyMl8R2ERwR9xm1vH3Rc/Fk5t6FbNIXchbiwNwPCLVbtGTPBg=="
+    }
+  ],
+  "categories": [
+    "timemachine",
+    "watch",
+    "releases"
+  ],
+  "requires": {
+    "permissions": [
+      "collections.use",
+      "library.stream"
+    ],
+    "modules": []
+  },
+  "official_signature": "hsmaqKR7W2xseEv6jeHI/tsJfAl8nYnkKoKmxqy8/av4rU2Bwcn1HQlu++rVUv7tegI6NVuG0ttXD3uNCvyODg=="
+}

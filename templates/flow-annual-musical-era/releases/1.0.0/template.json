@@ -1,0 +1,164 @@
+{
+  "id": "io.github.open-sonara.flow.annual-musical-era",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Annual Musical Era",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "On 2 January, generate a representative soundtrack of the year before (when your history covers it) and tell you; turn on “Save as a playlist” to keep it (Sonara 1.13.0 and later).",
+  "minimum_sonara_version": "1.13.0",
+  "tags": [
+    "timemachine",
+    "listening",
+    "playlists"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Annual Musical Era",
+    "description": "On 2 January, generate a representative soundtrack of the year before (when your history covers it) and tell you; turn on “Save as a playlist” to keep it (Sonara 1.13.0 and later).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.13.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "yearly",
+          "type": "trigger.schedule",
+          "label": "Every 2 January",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "cron",
+            "cron": "0 12 2 1 *",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "covered",
+          "type": "condition.timemachine.has_data",
+          "label": "History last year?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "period": "last-year",
+            "at_least": "partial"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "year",
+          "type": "action.timemachine.generate_soundtrack",
+          "label": "Last year's soundtrack",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "strategy": "representative",
+            "periods": "last-year",
+            "max_tracks": 100,
+            "save": false,
+            "wait": true,
+            "wait_timeout": 7200
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "allowed",
+          "type": "condition.timemachine.notifications_allowed",
+          "label": "Time Machine notifications on?",
+          "position": {
+            "x": 900,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell",
+          "type": "action.timemachine.notify",
+          "label": "Tell me",
+          "position": {
+            "x": 1200,
+            "y": 0
+          },
+          "config": {
+            "title": "Your year in music",
+            "message": "A soundtrack of last year's listening is ready in Time Machine.",
+            "once_per": "year",
+            "key": "annual-era"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "yearly",
+          "source_port": "out",
+          "target": "covered",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "covered",
+          "source_port": "true",
+          "target": "year",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "year",
+          "source_port": "out",
+          "target": "allowed",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "allowed",
+          "source_port": "true",
+          "target": "tell",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "“Last year” is the calendar year before today in your time zone. Time Machine's listening eras (when it found some) show how the year fits in. Notifications go through Time Machine's own: only when you turned Time Machine notifications on, held during your quiet hours, and never more than once for the same thing.",
+          "position": {
+            "x": 0,
+            "y": -200
+          },
+          "size": {
+            "w": 460,
+            "h": 120
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "library.stream"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

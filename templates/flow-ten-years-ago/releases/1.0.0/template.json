@@ -1,0 +1,165 @@
+{
+  "id": "io.github.open-sonara.flow.ten-years-ago",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Ten Years Ago",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "On the 2nd of every month, when your history covers this time ten years ago, generate a soundtrack of what you played then (the 30 days around today's date, ten years back) and tell you (Sonara 1.13.0 and later).",
+  "minimum_sonara_version": "1.13.0",
+  "tags": [
+    "timemachine",
+    "listening",
+    "playlists"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Ten Years Ago",
+    "description": "On the 2nd of every month, when your history covers this time ten years ago, generate a soundtrack of what you played then (the 30 days around today's date, ten years back) and tell you (Sonara 1.13.0 and later).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.13.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "monthly",
+          "type": "trigger.schedule",
+          "label": "Every month",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "monthly",
+            "day_of_month": 2,
+            "time": "12:00",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "covered",
+          "type": "condition.timemachine.has_data",
+          "label": "History ten years ago?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "period": "ago:10y",
+            "at_least": "partial"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "soundtrack",
+          "type": "action.timemachine.generate_soundtrack",
+          "label": "Soundtrack of ten years ago",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "strategy": "representative",
+            "periods": "ago:10y",
+            "max_tracks": 50,
+            "save": false,
+            "wait": true,
+            "wait_timeout": 3600
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "allowed",
+          "type": "condition.timemachine.notifications_allowed",
+          "label": "Time Machine notifications on?",
+          "position": {
+            "x": 900,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell",
+          "type": "action.timemachine.notify",
+          "label": "Tell me",
+          "position": {
+            "x": 1200,
+            "y": 0
+          },
+          "config": {
+            "title": "Your music from ten years ago",
+            "message": "A soundtrack of what you played around this time ten years ago is ready in Time Machine.",
+            "once_per": "month",
+            "key": "ten-years-ago"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "monthly",
+          "source_port": "out",
+          "target": "covered",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "covered",
+          "source_port": "true",
+          "target": "soundtrack",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "soundtrack",
+          "source_port": "out",
+          "target": "allowed",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "allowed",
+          "source_port": "true",
+          "target": "tell",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "“Ten years ago” is counted from today's date in your time zone. Change the period (ago:5y, ago:20y…) for another distance. Notifications go through Time Machine's own: only when you turned Time Machine notifications on, held during your quiet hours, and never more than once for the same thing.",
+          "position": {
+            "x": 0,
+            "y": -200
+          },
+          "size": {
+            "w": 460,
+            "h": 120
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "library.stream"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

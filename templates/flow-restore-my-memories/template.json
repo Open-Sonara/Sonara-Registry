@@ -1,0 +1,156 @@
+{
+  "id": "io.github.open-sonara.flow.restore-my-memories",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Restore My Memories",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When recordings you played are no longer playable in your library, tell you so you can review them in Time Machine's missing recordings; optionally add each one to your wishlist. Nothing is downloaded (Sonara 1.13.0 and later).",
+  "minimum_sonara_version": "1.13.0",
+  "tags": [
+    "timemachine",
+    "library",
+    "review"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Restore My Memories",
+    "description": "When recordings you played are no longer playable in your library, tell you so you can review them in Time Machine's missing recordings; optionally add each one to your wishlist. Nothing is downloaded (Sonara 1.13.0 and later).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.13.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "missing",
+          "type": "trigger.timemachine.historical_recording_missing",
+          "label": "Recordings missing",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "allowed",
+          "type": "condition.timemachine.notifications_allowed",
+          "label": "Time Machine notifications on?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell",
+          "type": "action.timemachine.notify",
+          "label": "Tell me",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "title": "Recordings from your history are missing",
+            "message": "{{trigger.count}} recordings you played aren't playable in your library now. Review them in Time Machine.",
+            "once_per": "day",
+            "key": "missing"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "each",
+          "type": "logic.foreach",
+          "label": "Each missing recording",
+          "position": {
+            "x": 300,
+            "y": 200
+          },
+          "config": {
+            "items": "{{trigger.recording_keys}}",
+            "max_concurrency": 1
+          },
+          "group": null,
+          "disabled": true
+        },
+        {
+          "id": "wish",
+          "type": "action.timemachine.add_to_wishlist",
+          "label": "Add it to my wishlist",
+          "position": {
+            "x": 600,
+            "y": 200
+          },
+          "config": {
+            "recording": "{{item}}",
+            "note": "Missing from my library; I played it before."
+          },
+          "group": null,
+          "disabled": true
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "missing",
+          "source_port": "out",
+          "target": "allowed",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "allowed",
+          "source_port": "true",
+          "target": "tell",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "missing",
+          "source_port": "out",
+          "target": "each",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "each",
+          "source_port": "item",
+          "target": "wish",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "The review queue is Time Machine's missing recordings (deleted, missing files, storage you can't reach, plays never matched to your library). Turn on “Each missing recording” and “Add it to my wishlist” to put them on your wishlist too: the wishlist only lists them, and finding or downloading them stays your choice there. Notifications go through Time Machine's own: only when you turned Time Machine notifications on, held during your quiet hours, and never more than once for the same thing.",
+          "position": {
+            "x": 0,
+            "y": -200
+          },
+          "size": {
+            "w": 460,
+            "h": 150
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "library.stream"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

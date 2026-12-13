@@ -1,0 +1,178 @@
+{
+  "id": "io.github.open-sonara.flow.historical-rewind",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Historical Rewind",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When Sonara Migration finishes importing listening history you authorized, save a Rewind of the imported dates once Time Machine has had time to rebuild its statistics, and tell you (Sonara 1.13.0 and later).",
+  "minimum_sonara_version": "1.13.0",
+  "tags": [
+    "timemachine",
+    "migration",
+    "reports"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Historical Rewind",
+    "description": "When Sonara Migration finishes importing listening history you authorized, save a Rewind of the imported dates once Time Machine has had time to rebuild its statistics, and tell you (Sonara 1.13.0 and later).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.13.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "imported",
+          "type": "trigger.timemachine.history_import_completed",
+          "label": "History imported",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "dated",
+          "type": "logic.if",
+          "label": "Dated plays?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "field": "expr:trigger.events",
+              "op": "gt",
+              "value": 0
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "rebuild",
+          "type": "logic.wait",
+          "label": "Let Time Machine rebuild",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "duration": 1800
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "rewind",
+          "type": "action.timemachine.rewind",
+          "label": "Rewind of the imported dates",
+          "position": {
+            "x": 900,
+            "y": 0
+          },
+          "config": {
+            "period": "range:{{trigger.first_day}}..{{trigger.last_day}}"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "allowed",
+          "type": "condition.timemachine.notifications_allowed",
+          "label": "Time Machine notifications on?",
+          "position": {
+            "x": 1200,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell",
+          "type": "action.timemachine.notify",
+          "label": "Tell me",
+          "position": {
+            "x": 1500,
+            "y": 0
+          },
+          "config": {
+            "title": "Your imported history is in Time Machine",
+            "message": "A Rewind of {{trigger.first_day}} to {{trigger.last_day}} ({{trigger.events}} plays imported) is saved.",
+            "once_per": "run"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "imported",
+          "source_port": "out",
+          "target": "dated",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "dated",
+          "source_port": "true",
+          "target": "rebuild",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "rebuild",
+          "source_port": "out",
+          "target": "rewind",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "rewind",
+          "source_port": "out",
+          "target": "allowed",
+          "target_port": "in"
+        },
+        {
+          "id": "e5",
+          "source": "allowed",
+          "source_port": "true",
+          "target": "tell",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Imports of totals without dates (play counts only) have no days to rewind, so only dated plays start a Rewind. A range longer than 40 years can't be one Rewind. Notifications go through Time Machine's own: only when you turned Time Machine notifications on, held during your quiet hours, and never more than once for the same thing.",
+          "position": {
+            "x": 0,
+            "y": -200
+          },
+          "size": {
+            "w": 460,
+            "h": 120
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "library.stream"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

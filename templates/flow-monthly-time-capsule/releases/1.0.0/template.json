@@ -1,0 +1,165 @@
+{
+  "id": "io.github.open-sonara.flow.monthly-time-capsule",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Monthly Time Capsule",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "On the 2nd of every month, save a representative soundtrack of last month as a playlist (when your history covers it) and tell you (Sonara 1.13.0 and later).",
+  "minimum_sonara_version": "1.13.0",
+  "tags": [
+    "timemachine",
+    "listening",
+    "playlists"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Monthly Time Capsule",
+    "description": "On the 2nd of every month, save a representative soundtrack of last month as a playlist (when your history covers it) and tell you (Sonara 1.13.0 and later).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.13.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "monthly",
+          "type": "trigger.schedule",
+          "label": "Every month",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "monthly",
+            "day_of_month": 2,
+            "time": "12:00",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "covered",
+          "type": "condition.timemachine.has_data",
+          "label": "History last month?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "period": "last-month",
+            "at_least": "partial"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "capsule",
+          "type": "action.timemachine.generate_soundtrack",
+          "label": "Last month's soundtrack",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "strategy": "representative",
+            "periods": "last-month",
+            "max_tracks": 50,
+            "save": true,
+            "wait_timeout": 3600
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "allowed",
+          "type": "condition.timemachine.notifications_allowed",
+          "label": "Time Machine notifications on?",
+          "position": {
+            "x": 900,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell",
+          "type": "action.timemachine.notify",
+          "label": "Tell me",
+          "position": {
+            "x": 1200,
+            "y": 0
+          },
+          "config": {
+            "title": "Your monthly time capsule",
+            "message": "Last month's soundtrack is saved as a playlist.",
+            "once_per": "month",
+            "key": "time-capsule"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "monthly",
+          "source_port": "out",
+          "target": "covered",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "covered",
+          "source_port": "true",
+          "target": "capsule",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "capsule",
+          "source_port": "out",
+          "target": "allowed",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "allowed",
+          "source_port": "true",
+          "target": "tell",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "“Last month” is the calendar month before today in your time zone (the 2nd at 12:00 UTC is the 2nd everywhere). The playlist takes the soundtrack's name, like “October 2026”. Notifications go through Time Machine's own: only when you turned Time Machine notifications on, held during your quiet hours, and never more than once for the same thing.",
+          "position": {
+            "x": 0,
+            "y": -200
+          },
+          "size": {
+            "w": 460,
+            "h": 120
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "library.stream",
+        "playlists.create"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

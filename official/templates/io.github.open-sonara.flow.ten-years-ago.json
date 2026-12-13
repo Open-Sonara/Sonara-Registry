@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.ten-years-ago",
+  "name": "Ten Years Ago",
+  "description": "On the 2nd of every month, when your history covers this time ten years ago, generate a soundtrack of what you played then (the 30 days around today's date, ten years back) and tell you (Sonara 1.13.0 and later).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/ten-years-ago.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-ten-years-ago/releases/1.0.0/template.json",
+      "manifest_sha256": "79bff348f2a7c0924c1b1871180db6d895167c7c49359cf09459ae70890fcbb1",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.13.0",
+      "manifest_signature": "7wkFRm7IpX76J3nox6MzF3QKf3IAOYrfBYGZK642iUSoiH3HK/2+Do9yfb9EZYJBVPG6MTMTI5rciQzIjOA2AA=="
+    }
+  ],
+  "categories": [
+    "timemachine",
+    "listening",
+    "playlists"
+  ],
+  "requires": {
+    "permissions": [
+      "library.stream"
+    ],
+    "modules": []
+  },
+  "official_signature": "9VNZ1CIkz2wgMZZ9erUu3Tvp+h7gSSIDEDd2XuLlMDYDT2J7bKfCCAAKFCAWYJ6rRsfztWn3K7JI4nnPclTTDw=="
+}

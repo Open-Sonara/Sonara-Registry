@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.restore-my-memories",
+  "name": "Restore My Memories",
+  "description": "When recordings you played are no longer playable in your library, tell you so you can review them in Time Machine's missing recordings; optionally add each one to your wishlist. Nothing is downloaded (Sonara 1.13.0 and later).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/restore-my-memories.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-restore-my-memories/releases/1.0.0/template.json",
+      "manifest_sha256": "27cc41dd8ebb09943e680d2d6b9423496fa14dce8cdae9f7d98ea28751e01b4e",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.13.0",
+      "manifest_signature": "L7XWp6u8GRKvyGdUP0lttAuOC/aYmaKLGbuJ6WbPIykXw63EfB2wftTYZRp2zZ3Qqe0XinnegFa71DZaHrqWAw=="
+    }
+  ],
+  "categories": [
+    "timemachine",
+    "library",
+    "review"
+  ],
+  "requires": {
+    "permissions": [
+      "library.stream"
+    ],
+    "modules": []
+  },
+  "official_signature": "hJFTbbr7f2yw4nbMpHF1NbqzBwLgik9BglpPut24NnG/4eDx1yFAzJwoiAwzPuZKPDLOxgDMyHsvmZg2JKS3Cw=="
+}

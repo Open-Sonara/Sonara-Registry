@@ -1,0 +1,175 @@
+{
+  "id": "io.github.open-sonara.flow.then-and-now",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Then and Now",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When Sonara Watch sees a new release by an artist you follow or monitor and have played more than 50 times, generate a soundtrack of that artist's journey through your listening history and tell you about both (Sonara 1.13.0 and later).",
+  "minimum_sonara_version": "1.13.0",
+  "tags": [
+    "timemachine",
+    "watch",
+    "releases"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Then and Now",
+    "description": "When Sonara Watch sees a new release by an artist you follow or monitor and have played more than 50 times, generate a soundtrack of that artist's journey through your listening history and tell you about both (Sonara 1.13.0 and later).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.13.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "out",
+          "type": "trigger.watch.release_available",
+          "label": "Release out",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "filter": {
+              "any": [
+                {
+                  "field": "release.monitored",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "release.followed",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "favorite",
+          "type": "condition.timemachine.artist_played",
+          "label": "A long-time favorite?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "artist": "{{trigger.artist_id}}",
+            "threshold": 50
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "journey",
+          "type": "action.timemachine.generate_soundtrack",
+          "label": "Their journey",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "strategy": "artist_journey",
+            "artist": "{{trigger.artist_id}}",
+            "max_tracks": 30,
+            "save": false,
+            "wait": true,
+            "wait_timeout": 3600
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "allowed",
+          "type": "condition.timemachine.notifications_allowed",
+          "label": "Time Machine notifications on?",
+          "position": {
+            "x": 900,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell",
+          "type": "action.timemachine.notify",
+          "label": "Tell me",
+          "position": {
+            "x": 1200,
+            "y": 0
+          },
+          "config": {
+            "title": "New music from a long-time favorite",
+            "message": "An artist you've played {{nodes.favorite.plays}} times has a new release in Sonara Watch. Their journey through your history is ready in Time Machine.",
+            "once_per": "run"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "out",
+          "source_port": "out",
+          "target": "favorite",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "favorite",
+          "source_port": "true",
+          "target": "journey",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "journey",
+          "source_port": "out",
+          "target": "allowed",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "allowed",
+          "source_port": "true",
+          "target": "tell",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Then: what you played of the artist, from your listening history. Now: the release Sonara Watch found. A release coming out isn't a download: your monitoring and acquisition settings decide that. Notifications go through Time Machine's own: only when you turned Time Machine notifications on, held during your quiet hours, and never more than once for the same thing.",
+          "position": {
+            "x": 0,
+            "y": -200
+          },
+          "size": {
+            "w": 460,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "collections.use",
+        "library.stream"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "io.github.open-sonara.flow.daily-memories",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Daily Memories",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When Time Machine finds music you played on today's date in earlier years (verified exact-date plays, once a day, with Time Machine automation on), generate an On This Day collection of it in your time zone. Years without data are left out (Sonara 1.13.0 and later).",
+  "minimum_sonara_version": "1.13.0",
+  "tags": [
+    "timemachine",
+    "listening",
+    "memories"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Daily Memories",
+    "description": "When Time Machine finds music you played on today's date in earlier years (verified exact-date plays, once a day, with Time Machine automation on), generate an On This Day collection of it in your time zone. Years without data are left out (Sonara 1.13.0 and later).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.13.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "memories",
+          "type": "trigger.timemachine.memory_available",
+          "label": "Memories today",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "collection",
+          "type": "action.timemachine.on_this_day",
+          "label": "On This Day collection",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "date": "{{trigger.date}}",
+            "max_tracks": 50,
+            "save": false
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "memories",
+          "source_port": "out",
+          "target": "collection",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "The collection appears in Time Machine's soundtracks. Turn on “Save as a playlist” to keep each day's collection as a playlist too. Time Machine's own daily notification (when you turn its notifications on) already says when there are memories, so this workflow doesn't send another.",
+          "position": {
+            "x": 0,
+            "y": -200
+          },
+          "size": {
+            "w": 460,
+            "h": 120
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "library.stream"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

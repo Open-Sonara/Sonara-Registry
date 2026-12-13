@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.daily-memories",
+  "name": "Daily Memories",
+  "description": "When Time Machine finds music you played on today's date in earlier years (verified exact-date plays, once a day, with Time Machine automation on), generate an On This Day collection of it in your time zone. Years without data are left out (Sonara 1.13.0 and later).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/daily-memories.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-daily-memories/releases/1.0.0/template.json",
+      "manifest_sha256": "1e78c449b602d1d49aba95e57925d226eb4cbf6f7228c67feeaa01a2c79ed044",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.13.0",
+      "manifest_signature": "GClRdMQI5ykNiH/NBLWgNXIFWa1mBQ1eFN+Q+V8fNRkOhVXsncGsjY1JF2IjxT6Kje8GroGbYoDtONBBgXgvBg=="
+    }
+  ],
+  "categories": [
+    "timemachine",
+    "listening",
+    "memories"
+  ],
+  "requires": {
+    "permissions": [
+      "library.stream"
+    ],
+    "modules": []
+  },
+  "official_signature": "OjhMoHqZjVKhow1IygA4p7GwZ3mMuCm/bXfny+/ZePcazvYtwP6jXkH00h8SqJzwGe7M6/nQMiZyoeuYZalaCA=="
+}

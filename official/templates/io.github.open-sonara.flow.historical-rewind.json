@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.historical-rewind",
+  "name": "Historical Rewind",
+  "description": "When Sonara Migration finishes importing listening history you authorized, save a Rewind of the imported dates once Time Machine has had time to rebuild its statistics, and tell you (Sonara 1.13.0 and later).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/historical-rewind.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-historical-rewind/releases/1.0.0/template.json",
+      "manifest_sha256": "d50f12e74e794da2fbb1a62ea45ca6d7e846031f8426eea506810f19190c7f79",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.13.0",
+      "manifest_signature": "qHaXH4Eskd49yOrduw4WtsBS0GHklN7GBKcRJFMliLlLaVY4F4wJdc/C8fiU15TU4O42CZ1D94UW9jo76XdGDQ=="
+    }
+  ],
+  "categories": [
+    "timemachine",
+    "migration",
+    "reports"
+  ],
+  "requires": {
+    "permissions": [
+      "library.stream"
+    ],
+    "modules": []
+  },
+  "official_signature": "965d31+OsyIUPWg86jLmFYZtvLrYdCj1ayWlGxvjvHZiiBRroV7rN/Emre9NxZEnklW8GJXyNlvtOWGnkHLcAA=="
+}

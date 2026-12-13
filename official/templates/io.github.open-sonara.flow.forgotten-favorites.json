@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.forgotten-favorites",
+  "name": "Forgotten Favorites",
+  "description": "On the 2nd of every month, look for recordings you used to play a lot and haven't played for a long time, and tell you when there are some to rediscover (Sonara 1.13.0 and later).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/forgotten-favorites.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-forgotten-favorites/releases/1.0.0/template.json",
+      "manifest_sha256": "9fab7c58b10d192ec01e1aff747f7287dec2818b4f27bdb9d6f96e44905368f5",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.13.0",
+      "manifest_signature": "MI3x4rJRMQEMpOp1gFVauIowlV2FBb4ZSlj+Pc9suxFrnmi5rfH0LgCAE8l+8FFPxUiKj0HUXA4z7WvrexrOBw=="
+    }
+  ],
+  "categories": [
+    "timemachine",
+    "listening",
+    "rediscovery"
+  ],
+  "requires": {
+    "permissions": [
+      "library.stream"
+    ],
+    "modules": []
+  },
+  "official_signature": "u9Z16ApRsJiaHjiCa7EcWVZ56KvkhNfiT5cusCDUTN2qN+068yfO7zeSJxNz4mKapkDpJyuAgZ+9jiaIAAyXCw=="
+}
