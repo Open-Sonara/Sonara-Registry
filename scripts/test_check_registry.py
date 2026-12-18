@@ -492,3 +492,160 @@ def test_migration_plan_template_kind_and_command_line(tmp_path: Path, capsys: p
     assert main(["--plan", str(good)]) == 0
     assert main(["--plan", str(good), "--plan", str(bad)]) == 1
     assert "bad.json.format_version: 1" in capsys.readouterr().err
+
+
+def design(**extra: object) -> dict:
+    """A Blend cover design file (the content of a blend_artwork template), like Sonara-Templates' Round table."""
+    return {"format": "sonara.blend_artwork", "version": 1, "name": "Round table",
+            "description": "A circle with everyone's initials.",
+            "design": {"layout": {"kind": "circles", "tiles": 12, "gap": 24, "margin": 70, "radius": 0},
+                       "sources": ["initials", "artists", "covers"],
+                       "gradient": {"source": "participants", "colors": [], "angle": 160, "shade": 30},
+                       "text": {"show": True, "position": "top", "align": "center", "size": "small",
+                                "color": "#ffffff"}},
+            **extra}  # fmt: skip
+
+
+def cover(**extra: object) -> dict:
+    """An official cover design as Sonara-Templates keeps it: the whole template."""
+    return {"id": "io.github.open-sonara.cover.round-table", "type": "template", "kind": "blend_artwork",
+            "name": "Round table", "version": "1.0.0", "author": "Zoey Hart", "license": "AGPL-3.0-or-later",
+            "description": "A circle with everyone's initials.", "sonara_api_version": "1",
+            "minimum_sonara_version": "1.14.0", "tags": ["blend", "participants"], "content": design(), **extra}  # fmt: skip
+
+
+def test_blend_cover_designs_are_checked() -> None:
+    """Sonara Blend (Phase 42): a cover design holds only the layouts, pictures, colors and text Sonara's cover.py
+    knows, read strictly, so no code, pictures or addresses, and nothing Sonara would refuse."""
+    from check_registry import TEMPLATE_KINDS, check_cover, check_design, check_template_manifest
+
+    assert check_design("d", design()) == []
+    assert check_design("d", design(design={})) == []  # every part has a default: a grid of covers
+    assert check_design("d", design(design={"layout": {"kind": "plain"}, "sources": []})) == []
+    assert "blend_artwork" in TEMPLATE_KINDS and build_registry.KIND_PERMISSIONS["blend_artwork"] == ["blend.use"]
+    manifest = {"id": "io.example.cover.shelf", "kind": "blend_artwork", "version": "1.0.0", "content": design()}
+    assert check_template_manifest("t", manifest) == []  # the content's version is the format's
+    assert any("t.content.design.layout.tiles" in p for p in check_template_manifest(
+        "t", {**manifest, "content": design(design={"layout": {"tiles": 40}})}))  # fmt: skip
+
+    def inner(part: str, **changes: object) -> dict:
+        body = copy.deepcopy(design())
+        body["design"][part].update(changes)
+        return body
+
+    cases = (
+        ("x", "a Blend cover file"),
+        (design(format="sonara-flow"), 'd.format: "sonara.blend_artwork"'),
+        (design(version=2), "d.version: 1"),
+        (design(version=True), "d.version: 1"),
+        (design(script="alert(1)"), "d.script: unknown field"),
+        (design(name=" \u200b\t"), "d.name: 1 to 100"),
+        (design(name="x" * 101), "d.name: 1 to 100"),
+        (design(description="x" * 1001), "d.description"),
+        (design(design=[]), "d.design: an object"),
+        (design(design={"image": "https://example.com/a.png"}), "d.design.image: unknown field"),
+        (inner("layout", kind="hexagons"), "d.design.layout.kind: one of grid, row, circles, plain"),
+        (inner("layout", tiles=17), "d.design.layout.tiles: a whole number from 1 to 16"),
+        (inner("layout", tiles="4"), "d.design.layout.tiles"),
+        (inner("layout", gap=4.0), "d.design.layout.gap"),
+        (inner("layout", background="url(x)"), "d.design.layout.background: unknown field"),
+        (inner("gradient", colors=["red"]), "d.design.gradient.colors: at most 4 colors"),
+        (inner("gradient", colors=["#000000"] * 5), "d.design.gradient.colors: at most 4 colors"),
+        (inner("gradient", source="fixed"), "colors belong to the source fixed"),
+        (inner("gradient", colors=["#1d4ed8"]), "colors belong to the source fixed"),
+        (inner("gradient", angle=360), "d.design.gradient.angle"),
+        (inner("text", show="yes"), "d.design.text.show: true or false"),
+        (inner("text", color="white"), "d.design.text.color: a color like"),
+        (inner("text", size="huge"), "d.design.text.size"),
+        (inner("text", position="middle"), "top or bottom with the layout circles"),
+        (design(design={"sources": ["covers", "covers"]}), "d.design.sources: each one once"),
+        (design(design={"sources": ["photos"]}), "d.design.sources: at most 3 of covers, artists, initials"),
+        (design(design={"sources": []}), "none for the layout plain"),
+        (design(design={"layout": {"kind": "plain"}}), "none for the layout plain"),  # covers by default
+        (design(description="x" * 17000), "at most 16 KB"),
+    )
+    for body, problem in cases:
+        found = check_design("d", body)
+        assert any(problem in p for p in found), (problem, found)
+    assert check_design("d", inner("text", position="middle", show=False)) == []
+
+    assert check_cover("c", cover()) == []
+    assert check_cover("c", cover(), "io.github.open-sonara.cover.round-table") == []
+    cases = (
+        (cover(), "lists it as io.github.open-sonara.cover.other", "io.github.open-sonara.cover.other"),
+        (cover(kind="layout"), 'c.kind: "blend_artwork"', None),
+        (cover(license="MIT"), "c.license: AGPL-3.0-or-later", None),
+        (cover(minimum_sonara_version="1.13.0"), "1.14.0 or later", None),
+        (cover(maximum_sonara_version="2"), "c.maximum_sonara_version: a version like", None),
+        (cover(description=""), "c.description", None),
+        (cover(tags=["x" * 41]), "c.tags", None),
+        (cover(signature="x"), "c.signature: unknown field", None),
+        (cover(content=design(name="Square table")), "c.content.name: the same as the template's name", None),
+        (cover(content=design(design={"layout": {"radius": 101}})), "c.content.design.layout.radius", None),
+    )
+    for body, problem, listed in cases:
+        found = check_cover("c", body, listed)
+        assert any(problem in p for p in found), (problem, found)
+
+
+def test_blend_covers_are_copied_in_from_sonara_templates(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The official cover designs listed under "covers" are whole blend_artwork templates (using one needs
+    blend.use), copied as they are; a bad design, or an id or tags other than the listing's, stops the build."""
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+    source, root = tmp_path / "Sonara-Templates", tmp_path / "registry"
+    (source / "covers").mkdir(parents=True)
+    (root / "templates").mkdir(parents=True)
+    file = source / "covers" / "round-table.json"
+    file.write_text(json.dumps(cover()), encoding="utf-8")
+    item = {"id": "io.github.open-sonara.cover.round-table", "file": "covers/round-table.json",
+            "tags": ["blend", "participants"]}  # fmt: skip
+    (source / "templates.json").write_text(json.dumps({"templates": [], "covers": [item]}), encoding="utf-8")
+    monkeypatch.setattr(build_registry, "ROOT", root)
+    assert build_registry.import_workflows(source) == ["templates/cover-round-table/releases/1.0.0/template.json"]
+    copied = json.loads((root / "templates" / "cover-round-table" / "template.json").read_text(encoding="utf-8"))
+    assert copied == cover()
+    assert build_registry.import_workflows(source) == []  # nothing new
+    for bad, problem in (
+        (cover(version="1.1.0", content=design(design={"layout": {"kind": "hexagons"}})), "layout.kind: one of"),
+        (cover(version="1.1.0", id="io.github.open-sonara.cover.other"), "templates.json lists it as"),
+        (cover(version="1.1.0", tags=["blend"]), "its tags and the ones templates.json lists differ"),
+    ):
+        file.write_text(json.dumps(bad), encoding="utf-8")
+        with pytest.raises(SystemExit, match=problem):
+            build_registry.import_workflows(source)
+    file.write_text(json.dumps(cover(description="Changed", content=design(description="Changed"))), encoding="utf-8")
+    with pytest.raises(SystemExit, match="bump"):
+        build_registry.import_workflows(source)
+    file.write_text(json.dumps(cover(version="1.1.0")), encoding="utf-8")
+    assert build_registry.import_workflows(source) == ["templates/cover-round-table/releases/1.1.0/template.json"]
+
+    key = Ed25519PrivateKey.generate()  # a throwaway key: the official one signs only at the integrator's build
+    pub = key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+    (root / "registry.pub").write_text(base64.b64encode(pub).decode() + "\n", encoding="ascii")
+    build_registry.template_entries(key)
+    entry = json.loads(
+        (root / "official" / "templates" / "io.github.open-sonara.cover.round-table.json").read_text(encoding="utf-8")
+    )
+    assert entry["kind"] == "blend_artwork" and entry["categories"] == ["blend", "participants"]
+    assert entry["requires"] == {"permissions": ["blend.use"], "modules": []}
+    assert entry["documentation"].endswith("/covers/round-table.json")
+    assert [r["version"] for r in entry["releases"]] == ["1.1.0", "1.0.0"]
+    assert entry["releases"][0]["minimum_sonara_version"] == "1.14.0"
+    (root / "entries").mkdir()
+    built, _, problems = build_registry.build()
+    assert problems == [] and len(json.loads(built)["entries"]) == 1
+    assert check_local_templates(root) == []
+
+
+def test_blend_artwork_template_kind_and_command_line(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    index = copy.deepcopy(GOOD)
+    index["entries"][1]["kind"] = "blend_artwork"
+    assert check_index(index) == [] and "blend_artwork" in build_registry.TEMPLATE_KINDS
+    good, bad = tmp_path / "good.json", tmp_path / "bad.json"
+    good.write_text(json.dumps(design()), encoding="utf-8")
+    bad.write_text(json.dumps(design(version=2)), encoding="utf-8")
+    assert main(["--design", str(good)]) == 0
+    assert main(["--design", str(good), "--design", str(bad)]) == 1
+    assert "bad.json.version: 1" in capsys.readouterr().err
