@@ -1,0 +1,179 @@
+{
+  "id": "io.github.open-sonara.flow.blend-archive-at-the-end",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Archive a Blend When It Ends",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "On the day you choose (after the party or the trip), keep the last playlist, make the Rewind of everything you listened to together, tell everyone and archive the Blend (Sonara 1.14.0 and later).",
+  "minimum_sonara_version": "1.14.0",
+  "tags": [
+    "blend",
+    "archive"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Archive a Blend When It Ends",
+    "description": "On the day you choose (after the party or the trip), keep the last playlist, make the Rewind of everything you listened to together, tell everyone and archive the Blend (Sonara 1.14.0 and later).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.14.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "end",
+          "type": "trigger.schedule",
+          "label": "The last day",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "once",
+            "at": "2030-01-01T10:00:00Z",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "keep",
+          "type": "action.blend.create_snapshot",
+          "label": "Keep the last playlist",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "title": "The last playlist"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "rewind",
+          "type": "action.blend.recap",
+          "label": "Rewind of everything",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "kind": "lifetime",
+            "wait": true,
+            "wait_timeout": 3600
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell",
+          "type": "action.blend.notify",
+          "label": "Say goodbye",
+          "position": {
+            "x": 900,
+            "y": 0
+          },
+          "config": {
+            "message": "This Blend is archived now. Its last playlist and its Rewind stay here.",
+            "key": "the-end",
+            "once_per": "ever"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "archive",
+          "type": "action.blend.archive",
+          "label": "Archive it",
+          "position": {
+            "x": 1200,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "end",
+          "source_port": "out",
+          "target": "keep",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "keep",
+          "source_port": "out",
+          "target": "rewind",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "rewind",
+          "source_port": "out",
+          "target": "tell",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "tell",
+          "source_port": "out",
+          "target": "archive",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Choose the day and, in each step, the Blend (one you own). An archived Blend can be restored at any time. A Blend with an end date of its own ends by itself; this adds the copy, the Rewind and the message.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 520,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "blend.use"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "end",
+        "field": "at"
+      },
+      {
+        "node_id": "keep",
+        "field": "blend_id"
+      },
+      {
+        "node_id": "rewind",
+        "field": "blend_id"
+      },
+      {
+        "node_id": "tell",
+        "field": "blend_id"
+      },
+      {
+        "node_id": "archive",
+        "field": "blend_id"
+      }
+    ]
+  }
+}

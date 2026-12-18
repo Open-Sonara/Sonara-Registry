@@ -1,0 +1,36 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.blend-refresh-on-join",
+  "name": "Refresh When Someone Joins",
+  "description": "When somebody joins one of your Blends, wait a little (so several people joining together count once) and make a new playlist with everyone's taste in it (Sonara 1.14.0 and later).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/blend-refresh-on-join.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-blend-refresh-on-join/releases/1.0.0/template.json",
+      "manifest_sha256": "18d986afa33b840e7b3117cf8a0043adf485e66d7464c064f5ec27fad1078bde",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.14.0",
+      "manifest_signature": "jHzRj9KWzesTaILm1r4xWA+m5f+tSDlwY5NWMSBfz9YocIznDD4J2CYzQc6rGO/9qJPSO40usVbD3FYGFd4IAw=="
+    }
+  ],
+  "categories": [
+    "blend",
+    "playlists"
+  ],
+  "requires": {
+    "permissions": [
+      "blend.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "bUUCEcFD9+RMUJavqO21SDcHsNe71rCStBEKAMRDCXQUDI37cj7TifFaR19OqboF+fTjFWjteD/qdrDlmLVECQ=="
+}

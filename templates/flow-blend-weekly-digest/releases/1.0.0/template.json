@@ -1,0 +1,92 @@
+{
+  "id": "io.github.open-sonara.flow.blend-weekly-digest",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Weekly Blend Digest",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Once a week, when a Blend has a new playlist, tell everyone in it what's new: how many tracks, how many of them are new and how well your music fits together (Sonara 1.14.0 and later).",
+  "minimum_sonara_version": "1.14.0",
+  "tags": [
+    "blend",
+    "reports"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Weekly Blend Digest",
+    "description": "Once a week, when a Blend has a new playlist, tell everyone in it what's new: how many tracks, how many of them are new and how well your music fits together (Sonara 1.14.0 and later).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.14.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "fresh",
+          "type": "trigger.blend.refreshed",
+          "label": "New playlist",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell",
+          "type": "action.blend.notify",
+          "label": "Tell the participants",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "blend_id": "{{trigger.blend_id}}",
+            "message": "This week's playlist has {{trigger.tracks}} tracks, {{trigger.new_tracks}} of them new. Musical compatibility: {{trigger.blend.compatibility | default(\"not enough data yet\")}}.",
+            "key": "weekly-digest",
+            "once_per": "week"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "fresh",
+          "source_port": "out",
+          "target": "tell",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "The first new playlist of a week is told, whatever the Blend's refresh settings are. People can turn messages from workflows off for the Blend. When several participants have this workflow, the message still comes once.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 520,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "blend.use"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

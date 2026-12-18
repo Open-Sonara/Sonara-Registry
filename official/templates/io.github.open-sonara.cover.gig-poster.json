@@ -1,0 +1,36 @@
+{
+  "type": "template",
+  "kind": "blend_artwork",
+  "id": "io.github.open-sonara.cover.gig-poster",
+  "name": "Gig poster",
+  "description": "The Blend's name in large letters on the colors of its main genre.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/covers/gig-poster.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/cover-gig-poster/releases/1.0.0/template.json",
+      "manifest_sha256": "78a5ddced374db1155afefb24ffd862dd0e3174a3dd010e4154ade122ef3b66c",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.14.0",
+      "manifest_signature": "bOT32AjCo45L3r0WGA96HAhi5EfO52uoYLpEH9UJrS8+M4PXn1XdKJOK90+hn8qU+zDf2rBkBbjG7su3BdnGBg=="
+    }
+  ],
+  "categories": [
+    "blend",
+    "minimal"
+  ],
+  "requires": {
+    "permissions": [
+      "blend.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "ShJ08YcSnugltgNOHIT/QNzv9HkqYSFZfilie90uU1ev7kcdJso7YTQLRJchN16Rk1mvfyQ1I0fkLI+u+4uVBw=="
+}

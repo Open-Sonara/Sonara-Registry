@@ -281,6 +281,114 @@
     },
     {
       "type": "template",
+      "kind": "blend_artwork",
+      "id": "io.github.open-sonara.cover.gig-poster",
+      "name": "Gig poster",
+      "description": "The Blend's name in large letters on the colors of its main genre.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/covers/gig-poster.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/cover-gig-poster/releases/1.0.0/template.json",
+          "manifest_sha256": "78a5ddced374db1155afefb24ffd862dd0e3174a3dd010e4154ade122ef3b66c",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.14.0",
+          "manifest_signature": "bOT32AjCo45L3r0WGA96HAhi5EfO52uoYLpEH9UJrS8+M4PXn1XdKJOK90+hn8qU+zDf2rBkBbjG7su3BdnGBg=="
+        }
+      ],
+      "categories": [
+        "blend",
+        "minimal"
+      ],
+      "requires": {
+        "permissions": [
+          "blend.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "ShJ08YcSnugltgNOHIT/QNzv9HkqYSFZfilie90uU1ev7kcdJso7YTQLRJchN16Rk1mvfyQ1I0fkLI+u+4uVBw=="
+    },
+    {
+      "type": "template",
+      "kind": "blend_artwork",
+      "id": "io.github.open-sonara.cover.record-shelf",
+      "name": "Record shelf",
+      "description": "Six covers from the playlist side by side like records on a shelf, with the Blend's name across the top.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/covers/record-shelf.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/cover-record-shelf/releases/1.0.0/template.json",
+          "manifest_sha256": "fc4fb94bc1f5242d8fbdb24140aeef7706f2f4124a6e8df629d285356b6d6975",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.14.0",
+          "manifest_signature": "82nN7R9CWYvcsLo17dQ5g50Mi2qrdKbuSLP9V98DARWHcY1S5+2+Pdysihy6JBXQlly62P0+nNWRIcDV6CkvCw=="
+        }
+      ],
+      "categories": [
+        "blend",
+        "covers"
+      ],
+      "requires": {
+        "permissions": [
+          "blend.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "n5VT/uZFwYzdJCtBDTnNKn4AxzsQwFM24zIxTLLzGekQWQzhdDPutpSpVSvOc9KLiWNhNP5Lz04FDB2EJtL+DQ=="
+    },
+    {
+      "type": "template",
+      "kind": "blend_artwork",
+      "id": "io.github.open-sonara.cover.round-table",
+      "name": "Round table",
+      "description": "A circle with the initials of everyone who shares their name in the Blend, in their colors. Everyone else is counted.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/covers/round-table.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/cover-round-table/releases/1.0.0/template.json",
+          "manifest_sha256": "112a4d7d37e39c76371ba65c4ba3754aac25d068ce487d4127986351e61bf558",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.14.0",
+          "manifest_signature": "xMNGrkNURz46qOtRm/GKANMGXa82lX6RNhXcil1VSOPnIGt1qJKzw89sDRoTEIsgOHK0hVKl0GmY5Wu5bgXfCQ=="
+        }
+      ],
+      "categories": [
+        "blend",
+        "participants"
+      ],
+      "requires": {
+        "permissions": [
+          "blend.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "DFeSKGGmmApVHe+kMBJlYQvoEZKKibVfq6wHovCMAIWbGKlAPe9nXe2M8e13qwmIszdqPOJZYzm16NpXLk+zBA=="
+    },
+    {
+      "type": "template",
       "kind": "workflow",
       "id": "io.github.open-sonara.flow.annual-musical-era",
       "name": "Annual Musical Era",
@@ -611,6 +719,190 @@
         "modules": []
       },
       "official_signature": "U5i8YMUw8p6Rn9MozWjdYJ/a/tjctQE/mH+pqv0DlaaQeGCWK8kK5THfcNmtDsOQErnMzFK+SLjGNRNOv+doCg=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.blend-archive-at-the-end",
+      "name": "Archive a Blend When It Ends",
+      "description": "On the day you choose (after the party or the trip), keep the last playlist, make the Rewind of everything you listened to together, tell everyone and archive the Blend (Sonara 1.14.0 and later).",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/blend-archive-at-the-end.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-blend-archive-at-the-end/releases/1.0.0/template.json",
+          "manifest_sha256": "d97617aab5ca1d059c3723b584836c0c22349a1bbb596a71499c7d2f27055dad",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.14.0",
+          "manifest_signature": "oZi7qV/LCikElcI4l5J+3oH9FeP5KfHKacvk7OB1q8LnjdCviYcD0ncxZdRpvva6AAqpkB7I38wkLJqsgwujDQ=="
+        }
+      ],
+      "categories": [
+        "blend",
+        "archive"
+      ],
+      "requires": {
+        "permissions": [
+          "blend.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "sf6jpOqD5XxRTyA0mLXwTc/SiGw2t8CTEDQHpOkxl8xvWiLgwgeeejCEfivb99G+qZ0T5Eu4AYwk+YH52eRdDQ=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.blend-ask-for-missing",
+      "name": "Ask for Missing Tracks",
+      "description": "When at least half of a Blend's participants like a discovery that isn't in the library, request it from an authorized source (Sonara 1.14.0 and later).",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/blend-ask-for-missing.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-blend-ask-for-missing/releases/1.0.0/template.json",
+          "manifest_sha256": "6db9317e5989620d7a01b379ac6dc608e164ae4ae4d7ad2bba9b768a53868a57",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.14.0",
+          "manifest_signature": "XpCi5c2hUL+Wq0iagKS6nyeJOt1yQyaPE34Vk2VIhvLuxVOI6WyIlONGwrmoKGssK0A+q0iBqZXWi7wakRygAw=="
+        }
+      ],
+      "categories": [
+        "blend",
+        "discovery",
+        "acquisition"
+      ],
+      "requires": {
+        "permissions": [
+          "blend.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "RQYiEdQjLW41DElOOfYP9kzn/TDQ692WRC6rhvp/UpxyBb/CtA4jqgLiFzFuGr16aSRyl5qCAPEY1/BzxXt5DA=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.blend-discovery-everyone-likes",
+      "name": "When Everyone Likes a Discovery",
+      "description": "When everyone in a Blend likes a discovery: request it from an authorized source if it isn't in the library, wait for it, look at its quality, put it into the Blend's shared favorites (or onto its watchlist when it didn't arrive or is below your quality profile) and tell the participants (Sonara 1.14.0 and later).",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/blend-discovery-everyone-likes.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-blend-discovery-everyone-likes/releases/1.0.0/template.json",
+          "manifest_sha256": "4b36123c5b2045317cf915e9de05134f8311c3f9cb9fcd27f2131b8a538fe5e6",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.14.0",
+          "manifest_signature": "W770Bu0TIcN4erj0aFKJYNXzu0A5S0F3ih+Navrm3eAiZp2+jcrrpqwinXx/l1isJSREo2KkSd/YzonjN/OKCQ=="
+        }
+      ],
+      "categories": [
+        "blend",
+        "discovery",
+        "acquisition"
+      ],
+      "requires": {
+        "permissions": [
+          "blend.use",
+          "collections.use",
+          "quality.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "5l5gsDLq0JQ8Yk6Nmp3gM8NX+AV5Qt6a6zPfJcUbCAtGKkoQAssrojAMhjWiMRWxnREuLvNJlHnnjmRXzg2CCg=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.blend-refresh-on-join",
+      "name": "Refresh When Someone Joins",
+      "description": "When somebody joins one of your Blends, wait a little (so several people joining together count once) and make a new playlist with everyone's taste in it (Sonara 1.14.0 and later).",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/blend-refresh-on-join.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-blend-refresh-on-join/releases/1.0.0/template.json",
+          "manifest_sha256": "18d986afa33b840e7b3117cf8a0043adf485e66d7464c064f5ec27fad1078bde",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.14.0",
+          "manifest_signature": "jHzRj9KWzesTaILm1r4xWA+m5f+tSDlwY5NWMSBfz9YocIznDD4J2CYzQc6rGO/9qJPSO40usVbD3FYGFd4IAw=="
+        }
+      ],
+      "categories": [
+        "blend",
+        "playlists"
+      ],
+      "requires": {
+        "permissions": [
+          "blend.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "bUUCEcFD9+RMUJavqO21SDcHsNe71rCStBEKAMRDCXQUDI37cj7TifFaR19OqboF+fTjFWjteD/qdrDlmLVECQ=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.blend-weekly-digest",
+      "name": "Weekly Blend Digest",
+      "description": "Once a week, when a Blend has a new playlist, tell everyone in it what's new: how many tracks, how many of them are new and how well your music fits together (Sonara 1.14.0 and later).",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/blend-weekly-digest.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-blend-weekly-digest/releases/1.0.0/template.json",
+          "manifest_sha256": "745a28447cec8421484fd726c732f5cc7d5711c80ffe06f04ae9448e3774819e",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.14.0",
+          "manifest_signature": "1Wx8ySIGaYJmq9R+q1lfI6CmboG4F0fin6rsk9GE2NiBfKvkzs7/jze0LgdZzaKrnAAeGroJrMwSgV1R5Pa1Aw=="
+        }
+      ],
+      "categories": [
+        "blend",
+        "reports"
+      ],
+      "requires": {
+        "permissions": [
+          "blend.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "9aTz3RkPgu79yoz4yZfvli9rmL72GYf3OiQ4exprwc40Bf455ZSNpedGMdBn3ituJcugeuPbWYvZ2P1VvihdCA=="
     },
     {
       "type": "template",

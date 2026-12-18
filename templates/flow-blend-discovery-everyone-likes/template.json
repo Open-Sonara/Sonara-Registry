@@ -1,0 +1,331 @@
+{
+  "id": "io.github.open-sonara.flow.blend-discovery-everyone-likes",
+  "type": "template",
+  "kind": "workflow",
+  "name": "When Everyone Likes a Discovery",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When everyone in a Blend likes a discovery: request it from an authorized source if it isn't in the library, wait for it, look at its quality, put it into the Blend's shared favorites (or onto its watchlist when it didn't arrive or is below your quality profile) and tell the participants (Sonara 1.14.0 and later).",
+  "minimum_sonara_version": "1.14.0",
+  "tags": [
+    "blend",
+    "discovery",
+    "acquisition"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "When Everyone Likes a Discovery",
+    "description": "When everyone in a Blend likes a discovery: request it from an authorized source if it isn't in the library, wait for it, look at its quality, put it into the Blend's shared favorites (or onto its watchlist when it didn't arrive or is below your quality profile) and tell the participants (Sonara 1.14.0 and later).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.14.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "liked",
+          "type": "trigger.blend.discovery_liked",
+          "label": "Everyone likes a discovery",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "filter": {
+              "all": [
+                {
+                  "field": "expr:trigger.participants",
+                  "op": "gte",
+                  "value": 2
+                },
+                {
+                  "field": "expr:trigger.likes >= trigger.participants",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "here",
+          "type": "logic.if",
+          "label": "In the library?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "field": "blend_track.available",
+              "op": "eq",
+              "value": true
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "ask",
+          "type": "action.blend.request_acquisition",
+          "label": "Request it",
+          "position": {
+            "x": 600,
+            "y": 200
+          },
+          "config": {
+            "discovery_id": "{{trigger.discovery_id}}"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "arrives",
+          "type": "logic.wait_until",
+          "label": "Wait for it",
+          "position": {
+            "x": 900,
+            "y": 200
+          },
+          "config": {
+            "condition": {
+              "field": "blend_track.available",
+              "op": "eq",
+              "value": true
+            },
+            "check_every": 3600,
+            "timeout": 1209600
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "look",
+          "type": "action.quality.analyze",
+          "label": "Look at its quality",
+          "position": {
+            "x": 1200,
+            "y": 0
+          },
+          "config": {
+            "track_id": "{{trigger.blend_track.track_id}}",
+            "all_files": false,
+            "wait": true,
+            "wait_timeout": 7200
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "good",
+          "type": "logic.if",
+          "label": "Good enough?",
+          "position": {
+            "x": 1500,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "not": {
+                "any": [
+                  {
+                    "field": "blend_track.quality_compliance",
+                    "op": "eq",
+                    "value": "temporary"
+                  },
+                  {
+                    "field": "blend_track.quality_compliance",
+                    "op": "eq",
+                    "value": "below_minimum"
+                  }
+                ]
+              }
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "favorites",
+          "type": "action.blend.add_to_collection",
+          "label": "Into shared favorites",
+          "position": {
+            "x": 1800,
+            "y": 0
+          },
+          "config": {
+            "blend_id": "{{trigger.blend_id}}",
+            "recording": "{{trigger.recording_key}}",
+            "into": "linked",
+            "role": "shared_favorites"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell",
+          "type": "action.blend.notify",
+          "label": "Tell the participants",
+          "position": {
+            "x": 2100,
+            "y": 0
+          },
+          "config": {
+            "blend_id": "{{trigger.blend_id}}",
+            "message": "Everyone likes it, and it's in our shared favorites now:",
+            "recording": "{{trigger.recording_key}}",
+            "key": "{{trigger.occurrence_id}}",
+            "once_per": "ever"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "watch",
+          "type": "action.blend.add_to_collection",
+          "label": "Onto the watchlist",
+          "position": {
+            "x": 1800,
+            "y": 400
+          },
+          "config": {
+            "blend_id": "{{trigger.blend_id}}",
+            "recording": "{{trigger.recording_key}}",
+            "into": "linked",
+            "role": "watchlist"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "later",
+          "type": "action.blend.notify",
+          "label": "Tell the participants",
+          "position": {
+            "x": 2100,
+            "y": 400
+          },
+          "config": {
+            "blend_id": "{{trigger.blend_id}}",
+            "message": "Everyone likes it. It's on our watchlist until there is a good copy:",
+            "recording": "{{trigger.recording_key}}",
+            "key": "{{trigger.occurrence_id}}",
+            "once_per": "ever"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "liked",
+          "source_port": "out",
+          "target": "here",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "here",
+          "source_port": "true",
+          "target": "look",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "here",
+          "source_port": "false",
+          "target": "ask",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "ask",
+          "source_port": "out",
+          "target": "arrives",
+          "target_port": "in"
+        },
+        {
+          "id": "e5",
+          "source": "arrives",
+          "source_port": "met",
+          "target": "look",
+          "target_port": "in"
+        },
+        {
+          "id": "e6",
+          "source": "arrives",
+          "source_port": "timeout",
+          "target": "watch",
+          "target_port": "in"
+        },
+        {
+          "id": "e7",
+          "source": "look",
+          "source_port": "out",
+          "target": "good",
+          "target_port": "in"
+        },
+        {
+          "id": "e8",
+          "source": "good",
+          "source_port": "true",
+          "target": "favorites",
+          "target_port": "in"
+        },
+        {
+          "id": "e9",
+          "source": "good",
+          "source_port": "false",
+          "target": "watch",
+          "target_port": "in"
+        },
+        {
+          "id": "e10",
+          "source": "favorites",
+          "source_port": "out",
+          "target": "tell",
+          "target_port": "in"
+        },
+        {
+          "id": "e11",
+          "source": "watch",
+          "source_port": "out",
+          "target": "later",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Create the collections “Shared favorites” and “Watchlist” on the Blend's Collections page first; you need to be allowed to edit them. The request is made as you, with your permission, limits and approvals; without permission for downloads it becomes a wishlist entry. One participant with this workflow is enough. When several have it, the track is still requested and everyone told only once.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 520,
+            "h": 180
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "blend.use",
+        "collections.use",
+        "quality.use"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

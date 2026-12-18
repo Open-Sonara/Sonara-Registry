@@ -1,0 +1,36 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.blend-archive-at-the-end",
+  "name": "Archive a Blend When It Ends",
+  "description": "On the day you choose (after the party or the trip), keep the last playlist, make the Rewind of everything you listened to together, tell everyone and archive the Blend (Sonara 1.14.0 and later).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/blend-archive-at-the-end.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-blend-archive-at-the-end/releases/1.0.0/template.json",
+      "manifest_sha256": "d97617aab5ca1d059c3723b584836c0c22349a1bbb596a71499c7d2f27055dad",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.14.0",
+      "manifest_signature": "oZi7qV/LCikElcI4l5J+3oH9FeP5KfHKacvk7OB1q8LnjdCviYcD0ncxZdRpvva6AAqpkB7I38wkLJqsgwujDQ=="
+    }
+  ],
+  "categories": [
+    "blend",
+    "archive"
+  ],
+  "requires": {
+    "permissions": [
+      "blend.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "sf6jpOqD5XxRTyA0mLXwTc/SiGw2t8CTEDQHpOkxl8xvWiLgwgeeejCEfivb99G+qZ0T5Eu4AYwk+YH52eRdDQ=="
+}

@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.blend-ask-for-missing",
+  "name": "Ask for Missing Tracks",
+  "description": "When at least half of a Blend's participants like a discovery that isn't in the library, request it from an authorized source (Sonara 1.14.0 and later).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/blend-ask-for-missing.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-blend-ask-for-missing/releases/1.0.0/template.json",
+      "manifest_sha256": "6db9317e5989620d7a01b379ac6dc608e164ae4ae4d7ad2bba9b768a53868a57",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.14.0",
+      "manifest_signature": "XpCi5c2hUL+Wq0iagKS6nyeJOt1yQyaPE34Vk2VIhvLuxVOI6WyIlONGwrmoKGssK0A+q0iBqZXWi7wakRygAw=="
+    }
+  ],
+  "categories": [
+    "blend",
+    "discovery",
+    "acquisition"
+  ],
+  "requires": {
+    "permissions": [
+      "blend.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "RQYiEdQjLW41DElOOfYP9kzn/TDQ692WRC6rhvp/UpxyBb/CtA4jqgLiFzFuGr16aSRyl5qCAPEY1/BzxXt5DA=="
+}

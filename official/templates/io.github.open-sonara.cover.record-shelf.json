@@ -1,0 +1,36 @@
+{
+  "type": "template",
+  "kind": "blend_artwork",
+  "id": "io.github.open-sonara.cover.record-shelf",
+  "name": "Record shelf",
+  "description": "Six covers from the playlist side by side like records on a shelf, with the Blend's name across the top.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/covers/record-shelf.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/cover-record-shelf/releases/1.0.0/template.json",
+      "manifest_sha256": "fc4fb94bc1f5242d8fbdb24140aeef7706f2f4124a6e8df629d285356b6d6975",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.14.0",
+      "manifest_signature": "82nN7R9CWYvcsLo17dQ5g50Mi2qrdKbuSLP9V98DARWHcY1S5+2+Pdysihy6JBXQlly62P0+nNWRIcDV6CkvCw=="
+    }
+  ],
+  "categories": [
+    "blend",
+    "covers"
+  ],
+  "requires": {
+    "permissions": [
+      "blend.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "n5VT/uZFwYzdJCtBDTnNKn4AxzsQwFM24zIxTLLzGekQWQzhdDPutpSpVSvOc9KLiWNhNP5Lz04FDB2EJtL+DQ=="
+}

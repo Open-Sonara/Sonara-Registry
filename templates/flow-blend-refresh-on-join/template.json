@@ -1,0 +1,111 @@
+{
+  "id": "io.github.open-sonara.flow.blend-refresh-on-join",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Refresh When Someone Joins",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When somebody joins one of your Blends, wait a little (so several people joining together count once) and make a new playlist with everyone's taste in it (Sonara 1.14.0 and later).",
+  "minimum_sonara_version": "1.14.0",
+  "tags": [
+    "blend",
+    "playlists"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Refresh When Someone Joins",
+    "description": "When somebody joins one of your Blends, wait a little (so several people joining together count once) and make a new playlist with everyone's taste in it (Sonara 1.14.0 and later).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.14.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "joined",
+          "type": "trigger.blend.member_joined",
+          "label": "Someone joins",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "settle",
+          "type": "logic.wait",
+          "label": "Let others join too",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "duration": 900
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "refresh",
+          "type": "action.blend.refresh",
+          "label": "New playlist",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "blend_id": "{{trigger.blend_id}}",
+            "wait": false
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "joined",
+          "source_port": "out",
+          "target": "settle",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "settle",
+          "source_port": "out",
+          "target": "refresh",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "For Blends whose own refresh when someone joins is turned off in their settings. If the playlist is up to date by then, nothing happens. You need a role that may refresh the Blend.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 520,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "blend.use"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

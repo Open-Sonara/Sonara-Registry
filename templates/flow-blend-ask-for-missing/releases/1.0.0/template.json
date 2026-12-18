@@ -1,0 +1,110 @@
+{
+  "id": "io.github.open-sonara.flow.blend-ask-for-missing",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Ask for Missing Tracks",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When at least half of a Blend's participants like a discovery that isn't in the library, request it from an authorized source (Sonara 1.14.0 and later).",
+  "minimum_sonara_version": "1.14.0",
+  "tags": [
+    "blend",
+    "discovery",
+    "acquisition"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Ask for Missing Tracks",
+    "description": "When at least half of a Blend's participants like a discovery that isn't in the library, request it from an authorized source (Sonara 1.14.0 and later).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.14.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "liked",
+          "type": "trigger.blend.discovery_liked",
+          "label": "Half of us like it",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "filter": {
+              "all": [
+                {
+                  "field": "expr:trigger.likes >= 2 and trigger.likes * 2 >= trigger.participants",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "blend_track.available",
+                  "op": "eq",
+                  "value": false
+                },
+                {
+                  "field": "blend_track.discovery_status",
+                  "op": "eq",
+                  "value": "new"
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "ask",
+          "type": "action.blend.request_acquisition",
+          "label": "Request it",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "discovery_id": "{{trigger.discovery_id}}"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "liked",
+          "source_port": "out",
+          "target": "ask",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "The request is made as you: your permission, limits and quality rules apply, and an approval where the server asks for one. Without permission for downloads it becomes a wishlist entry. At most as many requests a day as this workflow's daily acquisitions allow.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 520,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "blend.use"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

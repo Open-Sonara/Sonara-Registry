@@ -1,0 +1,49 @@
+{
+  "id": "io.github.open-sonara.cover.round-table",
+  "type": "template",
+  "kind": "blend_artwork",
+  "name": "Round table",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "A circle with the initials of everyone who shares their name in the Blend, in their colors. Everyone else is counted.",
+  "sonara_api_version": "1",
+  "minimum_sonara_version": "1.14.0",
+  "tags": [
+    "blend",
+    "participants"
+  ],
+  "content": {
+    "format": "sonara.blend_artwork",
+    "version": 1,
+    "name": "Round table",
+    "description": "A circle with the initials of everyone who shares their name in the Blend, in their colors. Everyone else is counted.",
+    "design": {
+      "layout": {
+        "kind": "circles",
+        "tiles": 12,
+        "gap": 24,
+        "margin": 70,
+        "radius": 0
+      },
+      "sources": [
+        "initials",
+        "artists",
+        "covers"
+      ],
+      "gradient": {
+        "source": "participants",
+        "colors": [],
+        "angle": 160,
+        "shade": 30
+      },
+      "text": {
+        "show": true,
+        "position": "top",
+        "align": "center",
+        "size": "small",
+        "color": "#ffffff"
+      }
+    }
+  }
+}
