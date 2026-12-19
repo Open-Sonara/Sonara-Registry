@@ -649,3 +649,296 @@ def test_blend_artwork_template_kind_and_command_line(tmp_path: Path, capsys: py
     assert main(["--design", str(good)]) == 0
     assert main(["--design", str(good), "--design", str(bad)]) == 1
     assert "bad.json.version: 1" in capsys.readouterr().err
+
+
+def dashboard(**extra: object) -> dict:
+    """A dashboard as Sonara Insights exports it (the content of an insights_dashboard template)."""
+    return {"format": "sonara-insights", "format_version": 1, "kind": "dashboard", "name": "Listening habits",
+            "description": "How you listen.", "icon": "chart-line",
+            "config": {"period": {"preset": "last_90"}, "compare": "previous", "sections": [
+                {"title": "How it ends", "widgets": [
+                    {"id": "rates", "type": "line", "title": "Week by week", "size": {"w": 4, "h": 1},
+                     "query": {"dataset": "listening", "metrics": ["completion_rate", "skip_rate"],
+                               "dimensions": ["week"]}},
+                    {"id": "endings", "type": "donut", "size": {"w": 2, "h": 2}, "query": {
+                        "dataset": "listening", "metrics": ["starts"], "dimensions": ["outcome"], "limit": 5,
+                        "other": True, "sort": [{"by": "starts", "direction": "desc"}],
+                        "filters": {"all": [{"field": "network", "op": "eq", "value": "remote"},
+                                            {"not": {"field": "year", "op": "between", "value": [1990, 1999]}}]}}},
+                    {"id": "top", "type": "bar", "preset": "top_artists", "compare": "none",
+                     "filters": {"field": "artist", "op": "in", "value": ["@1"]}},
+                    {"id": "words", "type": "text", "options": {"text": "Plays count from half a minute."}}]}]},
+            "entities": {"@1": {"kind": "artist", "name": "Alpha", "by": None, "mbid": None}},
+            "min_sonara": "1.15.0", **extra}  # fmt: skip
+
+
+def report(**extra: object) -> dict:
+    """A report as Sonara Insights exports it, with a suggested schedule."""
+    return {"format": "sonara-insights", "format_version": 1, "kind": "report", "name": "My month in music",
+            "description": "The month that just ended.",
+            "config": {"period": {"preset": "last_month"}, "widgets": [
+                {"id": "tracks", "type": "table", "title": "Tracks of the month", "size": {"w": 4, "h": 2},
+                 "query": {"dataset": "listening", "metrics": ["plays"], "dimensions": ["track"], "limit": 20}}]},
+            "schedule": {"mode": "monthly", "time": "06:00", "day_of_month": 1}, "min_sonara": "1.15.0",
+            **extra}  # fmt: skip
+
+
+def card(**extra: object) -> dict:
+    """A statistics card design (the content of an insights_card template)."""
+    return {"format": "sonara.insights_card", "version": 1, "name": "Liner notes", "description": "Cream on green.",
+            "design": {"format": "square", "layout": "poster", "align": "left", "artwork": "tile",
+                       "colors": {"background": ["#12392c", "#0c2a21"], "angle": 180, "text": "#f7efd9",
+                                  "accent": "#e8b13f"},
+                       "show_period": True, "show_name": False, "show_mark": True}, **extra}  # fmt: skip
+
+
+def insights_template(content: dict, kind: str, name: str, **extra: object) -> dict:
+    """An official Insights template as Sonara-Templates keeps it: the whole template."""
+    return {"id": f"io.github.open-sonara.{kind.removeprefix('insights_')}.{name}", "type": "template", "kind": kind,
+            "name": content["name"], "version": "1.0.0", "author": "Zoey Hart", "license": "AGPL-3.0-or-later",
+            "description": content["description"], "sonara_api_version": "1", "minimum_sonara_version": "1.15.0",
+            "tags": ["insights"], "content": content, **extra}  # fmt: skip
+
+
+def test_insights_dashboards_and_reports_are_checked() -> None:
+    """Sonara Insights (Phase 43): a dashboard or a report is a definition Sonara could read, without an id or a time
+    zone of one server."""
+    from check_registry import TEMPLATE_KINDS, check_insights, check_template_manifest
+
+    assert check_insights("i", dashboard(), "dashboard") == [] and check_insights("i", report(), "report") == []
+    assert check_insights("i", dashboard(config={}), "dashboard") == []  # an empty page to start from
+    for kind in ("insights_dashboard", "insights_report", "insights_card"):
+        assert kind in TEMPLATE_KINDS and kind in build_registry.TEMPLATE_KINDS
+        assert build_registry.KIND_PERMISSIONS[kind] == ["insights.use"]
+    for kind, content in (("insights_dashboard", dashboard()), ("insights_report", report()), ("insights_card", card())):
+        manifest = {"id": "io.example.insights.mine", "kind": kind, "version": "1.0.0", "content": content}
+        assert check_template_manifest("t", manifest) == []
+        assert check_template_manifest("t", {**manifest, "content": {**content, "extra": 1}}) == [
+            "t.content.extra: unknown field"
+        ]
+    wrong = {"id": "io.example.insights.mine", "kind": "insights_report", "version": "1.0.0", "content": dashboard()}
+    assert check_template_manifest("t", wrong) == ['t.content.kind: "report"']
+
+    def widget(n: int = 0, **changes: object) -> dict:
+        body = copy.deepcopy(dashboard())
+        body["config"]["sections"][0]["widgets"][n].update(changes)
+        return body
+
+    def query(**changes: object) -> dict:
+        body = copy.deepcopy(dashboard())
+        body["config"]["sections"][0]["widgets"][0]["query"].update(changes)
+        return body
+
+    def config(**changes: object) -> dict:
+        return dashboard(config={**copy.deepcopy(dashboard()["config"]), **changes})
+
+    def filtered(value: object) -> dict:
+        return config(filters=value)
+
+    deep: dict = {"field": "genre", "op": "empty"}
+    for _ in range(6):
+        deep = {"not": deep}
+    here = "i.config.sections[0].widgets[0]"
+    cases = (
+        ("x", "a dashboard file"),
+        (dashboard(format="sonara-flow"), 'i.format: "sonara-insights"'),
+        (dashboard(format_version=2), "i.format_version: 1"),
+        (dashboard(format_version=True), "i.format_version: 1"),
+        (dashboard(name="x" * 121), "i.name: 1 to 120"),
+        (dashboard(min_sonara="soon"), "i.min_sonara: a version like"),
+        (dashboard(schedule={"mode": "daily"}), "only reports have one"),
+        (dashboard(entities=[]), "i.entities: an object of at most 500"),
+        (dashboard(entities={"@1": {"kind": "artist", "name": "Alpha", "id": 7}}), "i.entities.@1.id: unknown field"),
+        (dashboard(entities={}), "@1 isn't one of the file's entities"),
+        (config(period={"preset": "last_decade"}), "i.config.period.preset: one of today"),
+        (config(period={"preset": "year", "spec": "year:2015"}), "one of preset, from and to, or spec"),
+        (config(period={"from": "2026-03-02", "to": "2026-03-01"}), "days like 2026-03-02"),
+        (config(compare="none"), "i.config.compare: previous, year_before or a period"),
+        (config(columns=3), "i.config.columns: 4"),
+        (config(widgets=[]), "i.config.widgets: unknown field"),
+        (config(sections=[{"title": "", "widgets": []}] * 21), "i.config.sections: at most 20"),
+        (config(sections=[{"widgets": [{"id": f"w{n}", "type": "bar", "preset": "top_artists"} for n in range(41)]}]),
+         "at most 40 widgets"),
+        (widget(id="endings"), "the id of another widget here"),
+        (widget(id="a b"), f"{here}.id"),
+        (widget(type="pie"), f"{here}.type: one of stat, line"),
+        (widget(size={"w": 5, "h": 1}), f"{here}.size.w: a whole number from 1 to 4"),
+        (widget(size={"w": "4"}), f"{here}.size.w"),
+        (widget(html="<b>"), f"{here}.html: unknown field"),
+        (widget(preset="top_artists"), "either a question (query) or a ready-made one (preset)"),
+        (widget(options={"text": "x"}), "a text widget has a text, and only that kind"),
+        (widget(options={"module": {"module_id": "io.example.x", "key": "a"}}), "a module's widget says which module"),
+        (widget(options={"metric": "plays"}), f"{here}.options.metric: one of the numbers"),
+        (widget(type="donut", query={"dataset": "listening", "metrics": ["plays"]}), "donut takes 1 groupings, not 0"),
+        (widget(type="scatter", query={"dataset": "x", "metrics": ["a"], "dimensions": ["b"]}), "takes 2 to 6 numbers"),
+        (widget(3, filters={"field": "genre", "op": "empty"}), "asks nothing"),
+        (query(period={"preset": "year"}), "belongs to the widget or to the whole page"),
+        (query(sql="select 1"), f"{here}.query.sql: unknown field"),
+        (query(dataset="Listening; drop"), f"{here}.query.dataset"),
+        (query(metrics=[]), f"{here}.query.metrics: 1 to 6 keys"),
+        (query(metrics=["plays", "plays"]), "each one once"),
+        (query(dimensions=["a", "b", "c", "d"]), f"{here}.query.dimensions: 0 to 3 keys"),
+        (query(limit=501), f"{here}.query.limit: a whole number from 1 to 500"),
+        (query(sort=[{"by": "plays"}]), f"{here}.query.sort: by one of its numbers or groupings"),
+        (query(sort=[{"by": "skip_rate", "direction": "up"}]), f"{here}.query.sort: at most 3"),
+        (filtered({"all": [], "any": []}), "exactly one of all, any and not"),
+        (filtered({"field": "genre", "op": "like", "value": "x"}), "i.config.filters.op: one of eq"),
+        (filtered({"field": "genre", "op": "in", "value": "x"}), "a list of 1 to 200 values"),
+        (filtered({"field": "genre", "op": "eq", "value": ["x"]}), "i.config.filters.value: one value"),
+        (filtered({"field": "genre", "op": "empty", "value": 1}), "takes no value"),
+        (filtered(deep), "at most 5 levels deep"),
+        (filtered({"all": [{"field": "genre", "op": "empty"}] * 61}), "at most 60 conditions"),
+        (filtered({"field": "device", "op": "eq", "value": "0f8fad5b-d9cb-469f-a165-70867728950e"}), "a UUID"),
+        (widget(3, options={"text": "x" * 4001}), "at most 4000 characters"),
+    )
+    for body, problem in cases:
+        found = check_insights("i", body, "dashboard")
+        assert any(problem in p for p in found), (problem, found)
+
+    daily = {"mode": "daily", "time": "06:00"}
+    cases = (
+        (report(config={"widgets": []}), "1 to 40 widgets"),
+        (report(config={"sections": []}), "i.config.sections: unknown field"),
+        (report(schedule={"mode": "hourly"}), "i.schedule: an object whose mode is one of daily"),
+        (report(schedule={**daily, "timezone": "Europe/Paris"}), "i.schedule.timezone: the time zone is the one of"),
+        (report(schedule={**daily, "time": "25:00"}), "i.schedule.time: a time like 08:00"),
+        (report(schedule={**daily, "days": ["mon"]}), "i.schedule.days: not part of a daily schedule"),
+        (report(schedule={"mode": "weekly", "days": ["someday"]}), "i.schedule.days: at least one of mon"),
+        (report(schedule={"mode": "monthly", "day_of_month": 32}), "i.schedule.day_of_month"),
+        (report(schedule={"mode": "yearly", "month": 2, "day_of_month": 30}), "month 2 has no day 30"),
+        (report(schedule={"mode": "cron", "cron": "0 8 * *"}), "i.schedule.cron"),
+    )
+    for body, problem in cases:
+        found = check_insights("i", body, "report")
+        assert any(problem in p for p in found), (problem, found)
+    for schedule in (None, daily, {"mode": "weekly", "days": ["fri"]}, {"mode": "cron", "cron": "0 8 * * 1"},
+                     {"mode": "yearly", "month": 2, "day_of_month": 29}):  # fmt: skip
+        assert check_insights("i", report(schedule=schedule), "report") == []
+
+
+def test_insights_cards_are_checked() -> None:
+    """A card design holds what Sonara's render/cards.py knows and nothing else, and its colors can be read, also where
+    two backgrounds run into each other."""
+    from check_registry import check_card
+
+    assert check_card("c", card()) == []
+    assert check_card("c", card(design={})) == []  # every part has a default
+
+    def design(**changes: object) -> dict:
+        return card(design={**card()["design"], **changes})
+
+    def colors(**changes: object) -> dict:
+        return design(colors={**card()["design"]["colors"], **changes})
+
+    cases = (
+        ("x", "a statistics card file"),
+        (card(format="sonara.blend_artwork"), 'c.format: "sonara.insights_card"'),
+        (card(version=2), "c.version: 1"),
+        (card(version=True), "c.version: 1"),
+        (card(svg="<svg/>"), "c.svg: unknown field"),
+        (card(name=" \u200b"), "c.name: 1 to 100"),
+        (card(description="x" * 17000), "at most 16 KB"),
+        (card(design=None), "c.design: an object"),
+        (design(image="https://example.com/a.png"), "c.design.image: unknown field"),
+        (design(format="banner"), "c.design.format: one of story, square, wide"),
+        (design(layout=None), "c.design.layout: one of stack, poster"),
+        (design(show_name="yes"), "c.design.show_name: true or false"),
+        (design(colors=[]), "c.design.colors: an object"),
+        (colors(angle=360), "c.design.colors.angle: a whole number from 0 to 359"),
+        (colors(background=[]), "c.design.colors.background: 1 to 3 colors"),
+        (colors(background=["#12392c"] * 4), "c.design.colors.background: 1 to 3 colors"),
+        (colors(text="cream"), "c.design.colors.text: a color like"),
+        (colors(border="#ffffff"), "c.design.colors.border: unknown field"),
+        (colors(text="#3a6a58"), "c.design.colors.text: too close to the background"),
+        (colors(accent="#1d4a3b"), "needs 3:1"),
+        # black can be read on the red and on the green, but not on the brown between them
+        (colors(background=["#ff0000", "#00a000"], text="#000000"), "c.design.colors.text: too close"),
+    )
+    for body, problem in cases:
+        found = check_card("c", body)
+        assert any(problem in p for p in found), (problem, found)
+    for alone in ("#ff0000", "#00a000"):
+        assert check_card("c", colors(background=[alone], text="#000000", accent="#000000")) == []
+
+
+def test_official_insights_templates_are_checked() -> None:
+    """The official ones are whole templates for Sonara 1.15.0 or later that name nothing of one server."""
+    from check_registry import check_insights_template
+
+    page = insights_template(dashboard(), "insights_dashboard", "habits")
+    assert check_insights_template("t", page, "io.github.open-sonara.dashboard.habits", "insights_dashboard") == []
+    assert check_insights_template("t", insights_template(report(), "insights_report", "month")) == []
+    assert check_insights_template("t", insights_template(card(), "insights_card", "liner-notes")) == []
+    nameless = dashboard(entities={"@1": {"kind": "device", "name": None}})
+    linked = copy.deepcopy(dashboard())
+    linked["config"]["sections"][0]["widgets"][3]["options"]["text"] = "See https://music.example.org"
+    cases = (
+        ({**page, "kind": "blend_artwork"}, "t.kind: insights_dashboard", "insights_dashboard"),
+        ({**page, "kind": ["insights_card"]}, "t.kind: insights_dashboard, insights_report, insights_card", None),
+        ({**page, "minimum_sonara_version": "1.14.0"}, "1.15.0 or later (Sonara Insights came with 1.15.0)", None),
+        ({k: v for k, v in page.items() if k != "minimum_sonara_version"}, "1.15.0 or later", None),
+        ({**page, "license": "MIT"}, "t.license: AGPL-3.0-or-later", None),
+        ({**page, "name": "Other"}, "t.content.name: the same as the template's name", None),
+        ({**page, "content": dashboard(min_sonara="1.16.0")}, "t.content.min_sonara: the same as", None),
+        ({**page, "content": nameless}, "t.content.entities.@1: a name", None),
+        ({**page, "content": linked}, "t.content: holds an address", None),
+        ({**page, "content": None}, "t.content: a dashboard file", None),
+    )
+    for body, problem, kind in cases:
+        found = check_insights_template("t", body, None, kind)
+        assert any(problem in p for p in found), (problem, found)
+
+
+def test_insights_templates_are_copied_in_from_sonara_templates(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The official dashboards, reports and card designs are whole templates (using one needs insights.use), copied as
+    they are into folders of their own; a file in the wrong list stops the build."""
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+    source, root = tmp_path / "Sonara-Templates", tmp_path / "registry"
+    (root / "templates").mkdir(parents=True)
+    (root / "entries").mkdir()
+    listing: dict[str, list] = {"templates": []}
+    made = {}
+    for key, kind, content in (("dashboards", "insights_dashboard", dashboard()), ("reports", "insights_report", report()),
+                               ("cards", "insights_card", card())):  # fmt: skip
+        (source / key).mkdir(parents=True)
+        made[key] = insights_template(content, kind, "mine")
+        (source / key / "mine.json").write_text(json.dumps(made[key]), encoding="utf-8")
+        listing[key] = [{"id": made[key]["id"], "file": f"{key}/mine.json", "tags": ["insights"]}]
+    (source / "templates.json").write_text(json.dumps(listing), encoding="utf-8")
+    monkeypatch.setattr(build_registry, "ROOT", root)
+    assert build_registry.import_workflows(source) == [
+        f"templates/{one}-mine/releases/1.0.0/template.json" for one in ("dashboard", "report", "card")
+    ]
+    assert json.loads((root / "templates/report-mine/template.json").read_text(encoding="utf-8")) == made["reports"]
+    assert build_registry.import_workflows(source) == []  # nothing new
+    (source / "cards" / "mine.json").write_text(json.dumps({**made["reports"], "id": made["cards"]["id"]}), encoding="utf-8")
+    with pytest.raises(SystemExit, match=r"cards/mine.json.kind: insights_card"):
+        build_registry.import_workflows(source)
+
+    key = Ed25519PrivateKey.generate()  # a throwaway key: the official one signs only at the integrator's build
+    pub = key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+    (root / "registry.pub").write_text(base64.b64encode(pub).decode() + "\n", encoding="ascii")
+    build_registry.template_entries(key)
+    built, _, problems = build_registry.build()
+    entries = {e["kind"]: e for e in json.loads(built)["entries"]}
+    assert problems == [] and set(entries) == {"insights_dashboard", "insights_report", "insights_card"}
+    for kind, folder in (("insights_dashboard", "dashboards"), ("insights_report", "reports"), ("insights_card", "cards")):
+        assert entries[kind]["requires"] == {"permissions": ["insights.use"], "modules": []}
+        assert entries[kind]["documentation"].endswith(f"/{folder}/mine.json")
+        assert entries[kind]["categories"] == ["insights"]
+        assert entries[kind]["releases"][0]["minimum_sonara_version"] == "1.15.0"
+    assert check_index(json.loads(built)) == [] and check_local_templates(root) == []
+
+
+def test_insights_files_on_the_command_line(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    good = []
+    for name, body in (("dashboard", dashboard()), ("report", report()), ("card", card())):
+        good += ["--insights", str(tmp_path / f"{name}.json")]
+        (tmp_path / f"{name}.json").write_text(json.dumps(body), encoding="utf-8")
+    assert main(good) == 0 and "3 Insights files, 0 problems" in capsys.readouterr().out
+    bad = tmp_path / "bad.json"
+    bad.write_text(json.dumps(report(config={"widgets": []})), encoding="utf-8")
+    assert main([*good, "--insights", str(bad)]) == 1
+    assert "bad.json.config: 1 to 40 widgets" in capsys.readouterr().err
