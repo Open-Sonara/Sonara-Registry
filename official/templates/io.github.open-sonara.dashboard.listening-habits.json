@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "insights_dashboard",
+  "id": "io.github.open-sonara.dashboard.listening-habits",
+  "name": "Listening habits",
+  "description": "How you listen rather than what: when you sit down and for how long, what you hear to the end and what you skip, what you play on repeat and what you start it from.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/dashboards/listening-habits.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/dashboard-listening-habits/releases/1.0.0/template.json",
+      "manifest_sha256": "8aa357cd2bb0e25799a786231af67dc5e7ee059bc7d0c25c4844c58b54894de6",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.15.0",
+      "manifest_signature": "utnGMaRoW41SWdUsOqKyukpbTnntP53XkQy6CQIinC3UiMVVckV55kJfIBE68ycP/C81giLCGFo9ZrVIbK+ZDA=="
+    }
+  ],
+  "categories": [
+    "insights",
+    "listening",
+    "habits"
+  ],
+  "requires": {
+    "permissions": [
+      "insights.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "522HySe1oxgbv72t4NsYZv8RT8WqXMiQryQ8t4ZverSDPpuMiHCpB5DEL50Zi1v0kw8quWGnIBCbfAZZV4ykCg=="
+}

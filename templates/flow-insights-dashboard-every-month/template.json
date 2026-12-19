@@ -1,0 +1,102 @@
+{
+  "id": "io.github.open-sonara.flow.insights-dashboard-every-month",
+  "type": "template",
+  "kind": "workflow",
+  "name": "A Dashboard, Every Month",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "On the first of every month, keep one of your dashboards as it is at that moment, so you can look back at it later. The numbers in it stay as they were, also when the dashboard changes.",
+  "minimum_sonara_version": "1.15.0",
+  "tags": [
+    "insights",
+    "reports"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "A Dashboard, Every Month",
+    "description": "On the first of every month, keep one of your dashboards as it is at that moment, so you can look back at it later. The numbers in it stay as they were, also when the dashboard changes.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.15.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "monthly",
+          "type": "trigger.schedule",
+          "label": "On the 1st",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "monthly",
+            "day_of_month": 1,
+            "time": "05:00",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "keep",
+          "type": "action.insights.dashboard_snapshot",
+          "label": "Keep the dashboard",
+          "position": {
+            "x": 280,
+            "y": 0
+          },
+          "config": {
+            "dashboard_id": null,
+            "title": "{{execution.started_at | date(\"%Y-%m\")}}",
+            "keep": true,
+            "notify": true
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "monthly",
+          "source_port": "out",
+          "target": "keep",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Choose one of your dashboards, and set the schedule's time zone to yours. For the month that just ended, the dashboard's period has to be “last month”. Snapshots are under Insights → Reports until you delete them.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 520,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "insights.use"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "keep",
+        "field": "dashboard_id"
+      }
+    ]
+  }
+}

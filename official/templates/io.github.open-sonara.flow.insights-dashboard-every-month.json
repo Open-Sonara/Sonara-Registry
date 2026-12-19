@@ -1,0 +1,36 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.insights-dashboard-every-month",
+  "name": "A Dashboard, Every Month",
+  "description": "On the first of every month, keep one of your dashboards as it is at that moment, so you can look back at it later. The numbers in it stay as they were, also when the dashboard changes.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/insights-dashboard-every-month.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-insights-dashboard-every-month/releases/1.0.0/template.json",
+      "manifest_sha256": "9efc3bc63d6264e9908c6dbd06a3dd7684f817df241db407f5afa39699e578cd",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.15.0",
+      "manifest_signature": "SCpzSBGgY4XJFuuWlwDFxdZSiRTyyNZ9gMqPqjZ+H04M5iDMR6IZNZCy9UlIy/CQDCtFLFCFBFOt6KCnYq2xDw=="
+    }
+  ],
+  "categories": [
+    "insights",
+    "reports"
+  ],
+  "requires": {
+    "permissions": [
+      "insights.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "ghN1Ov7is93oSfTR5yGseeduBRVUM4e2RsCdz2DM8ETHzpKhVH+trBnIp6As4sXhFnMtU/CdSmPTMKO8uwOcBQ=="
+}

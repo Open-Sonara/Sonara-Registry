@@ -1,0 +1,164 @@
+{
+  "id": "io.github.open-sonara.flow.insights-playlist-from-report",
+  "type": "template",
+  "kind": "workflow",
+  "name": "A Playlist from Every Report",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Whenever a report you choose is ready and lists at least ten tracks, fill a playlist of yours with them. Let the report run by itself every week or month and the playlist follows it.",
+  "minimum_sonara_version": "1.15.0",
+  "tags": [
+    "insights",
+    "playlists",
+    "reports"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "A Playlist from Every Report",
+    "description": "Whenever a report you choose is ready and lists at least ten tracks, fill a playlist of yours with them. Let the report run by itself every week or month and the playlist follows it.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.15.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "ready",
+          "type": "trigger.insights.report_ready",
+          "label": "Report ready",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "this",
+          "type": "logic.if",
+          "label": "The report I chose?",
+          "position": {
+            "x": 280,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "field": "expr:report.title",
+              "op": "eq",
+              "value": "{{vars.report}}"
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "enough",
+          "type": "condition.insights.report_number",
+          "label": "At least ten?",
+          "position": {
+            "x": 560,
+            "y": 0
+          },
+          "config": {
+            "run_id": "{{trigger.run_id}}",
+            "widget": "{{vars.widget}}",
+            "metric": "rows",
+            "measure": "value",
+            "operator": "gte",
+            "amount": 10
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "playlist",
+          "type": "action.insights.playlist_from_report",
+          "label": "Make the playlist",
+          "position": {
+            "x": 840,
+            "y": 0
+          },
+          "config": {
+            "run_id": "{{trigger.run_id}}",
+            "widget": "{{vars.widget}}",
+            "playlist_id": null,
+            "name": "{{report.title}}",
+            "limit": 100
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "ready",
+          "source_port": "out",
+          "target": "this",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "this",
+          "source_port": "true",
+          "target": "enough",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "enough",
+          "source_port": "true",
+          "target": "playlist",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Choose a playlist of yours that is filled again each time: its tracks are replaced. Without one, every report makes a new private playlist. The report's widget has to list tracks.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 520,
+            "h": 140
+          }
+        }
+      ],
+      "variables": [
+        {
+          "name": "report",
+          "type": "text",
+          "value": "Top 20 nightcore tracks listened to remotely",
+          "description": "The report's name."
+        },
+        {
+          "name": "widget",
+          "type": "text",
+          "value": "w1",
+          "description": "The id of the widget with the tracks. In Sonara's own report templates the first one is w1."
+        }
+      ]
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "insights.use",
+        "playlists.create"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "playlist",
+        "field": "playlist_id"
+      }
+    ]
+  }
+}

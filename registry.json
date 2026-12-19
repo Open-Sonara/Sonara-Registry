@@ -281,6 +281,117 @@
     },
     {
       "type": "template",
+      "kind": "insights_card",
+      "id": "io.github.open-sonara.card.liner-notes",
+      "name": "Liner notes",
+      "description": "Cream words on bottle green with mustard bars, like the inside of a record sleeve. Square.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/cards/liner-notes.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/card-liner-notes/releases/1.0.0/template.json",
+          "manifest_sha256": "b28222beaf9cea18c54a91a55ec849f14dd64aa56a43b4df1958e7f124e62120",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.15.0",
+          "manifest_signature": "wggnwMg+r4qQvnzuVlfJ8rpPJCYHzR8fyRexh8G7Se/aQJ+psPSFOc375pJWjr12eEDNuD3acdJFfGTPhUhYCw=="
+        }
+      ],
+      "categories": [
+        "insights",
+        "cards",
+        "dark"
+      ],
+      "requires": {
+        "permissions": [
+          "insights.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "OKrf0QGKoav8rLx3nl8Ky+PF74x+oh/k1tvUuCxll6E1FVXwwlxKGyCrB4aPwa5R0+1KW+Cu7lI/qXGo44C7AQ=="
+    },
+    {
+      "type": "template",
+      "kind": "insights_card",
+      "id": "io.github.open-sonara.card.neon-night",
+      "name": "Neon night",
+      "description": "Large centered words on violet and midnight blue, with the artwork blurred behind them and cyan bars. Tall, for stories.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/cards/neon-night.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/card-neon-night/releases/1.0.0/template.json",
+          "manifest_sha256": "0c3b4aa7439539d37bcbb970ef70c68491d4626213288a7b6e63f4f37bb7161a",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.15.0",
+          "manifest_signature": "6GLqHAbCXEF/BHsEokcj65mD2I6OL71pP9UuaEC3X43hlQm7jUbEJj+RlJewsqQsI8N1llVEAYRmkjSTQLLnDQ=="
+        }
+      ],
+      "categories": [
+        "insights",
+        "cards",
+        "dark"
+      ],
+      "requires": {
+        "permissions": [
+          "insights.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "KGHrNXphH1HpUarec2ypZEJaP/eAhBGiaBAVucXu6BW39P/eBcTf29IxVoUdJeM53gQ1u1onfZkSOATCsbE0CQ=="
+    },
+    {
+      "type": "template",
+      "kind": "insights_card",
+      "id": "io.github.open-sonara.card.postcard",
+      "name": "Postcard",
+      "description": "Dark brown on warm paper with brick-red bars, wide like the previews in chats and forums.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/cards/postcard.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/card-postcard/releases/1.0.0/template.json",
+          "manifest_sha256": "7bcb9fb82f7a5ab18b06f22161214ee9c85c71f8b09e15744ea35f607cce2b8a",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.15.0",
+          "manifest_signature": "u47wj3dxoQJ/kdaT9v5fmHh9yp32oYt/pwgg9spGDIuW+fe+im91KZ9REYk4Z4LA50nWoV1Sm6xjt22kZAwXCw=="
+        }
+      ],
+      "categories": [
+        "insights",
+        "cards",
+        "light"
+      ],
+      "requires": {
+        "permissions": [
+          "insights.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "HVSSJLhE1TnPoLLX3rIvwjNRZa7QHvptCoF6c1dDw3ra9WuOOW+u5NkNx9u5q7TASrqyjdJQ4BFd75XiAiywCg=="
+    },
+    {
+      "type": "template",
       "kind": "blend_artwork",
       "id": "io.github.open-sonara.cover.gig-poster",
       "name": "Gig poster",
@@ -386,6 +497,80 @@
         "modules": []
       },
       "official_signature": "DFeSKGGmmApVHe+kMBJlYQvoEZKKibVfq6wHovCMAIWbGKlAPe9nXe2M8e13qwmIszdqPOJZYzm16NpXLk+zBA=="
+    },
+    {
+      "type": "template",
+      "kind": "insights_dashboard",
+      "id": "io.github.open-sonara.dashboard.devices-and-data",
+      "name": "Devices and data",
+      "description": "How much data your music takes, at home and away, on which devices you listen and in what quality it arrives there.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/dashboards/devices-and-data.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/dashboard-devices-and-data/releases/1.0.0/template.json",
+          "manifest_sha256": "f38a7f419f9532a18ba75d51919c12f20700848007293997de264f46af399bb2",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.15.0",
+          "manifest_signature": "+MuhbEQ9aurQHx8gM0L0aXvq8mnqo8vj10vT5Jy0exAXC3Ry157/KGZ7pOf7fNCSNgC3cErrj6uCAQrrJBKGDw=="
+        }
+      ],
+      "categories": [
+        "insights",
+        "devices",
+        "bandwidth"
+      ],
+      "requires": {
+        "permissions": [
+          "insights.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "fTVW3MGO1vOEh9JGl92kpD1nDkB8s9pabuDhFZH9RhgtZxZgXYRzJcnRYWKS9dq/foIa2WUo7XCK/SFr2pHHCg=="
+    },
+    {
+      "type": "template",
+      "kind": "insights_dashboard",
+      "id": "io.github.open-sonara.dashboard.listening-habits",
+      "name": "Listening habits",
+      "description": "How you listen rather than what: when you sit down and for how long, what you hear to the end and what you skip, what you play on repeat and what you start it from.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/dashboards/listening-habits.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/dashboard-listening-habits/releases/1.0.0/template.json",
+          "manifest_sha256": "8aa357cd2bb0e25799a786231af67dc5e7ee059bc7d0c25c4844c58b54894de6",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.15.0",
+          "manifest_signature": "utnGMaRoW41SWdUsOqKyukpbTnntP53XkQy6CQIinC3UiMVVckV55kJfIBE68ycP/C81giLCGFo9ZrVIbK+ZDA=="
+        }
+      ],
+      "categories": [
+        "insights",
+        "listening",
+        "habits"
+      ],
+      "requires": {
+        "permissions": [
+          "insights.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "522HySe1oxgbv72t4NsYZv8RT8WqXMiQryQ8t4ZverSDPpuMiHCpB5DEL50Zi1v0kw8quWGnIBCbfAZZV4ykCg=="
     },
     {
       "type": "template",
@@ -1784,6 +1969,229 @@
         "modules": []
       },
       "official_signature": "9pIwllNUlaFNz2DgQCoMO3fLOJ7GfqXyHgCAQUnCQcsZA3oRZ76moJ2birETvTJ1EvUTcIN0tCdWgHXdvUhWDA=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.insights-completeness-watch",
+      "name": "Library Completeness Watch",
+      "description": "When the library's completeness in Insights falls (missing artwork, genres, release dates and so on), look at the library folders again and tell the library managers how far it fell and how many tracks are incomplete. How many points count as a fall is set in Settings → Insights.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/insights-completeness-watch.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-insights-completeness-watch/releases/1.0.0/template.json",
+          "manifest_sha256": "801a5cab2bd3c920967de71ccc7cf88c424bf05924f97d331a78f29847546dbc",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.15.0",
+          "manifest_signature": "x2tp9A+DG0ZgHG4b8Sf9HeoB8Pbp+A+b/OzrLRxYhTymMqqeSyzq/x5pwSQ7YY+MBFIGjqfxWL4dwM47V6i+DA=="
+        }
+      ],
+      "categories": [
+        "library",
+        "metadata",
+        "insights"
+      ],
+      "requires": {
+        "permissions": [
+          "library.scan"
+        ],
+        "modules": []
+      },
+      "official_signature": "GnWdWC3Jt/DBKsGm2DFyukgcUNWd1N/BVc2pV+wTVCzBn9OnPbl+Y/TRFe0KDhY6riJMfUpgS8FV6ym47sCnBA=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.insights-dashboard-every-month",
+      "name": "A Dashboard, Every Month",
+      "description": "On the first of every month, keep one of your dashboards as it is at that moment, so you can look back at it later. The numbers in it stay as they were, also when the dashboard changes.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/insights-dashboard-every-month.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-insights-dashboard-every-month/releases/1.0.0/template.json",
+          "manifest_sha256": "9efc3bc63d6264e9908c6dbd06a3dd7684f817df241db407f5afa39699e578cd",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.15.0",
+          "manifest_signature": "SCpzSBGgY4XJFuuWlwDFxdZSiRTyyNZ9gMqPqjZ+H04M5iDMR6IZNZCy9UlIy/CQDCtFLFCFBFOt6KCnYq2xDw=="
+        }
+      ],
+      "categories": [
+        "insights",
+        "reports"
+      ],
+      "requires": {
+        "permissions": [
+          "insights.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "ghN1Ov7is93oSfTR5yGseeduBRVUM4e2RsCdz2DM8ETHzpKhVH+trBnIp6As4sXhFnMtU/CdSmPTMKO8uwOcBQ=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.insights-monthly-history-file",
+      "name": "My Listening History as a File",
+      "description": "On the second of every month, write the listening history of the month before to a file (JSON Lines) and tell you when it's ready. It's on your Exports page for a week; nothing is sent anywhere. Sonara Migration can read the file again.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/insights-monthly-history-file.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-insights-monthly-history-file/releases/1.0.0/template.json",
+          "manifest_sha256": "caa0cb7f05641bd9bbe97d2be3ee628291b7131b5b3b21716e8e9e73e05e4fab",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.15.0",
+          "manifest_signature": "CgwCFPs+W2rKty94uWdUr6Y9Iw9K0nwP7mHbVxv94XYibZidyIw6hX+YwecECye4cL5D4GdfZRk3d3CDfGTXCQ=="
+        }
+      ],
+      "categories": [
+        "insights",
+        "export"
+      ],
+      "requires": {
+        "permissions": [
+          "insights.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "0ShDtRq0JgdOljBh88BptsJL50j8/Z0ew8xafNlnTs16gCutYUzzCe8Dw4xn0gjfLphcGF3cnIc5ijjO2Om/DQ=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.insights-monthly-storage-report",
+      "name": "Monthly Storage Report",
+      "description": "On the 15th of every month, a storage report with this billing period's estimated and projected cost. Over the monthly allowance, the administrators get what could save space (outdated variants, duplicates, extra cloud copies) and are asked whether background transfers should pause until the next billing period; without a yes nothing changes. Otherwise they get the numbers. Costs are Sonara's estimates, not the provider's bill.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/insights-monthly-storage-report.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-insights-monthly-storage-report/releases/1.0.0/template.json",
+          "manifest_sha256": "3e283def4d6d2f71f95506efda81fdbf71aef4e02023e91c431e324040a53918",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.15.0",
+          "manifest_signature": "YHkzel+KAgGGKaxHkUKAxa2uAbd5kXUGEfX/yVl6xtzbVFa4ixyB+uudQIeX4W6C2tNKrEteTfRylqDBQq2NDg=="
+        }
+      ],
+      "categories": [
+        "storage",
+        "costs",
+        "reports",
+        "insights"
+      ],
+      "requires": {
+        "permissions": [
+          "storage.manage"
+        ],
+        "modules": []
+      },
+      "official_signature": "YwiVm31truTUIlChsHJT2VNrYi4+NRS6NLffcBboYAMkE/GGAA15I4nG8QePXihFAaK4TPswvC7oxz1hZKxZDw=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.insights-new-genre-playlist",
+      "name": "A Playlist for Every New Genre",
+      "description": "When you play music of a genre for the first time, make a playlist named after the genre with that track and similar ones from the library. Nothing is downloaded.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/insights-new-genre-playlist.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-insights-new-genre-playlist/releases/1.0.0/template.json",
+          "manifest_sha256": "4d2f2a9f5573585f142f5ea2038c41feba5383ba66e1dda59c4b3adf3941c5ee",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.15.0",
+          "manifest_signature": "kxL4luGyJCSDEvdZ85Zsh4qJ8BcItqgNUEKWxCmPO+qkIbYak47Pwt74uV74j5NRYRTs4Dnk4KIeYenHCqjvCw=="
+        }
+      ],
+      "categories": [
+        "insights",
+        "playlists",
+        "discovery"
+      ],
+      "requires": {
+        "permissions": [
+          "library.stream",
+          "playlists.create"
+        ],
+        "modules": []
+      },
+      "official_signature": "ZUUaJqe6a1naUd0Xk1sVw9Ou38Xvy92VjzcTYhDhRfVUm0qXMbfXlQQ5IndFzIqKbhFJ69dTo54dXkG5sz83BQ=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.insights-playlist-from-report",
+      "name": "A Playlist from Every Report",
+      "description": "Whenever a report you choose is ready and lists at least ten tracks, fill a playlist of yours with them. Let the report run by itself every week or month and the playlist follows it.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/insights-playlist-from-report.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-insights-playlist-from-report/releases/1.0.0/template.json",
+          "manifest_sha256": "2faecb348a1a6bc5c0e04f73e41debb181e2ad95820bd0737c2d08f5f3682ac6",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.15.0",
+          "manifest_signature": "grXXlK7D4H1nIQv8qXNyYSD921HrOM6YL9b1v7k7KLItdXMnopUkCEu+AgEtkTx3e0Y0LFf2tIHGIlRuJv5dDQ=="
+        }
+      ],
+      "categories": [
+        "insights",
+        "playlists",
+        "reports"
+      ],
+      "requires": {
+        "permissions": [
+          "insights.use",
+          "playlists.create"
+        ],
+        "modules": []
+      },
+      "official_signature": "+LJw4uctZCmgLyf2/VeI5omENyPrL4g0VEm+c+twWlenI1JYM3m4IVLOw7KFSF9MW0NpT3qmkvsqaF2f0bpBAw=="
     },
     {
       "type": "template",
@@ -4040,6 +4448,80 @@
         "modules": []
       },
       "official_signature": "E/mVELcTKuaX+FtML0TMXEqJp5p4lv4K3Sli4AAtIsSAhD4uCDPz+3MzWrAZc7x0rOlyEnqPssjCklo9kO7eDg=="
+    },
+    {
+      "type": "template",
+      "kind": "insights_report",
+      "id": "io.github.open-sonara.report.month-in-music",
+      "name": "My month in music",
+      "description": "The month that just ended: how much you listened and when, the tracks, artists, albums and genres of the month, and what you heard for the first time, compared with the month before. Suggested for the first of every month.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/reports/month-in-music.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/report-month-in-music/releases/1.0.0/template.json",
+          "manifest_sha256": "a829af061c824132f8c8e80be486e1b6e6ab4009959e6cdac8ba7b159d417ce4",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.15.0",
+          "manifest_signature": "I0nFuDKF334/zlo4ohXcUnLKGCiR14qMpM7IljkrU4eTNHRg7yknVnRyjhmPKs9Q/NiRMQtMkHLp0CLAKV18DQ=="
+        }
+      ],
+      "categories": [
+        "insights",
+        "listening",
+        "monthly"
+      ],
+      "requires": {
+        "permissions": [
+          "insights.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "eDq5yRHkNvgAT/Vf/XXEDywP317euHpNuqvgHZTXWOysxkef9HhOvb30uym23SrWJdcX4iCQR2+bb+ead81qBw=="
+    },
+    {
+      "type": "template",
+      "kind": "insights_report",
+      "id": "io.github.open-sonara.report.new-and-unheard",
+      "name": "New and not yet heard",
+      "description": "What came into the library in the last 30 days that you haven't played yet, by album, artist and genre, and what has been waiting for one to three months. Suggested for every Friday.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/reports/new-and-unheard.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/report-new-and-unheard/releases/1.0.0/template.json",
+          "manifest_sha256": "2f288331f92fec606ab102c72ece07e20fbb408bfd5787af5d010b29cd74b502",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.15.0",
+          "manifest_signature": "4xznWuzYLx1iKfgDYTPgh0az5PmXv45mHfnJw6kqijSEyIyHGTooJRSQaUmWpPzS+3bdBPNjMCcMoI6EA2WlBQ=="
+        }
+      ],
+      "categories": [
+        "insights",
+        "library",
+        "weekly"
+      ],
+      "requires": {
+        "permissions": [
+          "insights.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "SeVNybUmp1LlMOyJd4+gNW5ZOKmHmzcqW4xQ2zAHSLN63WKdpgFYG55ZK9icRyHapa++g+vL6f8j4n4v2w0mBg=="
     },
     {
       "type": "template",

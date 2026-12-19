@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "insights_dashboard",
+  "id": "io.github.open-sonara.dashboard.devices-and-data",
+  "name": "Devices and data",
+  "description": "How much data your music takes, at home and away, on which devices you listen and in what quality it arrives there.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/dashboards/devices-and-data.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/dashboard-devices-and-data/releases/1.0.0/template.json",
+      "manifest_sha256": "f38a7f419f9532a18ba75d51919c12f20700848007293997de264f46af399bb2",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.15.0",
+      "manifest_signature": "+MuhbEQ9aurQHx8gM0L0aXvq8mnqo8vj10vT5Jy0exAXC3Ry157/KGZ7pOf7fNCSNgC3cErrj6uCAQrrJBKGDw=="
+    }
+  ],
+  "categories": [
+    "insights",
+    "devices",
+    "bandwidth"
+  ],
+  "requires": {
+    "permissions": [
+      "insights.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "fTVW3MGO1vOEh9JGl92kpD1nDkB8s9pabuDhFZH9RhgtZxZgXYRzJcnRYWKS9dq/foIa2WUo7XCK/SFr2pHHCg=="
+}

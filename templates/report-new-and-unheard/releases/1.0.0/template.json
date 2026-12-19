@@ -1,0 +1,225 @@
+{
+  "id": "io.github.open-sonara.report.new-and-unheard",
+  "type": "template",
+  "kind": "insights_report",
+  "name": "New and not yet heard",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "What came into the library in the last 30 days that you haven't played yet, by album, artist and genre, and what has been waiting for one to three months. Suggested for every Friday.",
+  "sonara_api_version": "1",
+  "minimum_sonara_version": "1.15.0",
+  "tags": [
+    "insights",
+    "library",
+    "weekly"
+  ],
+  "content": {
+    "format": "sonara-insights",
+    "format_version": 1,
+    "kind": "report",
+    "name": "New and not yet heard",
+    "description": "What came into the library in the last 30 days that you haven't played yet, by album, artist and genre, and what has been waiting for one to three months. Suggested for every Friday.",
+    "config": {
+      "period": {
+        "preset": "last_90"
+      },
+      "widgets": [
+        {
+          "id": "new",
+          "type": "stat",
+          "title": "Added in the last 30 days",
+          "size": {
+            "w": 4,
+            "h": 1
+          },
+          "query": {
+            "dataset": "usage",
+            "metrics": [
+              "tracks",
+              "never_played",
+              "played_share"
+            ],
+            "filters": {
+              "field": "added_ago",
+              "op": "eq",
+              "value": "30"
+            }
+          }
+        },
+        {
+          "id": "albums",
+          "type": "table",
+          "title": "Albums with new tracks you haven't heard",
+          "size": {
+            "w": 4,
+            "h": 3
+          },
+          "query": {
+            "dataset": "usage",
+            "metrics": [
+              "never_played",
+              "duration_ms"
+            ],
+            "dimensions": [
+              "album"
+            ],
+            "filters": {
+              "all": [
+                {
+                  "field": "added_ago",
+                  "op": "eq",
+                  "value": "30"
+                },
+                {
+                  "field": "played_times",
+                  "op": "eq",
+                  "value": "0"
+                }
+              ]
+            },
+            "sort": [
+              {
+                "by": "never_played",
+                "direction": "desc"
+              }
+            ],
+            "limit": 50
+          }
+        },
+        {
+          "id": "artists",
+          "type": "bar",
+          "title": "By artist",
+          "size": {
+            "w": 2,
+            "h": 2
+          },
+          "query": {
+            "dataset": "usage",
+            "metrics": [
+              "never_played"
+            ],
+            "dimensions": [
+              "artist"
+            ],
+            "filters": {
+              "all": [
+                {
+                  "field": "added_ago",
+                  "op": "eq",
+                  "value": "30"
+                },
+                {
+                  "field": "played_times",
+                  "op": "eq",
+                  "value": "0"
+                }
+              ]
+            },
+            "limit": 12
+          }
+        },
+        {
+          "id": "genres",
+          "type": "bar",
+          "title": "By genre",
+          "size": {
+            "w": 2,
+            "h": 2
+          },
+          "query": {
+            "dataset": "usage",
+            "metrics": [
+              "never_played"
+            ],
+            "dimensions": [
+              "genre"
+            ],
+            "filters": {
+              "all": [
+                {
+                  "field": "added_ago",
+                  "op": "eq",
+                  "value": "30"
+                },
+                {
+                  "field": "played_times",
+                  "op": "eq",
+                  "value": "0"
+                }
+              ]
+            },
+            "limit": 12
+          }
+        },
+        {
+          "id": "waiting",
+          "type": "table",
+          "title": "Still waiting: added one to three months ago",
+          "size": {
+            "w": 4,
+            "h": 2
+          },
+          "query": {
+            "dataset": "usage",
+            "metrics": [
+              "never_played",
+              "duration_ms"
+            ],
+            "dimensions": [
+              "album"
+            ],
+            "filters": {
+              "all": [
+                {
+                  "field": "added_ago",
+                  "op": "eq",
+                  "value": "90"
+                },
+                {
+                  "field": "played_times",
+                  "op": "eq",
+                  "value": "0"
+                }
+              ]
+            },
+            "sort": [
+              {
+                "by": "never_played",
+                "direction": "desc"
+              }
+            ],
+            "limit": 25
+          }
+        },
+        {
+          "id": "arrived",
+          "type": "bar",
+          "title": "Tracks added, week by week",
+          "size": {
+            "w": 4,
+            "h": 1
+          },
+          "query": {
+            "dataset": "growth",
+            "metrics": [
+              "added"
+            ],
+            "dimensions": [
+              "week"
+            ]
+          }
+        }
+      ]
+    },
+    "schedule": {
+      "mode": "weekly",
+      "time": "06:00",
+      "days": [
+        "fri"
+      ]
+    },
+    "min_sonara": "1.15.0"
+  }
+}

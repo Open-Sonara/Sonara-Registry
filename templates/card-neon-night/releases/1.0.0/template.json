@@ -1,0 +1,42 @@
+{
+  "id": "io.github.open-sonara.card.neon-night",
+  "type": "template",
+  "kind": "insights_card",
+  "name": "Neon night",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Large centered words on violet and midnight blue, with the artwork blurred behind them and cyan bars. Tall, for stories.",
+  "sonara_api_version": "1",
+  "minimum_sonara_version": "1.15.0",
+  "tags": [
+    "insights",
+    "cards",
+    "dark"
+  ],
+  "content": {
+    "format": "sonara.insights_card",
+    "version": 1,
+    "name": "Neon night",
+    "description": "Large centered words on violet and midnight blue, with the artwork blurred behind them and cyan bars. Tall, for stories.",
+    "design": {
+      "format": "story",
+      "layout": "poster",
+      "align": "center",
+      "artwork": "backdrop",
+      "colors": {
+        "background": [
+          "#2a0f4d",
+          "#3b1259",
+          "#0c1230"
+        ],
+        "angle": 165,
+        "text": "#fbf3ff",
+        "accent": "#57e6f5"
+      },
+      "show_period": true,
+      "show_name": false,
+      "show_mark": true
+    }
+  }
+}

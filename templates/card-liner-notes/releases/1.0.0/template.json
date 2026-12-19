@@ -1,0 +1,41 @@
+{
+  "id": "io.github.open-sonara.card.liner-notes",
+  "type": "template",
+  "kind": "insights_card",
+  "name": "Liner notes",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Cream words on bottle green with mustard bars, like the inside of a record sleeve. Square.",
+  "sonara_api_version": "1",
+  "minimum_sonara_version": "1.15.0",
+  "tags": [
+    "insights",
+    "cards",
+    "dark"
+  ],
+  "content": {
+    "format": "sonara.insights_card",
+    "version": 1,
+    "name": "Liner notes",
+    "description": "Cream words on bottle green with mustard bars, like the inside of a record sleeve. Square.",
+    "design": {
+      "format": "square",
+      "layout": "poster",
+      "align": "left",
+      "artwork": "tile",
+      "colors": {
+        "background": [
+          "#12392c",
+          "#0c2a21"
+        ],
+        "angle": 180,
+        "text": "#f7efd9",
+        "accent": "#e8b13f"
+      },
+      "show_period": true,
+      "show_name": false,
+      "show_mark": true
+    }
+  }
+}

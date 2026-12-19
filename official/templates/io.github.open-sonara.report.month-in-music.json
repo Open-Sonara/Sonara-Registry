@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "insights_report",
+  "id": "io.github.open-sonara.report.month-in-music",
+  "name": "My month in music",
+  "description": "The month that just ended: how much you listened and when, the tracks, artists, albums and genres of the month, and what you heard for the first time, compared with the month before. Suggested for the first of every month.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/reports/month-in-music.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/report-month-in-music/releases/1.0.0/template.json",
+      "manifest_sha256": "a829af061c824132f8c8e80be486e1b6e6ab4009959e6cdac8ba7b159d417ce4",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.15.0",
+      "manifest_signature": "I0nFuDKF334/zlo4ohXcUnLKGCiR14qMpM7IljkrU4eTNHRg7yknVnRyjhmPKs9Q/NiRMQtMkHLp0CLAKV18DQ=="
+    }
+  ],
+  "categories": [
+    "insights",
+    "listening",
+    "monthly"
+  ],
+  "requires": {
+    "permissions": [
+      "insights.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "eDq5yRHkNvgAT/Vf/XXEDywP317euHpNuqvgHZTXWOysxkef9HhOvb30uym23SrWJdcX4iCQR2+bb+ead81qBw=="
+}

@@ -1,0 +1,295 @@
+{
+  "id": "io.github.open-sonara.dashboard.listening-habits",
+  "type": "template",
+  "kind": "insights_dashboard",
+  "name": "Listening habits",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "How you listen rather than what: when you sit down and for how long, what you hear to the end and what you skip, what you play on repeat and what you start it from.",
+  "sonara_api_version": "1",
+  "minimum_sonara_version": "1.15.0",
+  "tags": [
+    "insights",
+    "listening",
+    "habits"
+  ],
+  "content": {
+    "format": "sonara-insights",
+    "format_version": 1,
+    "kind": "dashboard",
+    "name": "Listening habits",
+    "description": "How you listen rather than what: when you sit down and for how long, what you hear to the end and what you skip, what you play on repeat and what you start it from.",
+    "icon": "chart-line",
+    "config": {
+      "period": {
+        "preset": "last_90"
+      },
+      "compare": "previous",
+      "sections": [
+        {
+          "title": "When you sit down to listen",
+          "widgets": [
+            {
+              "id": "sessions",
+              "type": "stat",
+              "title": "Sessions",
+              "size": {
+                "w": 1,
+                "h": 1
+              },
+              "query": {
+                "dataset": "sessions",
+                "metrics": [
+                  "sessions"
+                ]
+              }
+            },
+            {
+              "id": "average",
+              "type": "stat",
+              "title": "Average session",
+              "size": {
+                "w": 1,
+                "h": 1
+              },
+              "query": {
+                "dataset": "sessions",
+                "metrics": [
+                  "average_length_ms"
+                ]
+              }
+            },
+            {
+              "id": "longest",
+              "type": "stat",
+              "title": "Longest session",
+              "size": {
+                "w": 1,
+                "h": 1
+              },
+              "query": {
+                "dataset": "sessions",
+                "metrics": [
+                  "longest_ms"
+                ]
+              }
+            },
+            {
+              "id": "tracks-each",
+              "type": "stat",
+              "title": "Plays per session",
+              "size": {
+                "w": 1,
+                "h": 1
+              },
+              "query": {
+                "dataset": "sessions",
+                "metrics": [
+                  "plays_per_session"
+                ]
+              }
+            },
+            {
+              "id": "lengths",
+              "type": "bar",
+              "title": "How long your sessions are",
+              "size": {
+                "w": 2,
+                "h": 1
+              },
+              "query": {
+                "dataset": "sessions",
+                "metrics": [
+                  "sessions"
+                ],
+                "dimensions": [
+                  "length"
+                ]
+              }
+            },
+            {
+              "id": "begins",
+              "type": "bar",
+              "title": "The hour they begin",
+              "size": {
+                "w": 2,
+                "h": 1
+              },
+              "query": {
+                "dataset": "sessions",
+                "metrics": [
+                  "sessions"
+                ],
+                "dimensions": [
+                  "hour"
+                ]
+              }
+            },
+            {
+              "id": "week",
+              "type": "heatmap",
+              "title": "Your week, hour by hour",
+              "size": {
+                "w": 4,
+                "h": 2
+              },
+              "query": {
+                "dataset": "listening",
+                "metrics": [
+                  "listened_ms"
+                ],
+                "dimensions": [
+                  "weekday",
+                  "hour"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "title": "To the end, or on to the next",
+          "widgets": [
+            {
+              "id": "rates",
+              "type": "line",
+              "title": "Heard to the end and skipped, week by week",
+              "size": {
+                "w": 4,
+                "h": 1
+              },
+              "query": {
+                "dataset": "listening",
+                "metrics": [
+                  "completion_rate",
+                  "skip_rate"
+                ],
+                "dimensions": [
+                  "week"
+                ]
+              }
+            },
+            {
+              "id": "endings",
+              "type": "donut",
+              "title": "How plays ended",
+              "size": {
+                "w": 2,
+                "h": 2
+              },
+              "query": {
+                "dataset": "listening",
+                "metrics": [
+                  "starts"
+                ],
+                "dimensions": [
+                  "outcome"
+                ]
+              }
+            },
+            {
+              "id": "skipped",
+              "type": "table",
+              "title": "Skipped again and again",
+              "size": {
+                "w": 2,
+                "h": 2
+              },
+              "query": {
+                "dataset": "listening",
+                "metrics": [
+                  "skips",
+                  "starts",
+                  "skip_rate"
+                ],
+                "dimensions": [
+                  "track"
+                ],
+                "sort": [
+                  {
+                    "by": "skips",
+                    "direction": "desc"
+                  }
+                ],
+                "limit": 10
+              }
+            }
+          ]
+        },
+        {
+          "title": "How the music starts",
+          "widgets": [
+            {
+              "id": "started",
+              "type": "bar",
+              "title": "What you start it from",
+              "size": {
+                "w": 2,
+                "h": 1
+              },
+              "query": {
+                "dataset": "listening",
+                "metrics": [
+                  "plays"
+                ],
+                "dimensions": [
+                  "source_kind"
+                ],
+                "limit": 10
+              }
+            },
+            {
+              "id": "apps",
+              "type": "stacked",
+              "title": "Your devices and apps, week by week",
+              "size": {
+                "w": 2,
+                "h": 1
+              },
+              "query": {
+                "dataset": "listening",
+                "metrics": [
+                  "listened_ms"
+                ],
+                "dimensions": [
+                  "week",
+                  "client"
+                ],
+                "limit": 5,
+                "other": true
+              }
+            },
+            {
+              "id": "repeat",
+              "type": "table",
+              "title": "On repeat",
+              "size": {
+                "w": 4,
+                "h": 2
+              },
+              "query": {
+                "dataset": "listening",
+                "metrics": [
+                  "plays",
+                  "active_days",
+                  "plays_per_active_day"
+                ],
+                "dimensions": [
+                  "track"
+                ],
+                "sort": [
+                  {
+                    "by": "plays",
+                    "direction": "desc"
+                  }
+                ],
+                "limit": 15
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "min_sonara": "1.15.0"
+  }
+}

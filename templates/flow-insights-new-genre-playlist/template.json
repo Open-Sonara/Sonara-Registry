@@ -1,0 +1,162 @@
+{
+  "id": "io.github.open-sonara.flow.insights-new-genre-playlist",
+  "type": "template",
+  "kind": "workflow",
+  "name": "A Playlist for Every New Genre",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When you play music of a genre for the first time, make a playlist named after the genre with that track and similar ones from the library. Nothing is downloaded.",
+  "minimum_sonara_version": "1.15.0",
+  "tags": [
+    "insights",
+    "playlists",
+    "discovery"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "A Playlist for Every New Genre",
+    "description": "When you play music of a genre for the first time, make a playlist named after the genre with that track and similar ones from the library. Nothing is downloaded.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.15.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "discovered",
+          "type": "trigger.insights.genre_discovered",
+          "label": "New genre",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "similar",
+          "type": "action.discover.similar_tracks",
+          "label": "Similar tracks",
+          "position": {
+            "x": 280,
+            "y": 0
+          },
+          "config": {
+            "track_id": "{{trigger.track_id}}",
+            "source": "library",
+            "limit": 20
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "playlist",
+          "type": "action.playlist.create",
+          "label": "Make the playlist",
+          "position": {
+            "x": 560,
+            "y": 0
+          },
+          "config": {
+            "name": "{{genre.name}}",
+            "description": "The first time I heard {{genre.name}}: {{track.title}}.",
+            "folder_name": "New genres",
+            "track_ids": "{{trigger.track_id}}",
+            "reuse": true
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "each",
+          "type": "logic.foreach",
+          "label": "Each similar track",
+          "position": {
+            "x": 840,
+            "y": 0
+          },
+          "config": {
+            "items": "{{nodes.similar.items}}"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "add",
+          "type": "action.playlist.add_track",
+          "label": "Add it",
+          "position": {
+            "x": 1120,
+            "y": 0
+          },
+          "config": {
+            "playlist_id": "{{nodes.playlist.playlist_id}}",
+            "track_id": "{{item.track_id}}",
+            "skip_duplicates": true
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "discovered",
+          "source_port": "out",
+          "target": "similar",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "similar",
+          "source_port": "out",
+          "target": "playlist",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "playlist",
+          "source_port": "out",
+          "target": "each",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "each",
+          "source_port": "item",
+          "target": "add",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "The playlist goes into the folder “New genres”, which is made when it isn't there. Only genres you hear from now on count, not those in an imported history.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 520,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "library.stream",
+        "playlists.create"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

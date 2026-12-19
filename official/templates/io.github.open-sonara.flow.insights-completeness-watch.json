@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.insights-completeness-watch",
+  "name": "Library Completeness Watch",
+  "description": "When the library's completeness in Insights falls (missing artwork, genres, release dates and so on), look at the library folders again and tell the library managers how far it fell and how many tracks are incomplete. How many points count as a fall is set in Settings → Insights.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/insights-completeness-watch.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-insights-completeness-watch/releases/1.0.0/template.json",
+      "manifest_sha256": "801a5cab2bd3c920967de71ccc7cf88c424bf05924f97d331a78f29847546dbc",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.15.0",
+      "manifest_signature": "x2tp9A+DG0ZgHG4b8Sf9HeoB8Pbp+A+b/OzrLRxYhTymMqqeSyzq/x5pwSQ7YY+MBFIGjqfxWL4dwM47V6i+DA=="
+    }
+  ],
+  "categories": [
+    "library",
+    "metadata",
+    "insights"
+  ],
+  "requires": {
+    "permissions": [
+      "library.scan"
+    ],
+    "modules": []
+  },
+  "official_signature": "GnWdWC3Jt/DBKsGm2DFyukgcUNWd1N/BVc2pV+wTVCzBn9OnPbl+Y/TRFe0KDhY6riJMfUpgS8FV6ym47sCnBA=="
+}

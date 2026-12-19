@@ -1,0 +1,97 @@
+{
+  "id": "io.github.open-sonara.flow.insights-monthly-history-file",
+  "type": "template",
+  "kind": "workflow",
+  "name": "My Listening History as a File",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "On the second of every month, write the listening history of the month before to a file (JSON Lines) and tell you when it's ready. It's on your Exports page for a week; nothing is sent anywhere. Sonara Migration can read the file again.",
+  "minimum_sonara_version": "1.15.0",
+  "tags": [
+    "insights",
+    "export"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "My Listening History as a File",
+    "description": "On the second of every month, write the listening history of the month before to a file (JSON Lines) and tell you when it's ready. It's on your Exports page for a week; nothing is sent anywhere. Sonara Migration can read the file again.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.15.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "monthly",
+          "type": "trigger.schedule",
+          "label": "On the 2nd",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "monthly",
+            "day_of_month": 2,
+            "time": "05:00",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "file",
+          "type": "action.insights.export",
+          "label": "Write the file",
+          "position": {
+            "x": 280,
+            "y": 0
+          },
+          "config": {
+            "source": "history",
+            "period": "last_month",
+            "format": "jsonl",
+            "notify": true
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "monthly",
+          "source_port": "out",
+          "target": "file",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Choose CSV for a spreadsheet, JSON or JSON Lines for other programs. The administrator decides how long files are kept (a week by default).",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 520,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "insights.use"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "id": "io.github.open-sonara.flow.insights-monthly-storage-report",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Monthly Storage Report",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "On the 15th of every month, a storage report with this billing period's estimated and projected cost. Over the monthly allowance, the administrators get what could save space (outdated variants, duplicates, extra cloud copies) and are asked whether background transfers should pause until the next billing period; without a yes nothing changes. Otherwise they get the numbers. Costs are Sonara's estimates, not the provider's bill.",
+  "minimum_sonara_version": "1.15.0",
+  "tags": [
+    "storage",
+    "costs",
+    "reports",
+    "insights"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Monthly Storage Report",
+    "description": "On the 15th of every month, a storage report with this billing period's estimated and projected cost. Over the monthly allowance, the administrators get what could save space (outdated variants, duplicates, extra cloud copies) and are asked whether background transfers should pause until the next billing period; without a yes nothing changes. Otherwise they get the numbers. Costs are Sonara's estimates, not the provider's bill.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.15.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "monthly",
+          "type": "trigger.schedule",
+          "label": "On the 15th",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "mode": "monthly",
+            "day_of_month": 15,
+            "time": "06:00",
+            "timezone": "UTC"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "report",
+          "type": "action.storage.report",
+          "label": "Write the report",
+          "position": {
+            "x": 280,
+            "y": 0
+          },
+          "config": {
+            "days": 30,
+            "notify": "none"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "over",
+          "type": "logic.if",
+          "label": "Over the allowance?",
+          "position": {
+            "x": 560,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "field": "expr:nodes.report.over_budget",
+              "op": "eq",
+              "value": true
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "suggestions",
+          "type": "action.storage.suggestions",
+          "label": "What could save space",
+          "position": {
+            "x": 840,
+            "y": -120
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "warn",
+          "type": "action.notify.admin_alert",
+          "label": "Over the allowance",
+          "position": {
+            "x": 1120,
+            "y": -120
+          },
+          "config": {
+            "title": "Storage is projected to cost {{nodes.report.projected | round(2)}} {{nodes.report.currency}} this billing period",
+            "body": "The allowance is {{nodes.report.budget}} {{nodes.report.currency}}. What could save space:\n{{nodes.suggestions.summary | default(\"nothing was found\")}}\nDetails: Quality → Storage optimization and Settings → Storage → Cloud Usage. These are estimates, not the provider's bill.",
+            "severity": "warning"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "ask",
+          "type": "logic.approval",
+          "label": "Pause transfers?",
+          "position": {
+            "x": 1400,
+            "y": -120
+          },
+          "config": {
+            "message": "Storage is projected to cost more than the allowance. Pause background transfers until the next billing period? Playback isn't paused.",
+            "approvers": "permission",
+            "permission": "storage.manage",
+            "timeout": 259200
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "pause",
+          "type": "action.storage.pause_background",
+          "label": "Pause background transfers",
+          "position": {
+            "x": 1680,
+            "y": -120
+          },
+          "config": {
+            "until": "billing_period",
+            "reason": "the projected cost is over the monthly allowance"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell",
+          "type": "action.notify.admin_alert",
+          "label": "This month's numbers",
+          "position": {
+            "x": 840,
+            "y": 120
+          },
+          "config": {
+            "title": "The monthly storage report is ready",
+            "body": "Estimated cost of this billing period so far: {{nodes.report.cost | round(2) | default(\"not known\")}}, projected: {{nodes.report.projected | round(2) | default(\"not known\")}}, monthly allowance: {{nodes.report.budget | default(\"none\")}} ({{nodes.report.currency | default(\"no currency\")}}). Settings → Storage → Cloud Usage has the details.",
+            "severity": "info"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "monthly",
+          "source_port": "out",
+          "target": "report",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "report",
+          "source_port": "out",
+          "target": "over",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "over",
+          "source_port": "true",
+          "target": "suggestions",
+          "target_port": "in"
+        },
+        {
+          "id": "e4",
+          "source": "suggestions",
+          "source_port": "out",
+          "target": "warn",
+          "target_port": "in"
+        },
+        {
+          "id": "e5",
+          "source": "warn",
+          "source_port": "out",
+          "target": "ask",
+          "target_port": "in"
+        },
+        {
+          "id": "e6",
+          "source": "ask",
+          "source_port": "approved",
+          "target": "pause",
+          "target_port": "in"
+        },
+        {
+          "id": "e7",
+          "source": "over",
+          "source_port": "false",
+          "target": "tell",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Costs need prices on your storage locations and a monthly allowance in Settings → Storage → Cloud Usage. Without them the report says that the cost isn't known, and nobody is asked anything.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 520,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "storage.manage"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

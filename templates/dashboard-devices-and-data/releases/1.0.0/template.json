@@ -1,0 +1,248 @@
+{
+  "id": "io.github.open-sonara.dashboard.devices-and-data",
+  "type": "template",
+  "kind": "insights_dashboard",
+  "name": "Devices and data",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "How much data your music takes, at home and away, on which devices you listen and in what quality it arrives there.",
+  "sonara_api_version": "1",
+  "minimum_sonara_version": "1.15.0",
+  "tags": [
+    "insights",
+    "devices",
+    "bandwidth"
+  ],
+  "content": {
+    "format": "sonara-insights",
+    "format_version": 1,
+    "kind": "dashboard",
+    "name": "Devices and data",
+    "description": "How much data your music takes, at home and away, on which devices you listen and in what quality it arrives there.",
+    "config": {
+      "period": {
+        "preset": "last_30"
+      },
+      "compare": "previous",
+      "sections": [
+        {
+          "title": "How much data your music takes",
+          "widgets": [
+            {
+              "id": "sent",
+              "type": "stat",
+              "title": "Data sent to you",
+              "size": {
+                "w": 2,
+                "h": 1
+              },
+              "query": {
+                "dataset": "device_traffic",
+                "metrics": [
+                  "bytes"
+                ]
+              }
+            },
+            {
+              "id": "away",
+              "type": "stat",
+              "title": "Away from home",
+              "size": {
+                "w": 2,
+                "h": 1
+              },
+              "query": {
+                "dataset": "device_traffic",
+                "metrics": [
+                  "bytes"
+                ],
+                "filters": {
+                  "field": "network",
+                  "op": "eq",
+                  "value": "remote"
+                }
+              },
+              "options": {
+                "note": "What your phone may have used on a mobile connection. Sonara can't tell mobile data from other Wi-Fi."
+              }
+            },
+            {
+              "id": "days",
+              "type": "line",
+              "title": "Day by day, at home and away",
+              "size": {
+                "w": 4,
+                "h": 1
+              },
+              "query": {
+                "dataset": "device_traffic",
+                "metrics": [
+                  "bytes"
+                ],
+                "dimensions": [
+                  "day",
+                  "network"
+                ]
+              }
+            },
+            {
+              "id": "by-device",
+              "type": "bar",
+              "title": "By device",
+              "size": {
+                "w": 2,
+                "h": 1
+              },
+              "query": {
+                "dataset": "device_traffic",
+                "metrics": [
+                  "bytes"
+                ],
+                "dimensions": [
+                  "device"
+                ],
+                "limit": 10
+              }
+            },
+            {
+              "id": "purpose",
+              "type": "bar",
+              "title": "What it was for",
+              "size": {
+                "w": 2,
+                "h": 1
+              },
+              "query": {
+                "dataset": "device_traffic",
+                "metrics": [
+                  "bytes"
+                ],
+                "dimensions": [
+                  "purpose"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "title": "How well it sounds",
+          "widgets": [
+            {
+              "id": "quality",
+              "type": "donut",
+              "title": "Quality you heard",
+              "size": {
+                "w": 2,
+                "h": 2
+              },
+              "query": {
+                "dataset": "devices",
+                "metrics": [
+                  "plays"
+                ],
+                "dimensions": [
+                  "quality"
+                ]
+              }
+            },
+            {
+              "id": "quality-device",
+              "type": "table",
+              "title": "On each device",
+              "size": {
+                "w": 2,
+                "h": 2
+              },
+              "query": {
+                "dataset": "devices",
+                "metrics": [
+                  "plays",
+                  "lossless_plays",
+                  "converted_plays"
+                ],
+                "dimensions": [
+                  "device"
+                ],
+                "sort": [
+                  {
+                    "by": "plays",
+                    "direction": "desc"
+                  }
+                ],
+                "limit": 15
+              }
+            },
+            {
+              "id": "away-quality",
+              "type": "bar",
+              "title": "Quality away from home",
+              "size": {
+                "w": 4,
+                "h": 1
+              },
+              "query": {
+                "dataset": "devices",
+                "metrics": [
+                  "plays"
+                ],
+                "dimensions": [
+                  "quality"
+                ],
+                "filters": {
+                  "field": "network",
+                  "op": "eq",
+                  "value": "remote"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "title": "Where you listen",
+          "widgets": [
+            {
+              "id": "time-device",
+              "type": "bar",
+              "title": "Listening time by device",
+              "size": {
+                "w": 2,
+                "h": 1
+              },
+              "query": {
+                "dataset": "devices",
+                "metrics": [
+                  "listened_ms"
+                ],
+                "dimensions": [
+                  "device"
+                ],
+                "limit": 10
+              }
+            },
+            {
+              "id": "kinds",
+              "type": "stacked",
+              "title": "Kinds of devices, week by week",
+              "size": {
+                "w": 2,
+                "h": 1
+              },
+              "query": {
+                "dataset": "devices",
+                "metrics": [
+                  "listened_ms"
+                ],
+                "dimensions": [
+                  "week",
+                  "type"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "min_sonara": "1.15.0"
+  }
+}

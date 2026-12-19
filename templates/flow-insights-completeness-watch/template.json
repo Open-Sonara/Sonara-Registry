@@ -1,0 +1,133 @@
+{
+  "id": "io.github.open-sonara.flow.insights-completeness-watch",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Library Completeness Watch",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When the library's completeness in Insights falls (missing artwork, genres, release dates and so on), look at the library folders again and tell the library managers how far it fell and how many tracks are incomplete. How many points count as a fall is set in Settings → Insights.",
+  "minimum_sonara_version": "1.15.0",
+  "tags": [
+    "library",
+    "metadata",
+    "insights"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Library Completeness Watch",
+    "description": "When the library's completeness in Insights falls (missing artwork, genres, release dates and so on), look at the library folders again and tell the library managers how far it fell and how many tracks are incomplete. How many points count as a fall is set in Settings → Insights.",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.15.0",
+    "scope": "system",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "dropped",
+          "type": "trigger.insights.completeness_dropped",
+          "label": "Less complete than before",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "many",
+          "type": "logic.if",
+          "label": "Enough to look at?",
+          "position": {
+            "x": 280,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "field": "expr:trigger.missing",
+              "op": "gte",
+              "value": "{{vars.tracks}}"
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "scan",
+          "type": "action.library.scan",
+          "label": "Scan the library",
+          "position": {
+            "x": 560,
+            "y": 0
+          },
+          "config": {
+            "kind": "incremental"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell",
+          "type": "action.notify.admin_alert",
+          "label": "Tell the library managers",
+          "position": {
+            "x": 840,
+            "y": 0
+          },
+          "config": {
+            "title": "The library is less complete than before",
+            "body": "Completeness: {{trigger.before}} before, {{trigger.after}} now (of 100). {{trigger.missing}} tracks are incomplete. Insights → Library shows what is missing. A scan of the library folders has started.",
+            "severity": "warning",
+            "permission": "library.manage"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "dropped",
+          "source_port": "out",
+          "target": "many",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "many",
+          "source_port": "true",
+          "target": "scan",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "scan",
+          "source_port": "out",
+          "target": "tell",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [],
+      "variables": [
+        {
+          "name": "tracks",
+          "type": "number",
+          "value": 10,
+          "description": "Only when at least this many tracks are incomplete."
+        }
+      ]
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "library.scan"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

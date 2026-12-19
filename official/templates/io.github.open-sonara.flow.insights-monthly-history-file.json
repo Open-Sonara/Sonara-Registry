@@ -1,0 +1,36 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.insights-monthly-history-file",
+  "name": "My Listening History as a File",
+  "description": "On the second of every month, write the listening history of the month before to a file (JSON Lines) and tell you when it's ready. It's on your Exports page for a week; nothing is sent anywhere. Sonara Migration can read the file again.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/insights-monthly-history-file.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-insights-monthly-history-file/releases/1.0.0/template.json",
+      "manifest_sha256": "caa0cb7f05641bd9bbe97d2be3ee628291b7131b5b3b21716e8e9e73e05e4fab",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.15.0",
+      "manifest_signature": "CgwCFPs+W2rKty94uWdUr6Y9Iw9K0nwP7mHbVxv94XYibZidyIw6hX+YwecECye4cL5D4GdfZRk3d3CDfGTXCQ=="
+    }
+  ],
+  "categories": [
+    "insights",
+    "export"
+  ],
+  "requires": {
+    "permissions": [
+      "insights.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "0ShDtRq0JgdOljBh88BptsJL50j8/Z0ew8xafNlnTs16gCutYUzzCe8Dw4xn0gjfLphcGF3cnIc5ijjO2Om/DQ=="
+}

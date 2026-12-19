@@ -1,0 +1,234 @@
+{
+  "id": "io.github.open-sonara.report.month-in-music",
+  "type": "template",
+  "kind": "insights_report",
+  "name": "My month in music",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "The month that just ended: how much you listened and when, the tracks, artists, albums and genres of the month, and what you heard for the first time, compared with the month before. Suggested for the first of every month.",
+  "sonara_api_version": "1",
+  "minimum_sonara_version": "1.15.0",
+  "tags": [
+    "insights",
+    "listening",
+    "monthly"
+  ],
+  "content": {
+    "format": "sonara-insights",
+    "format_version": 1,
+    "kind": "report",
+    "name": "My month in music",
+    "description": "The month that just ended: how much you listened and when, the tracks, artists, albums and genres of the month, and what you heard for the first time, compared with the month before. Suggested for the first of every month.",
+    "config": {
+      "period": {
+        "preset": "last_month"
+      },
+      "compare": "previous",
+      "widgets": [
+        {
+          "id": "glance",
+          "type": "stat",
+          "title": "The month at a glance",
+          "size": {
+            "w": 4,
+            "h": 1
+          },
+          "query": {
+            "dataset": "listening",
+            "metrics": [
+              "listened_ms",
+              "plays",
+              "unique_tracks",
+              "unique_artists",
+              "active_days"
+            ]
+          }
+        },
+        {
+          "id": "days",
+          "type": "line",
+          "title": "Day by day",
+          "size": {
+            "w": 4,
+            "h": 1
+          },
+          "query": {
+            "dataset": "listening",
+            "metrics": [
+              "listened_ms"
+            ],
+            "dimensions": [
+              "day"
+            ]
+          }
+        },
+        {
+          "id": "tracks",
+          "type": "table",
+          "title": "Tracks of the month",
+          "size": {
+            "w": 4,
+            "h": 2
+          },
+          "query": {
+            "dataset": "listening",
+            "metrics": [
+              "plays",
+              "listened_ms"
+            ],
+            "dimensions": [
+              "track"
+            ],
+            "sort": [
+              {
+                "by": "plays",
+                "direction": "desc"
+              }
+            ],
+            "limit": 20
+          }
+        },
+        {
+          "id": "artists",
+          "type": "bar",
+          "title": "Artists of the month",
+          "size": {
+            "w": 2,
+            "h": 2
+          },
+          "query": {
+            "dataset": "listening",
+            "metrics": [
+              "listened_ms"
+            ],
+            "dimensions": [
+              "artist"
+            ],
+            "limit": 10
+          }
+        },
+        {
+          "id": "albums",
+          "type": "table",
+          "title": "Albums of the month",
+          "size": {
+            "w": 2,
+            "h": 2
+          },
+          "query": {
+            "dataset": "listening",
+            "metrics": [
+              "plays",
+              "unique_tracks",
+              "completion_rate"
+            ],
+            "dimensions": [
+              "album"
+            ],
+            "sort": [
+              {
+                "by": "plays",
+                "direction": "desc"
+              }
+            ],
+            "limit": 10
+          }
+        },
+        {
+          "id": "genres",
+          "type": "bar",
+          "title": "Genres",
+          "size": {
+            "w": 2,
+            "h": 1
+          },
+          "query": {
+            "dataset": "listening",
+            "metrics": [
+              "plays"
+            ],
+            "dimensions": [
+              "genre"
+            ],
+            "limit": 8
+          }
+        },
+        {
+          "id": "sessions",
+          "type": "stat",
+          "title": "Sessions",
+          "size": {
+            "w": 2,
+            "h": 1
+          },
+          "query": {
+            "dataset": "sessions",
+            "metrics": [
+              "sessions",
+              "average_length_ms",
+              "longest_ms"
+            ]
+          }
+        },
+        {
+          "id": "new",
+          "type": "stat",
+          "title": "Heard for the first time",
+          "size": {
+            "w": 4,
+            "h": 1
+          },
+          "query": {
+            "dataset": "discovery",
+            "metrics": [
+              "new_tracks",
+              "new_artists",
+              "new_albums",
+              "played_again"
+            ]
+          }
+        },
+        {
+          "id": "new-artists",
+          "type": "table",
+          "title": "Artists you met",
+          "size": {
+            "w": 4,
+            "h": 2
+          },
+          "query": {
+            "dataset": "discovery",
+            "metrics": [
+              "new_artists",
+              "new_tracks"
+            ],
+            "dimensions": [
+              "artist"
+            ],
+            "sort": [
+              {
+                "by": "new_artists",
+                "direction": "desc"
+              },
+              {
+                "by": "new_tracks",
+                "direction": "desc"
+              }
+            ],
+            "limit": 15
+          },
+          "options": {
+            "note": "1 under “New artists”: you had never played them before. The others are artists you knew, with tracks that were new to you."
+          }
+        }
+      ]
+    },
+    "schedule": {
+      "mode": "monthly",
+      "time": "06:00",
+      "day_of_month": 1
+    },
+    "min_sonara": "1.15.0"
+  }
+}

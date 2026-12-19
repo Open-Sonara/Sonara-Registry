@@ -1,0 +1,38 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.insights-playlist-from-report",
+  "name": "A Playlist from Every Report",
+  "description": "Whenever a report you choose is ready and lists at least ten tracks, fill a playlist of yours with them. Let the report run by itself every week or month and the playlist follows it.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/insights-playlist-from-report.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-insights-playlist-from-report/releases/1.0.0/template.json",
+      "manifest_sha256": "2faecb348a1a6bc5c0e04f73e41debb181e2ad95820bd0737c2d08f5f3682ac6",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.15.0",
+      "manifest_signature": "grXXlK7D4H1nIQv8qXNyYSD921HrOM6YL9b1v7k7KLItdXMnopUkCEu+AgEtkTx3e0Y0LFf2tIHGIlRuJv5dDQ=="
+    }
+  ],
+  "categories": [
+    "insights",
+    "playlists",
+    "reports"
+  ],
+  "requires": {
+    "permissions": [
+      "insights.use",
+      "playlists.create"
+    ],
+    "modules": []
+  },
+  "official_signature": "+LJw4uctZCmgLyf2/VeI5omENyPrL4g0VEm+c+twWlenI1JYM3m4IVLOw7KFSF9MW0NpT3qmkvsqaF2f0bpBAw=="
+}

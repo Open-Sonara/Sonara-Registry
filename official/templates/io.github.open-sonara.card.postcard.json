@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "insights_card",
+  "id": "io.github.open-sonara.card.postcard",
+  "name": "Postcard",
+  "description": "Dark brown on warm paper with brick-red bars, wide like the previews in chats and forums.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/cards/postcard.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/card-postcard/releases/1.0.0/template.json",
+      "manifest_sha256": "7bcb9fb82f7a5ab18b06f22161214ee9c85c71f8b09e15744ea35f607cce2b8a",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.15.0",
+      "manifest_signature": "u47wj3dxoQJ/kdaT9v5fmHh9yp32oYt/pwgg9spGDIuW+fe+im91KZ9REYk4Z4LA50nWoV1Sm6xjt22kZAwXCw=="
+    }
+  ],
+  "categories": [
+    "insights",
+    "cards",
+    "light"
+  ],
+  "requires": {
+    "permissions": [
+      "insights.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "HVSSJLhE1TnPoLLX3rIvwjNRZa7QHvptCoF6c1dDw3ra9WuOOW+u5NkNx9u5q7TASrqyjdJQ4BFd75XiAiywCg=="
+}
