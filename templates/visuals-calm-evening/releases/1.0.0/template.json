@@ -1,0 +1,61 @@
+{
+  "id": "io.github.open-sonara.visuals.calm-evening",
+  "type": "template",
+  "kind": "visualizer_collection",
+  "name": "Calm evening",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Six calm presets that come with Sonara take turns, a new one with every song: Aurora, Ocean, Sakura, Nebula, Ambient and Orrery, in a random order and crossfading slowly. None of them flashes.",
+  "sonara_api_version": "1",
+  "minimum_sonara_version": "1.16.0",
+  "tags": [
+    "visualizer",
+    "calm",
+    "evening"
+  ],
+  "content": {
+    "format": "sonara.visualizer.collection",
+    "version": 1,
+    "name": "Calm evening",
+    "description": "Six calm presets that come with Sonara take turns, a new one with every song: Aurora, Ocean, Sakura, Nebula, Ambient and Orrery, in a random order and crossfading slowly. None of them flashes.",
+    "items": [
+      {
+        "preset": "builtin:aurora",
+        "weight": 1
+      },
+      {
+        "preset": "builtin:ocean",
+        "weight": 1
+      },
+      {
+        "preset": "builtin:sakura",
+        "weight": 1
+      },
+      {
+        "preset": "builtin:nebula",
+        "weight": 1
+      },
+      {
+        "preset": "builtin:ambient",
+        "weight": 1
+      },
+      {
+        "preset": "builtin:orrery",
+        "weight": 1
+      }
+    ],
+    "order": "random",
+    "switch": {
+      "on": "track",
+      "seconds": 120,
+      "beats": 64
+    },
+    "transition": {
+      "type": "crossfade",
+      "duration": 3
+    },
+    "device_types": [],
+    "presets": {}
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "id": "io.github.open-sonara.visual.rain-on-the-window",
+  "type": "template",
+  "kind": "visualizer_preset",
+  "name": "Rain on the window",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "The cover, blurred as if seen through a window, with rain running down in front of it and a few drops on the glass. The louder the music, the heavier the rain. The song is shown at the bottom.",
+  "sonara_api_version": "1",
+  "minimum_sonara_version": "1.16.0",
+  "tags": [
+    "visualizer",
+    "calm",
+    "artwork",
+    "rain"
+  ],
+  "content": {
+    "format": "sonara.visualizer.preset",
+    "version": 1,
+    "meta": {
+      "name": "Rain on the window",
+      "description": "The cover, blurred as if seen through a window, with rain running down in front of it and a few drops on the glass. The louder the music, the heavier the rain. The song is shown at the bottom.",
+      "author": "Zoey Hart",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-or-later",
+      "category": "artwork",
+      "tags": [
+        "calm",
+        "rain",
+        "cover",
+        "night"
+      ]
+    },
+    "accessibility": {
+      "flashing": "none",
+      "motion": "low"
+    },
+    "scene": {
+      "background": {
+        "color": "palette:bg"
+      },
+      "layers": [
+        {
+          "id": "window",
+          "type": "backdrop",
+          "visible": true,
+          "opacity": 1,
+          "blend": "normal",
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "stretch": 1,
+            "rotation": 0
+          },
+          "params": {
+            "blur": 0.85,
+            "flow": 0.25,
+            "drift": 0.2,
+            "zoom": 1.35,
+            "brightness": 0.42,
+            "saturation": 0.9,
+            "vignette": 0.55,
+            "react": 0.05
+          }
+        },
+        {
+          "id": "rain",
+          "type": "particles",
+          "visible": true,
+          "opacity": 1,
+          "blend": "normal",
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "stretch": 1,
+            "rotation": 0
+          },
+          "params": {
+            "count": 700,
+            "rate": 0.55,
+            "life": 2.5,
+            "life_varies": 0.4,
+            "emitter": "edge",
+            "side": "top",
+            "extent": 1.2,
+            "speed": 0.9,
+            "direction": 178,
+            "spread": 4,
+            "gravity": 0.5,
+            "wind": 0,
+            "drag": 0.2,
+            "turbulence": 0.03,
+            "shape": "dot",
+            "size": 0.35,
+            "variety": 0.5,
+            "streak": 0.9,
+            "colors": [
+              {
+                "at": 0,
+                "color": "#dbe7f2"
+              },
+              {
+                "at": 1,
+                "color": "palette:text"
+              }
+            ],
+            "color_by": "each",
+            "brightness": 0.45,
+            "glow": 0.1,
+            "mix": "light"
+          }
+        },
+        {
+          "id": "drops",
+          "type": "particles",
+          "visible": true,
+          "opacity": 1,
+          "blend": "normal",
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "stretch": 1,
+            "rotation": 0
+          },
+          "params": {
+            "count": 70,
+            "rate": 0.4,
+            "life": 14,
+            "life_varies": 0.5,
+            "emitter": "area",
+            "extent": 1.1,
+            "speed": 0.004,
+            "direction": 180,
+            "spread": 20,
+            "gravity": 0.01,
+            "drag": 1,
+            "turbulence": 0.02,
+            "shape": "ring",
+            "size": 1.8,
+            "variety": 0.6,
+            "size_end": 1,
+            "colors": [
+              {
+                "at": 0,
+                "color": "#e8f0f8"
+              },
+              {
+                "at": 1,
+                "color": "#b9c9da"
+              }
+            ],
+            "color_by": "each",
+            "brightness": 0.3,
+            "glow": 0,
+            "mix": "light"
+          }
+        },
+        {
+          "id": "song",
+          "type": "track-info",
+          "visible": true,
+          "opacity": 1,
+          "blend": "normal",
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "stretch": 1,
+            "rotation": 0
+          },
+          "params": {
+            "place": "bottom_left",
+            "size": 0.06,
+            "when": "always",
+            "cover": true,
+            "album": true,
+            "progress": true,
+            "font": "heading",
+            "color": "palette:text",
+            "shadow": 0.5,
+            "plate": 0.25
+          }
+        }
+      ],
+      "effects": [],
+      "palette": {
+        "source": "artwork",
+        "behavior": "fixed",
+        "shift": 0,
+        "speed": 0.3,
+        "monochrome": false,
+        "contrast": "normal",
+        "colors": [
+          "#7d93ad",
+          "#b3c4d6",
+          "#e3ebf3",
+          "#3b4a5c"
+        ],
+        "background": "#0d1218",
+        "text": "#f2f6fa"
+      },
+      "speed": 1,
+      "mappings": [
+        {
+          "id": "heavier",
+          "enabled": true,
+          "source": "energy",
+          "target": "layers.rain.params.rate",
+          "mode": "set",
+          "min": 0.3,
+          "max": 1,
+          "sensitivity": 1,
+          "threshold": 0,
+          "invert": false,
+          "curve": "linear",
+          "attack": 1500,
+          "release": 3000
+        }
+      ],
+      "transition": {
+        "type": "blur",
+        "duration": 2
+      }
+    },
+    "controls": [
+      {
+        "id": "rain",
+        "label": "Rain",
+        "type": "number",
+        "targets": [
+          {
+            "path": "layers.rain.params.count",
+            "min": 150,
+            "max": 1800
+          }
+        ],
+        "default": 0.333333
+      },
+      {
+        "id": "wind",
+        "label": "Wind",
+        "type": "number",
+        "targets": [
+          {
+            "path": "layers.rain.params.wind",
+            "min": -0.6,
+            "max": 0.6
+          }
+        ],
+        "default": 0.5
+      },
+      {
+        "id": "drops",
+        "label": "Drops on the glass",
+        "type": "boolean",
+        "targets": [
+          {
+            "path": "layers.drops.visible"
+          }
+        ],
+        "default": true
+      },
+      {
+        "id": "blur",
+        "label": "Blur",
+        "type": "number",
+        "targets": [
+          {
+            "path": "layers.window.params.blur",
+            "min": 0.3,
+            "max": 1
+          }
+        ],
+        "default": 0.785714
+      },
+      {
+        "id": "song",
+        "label": "Song",
+        "type": "boolean",
+        "targets": [
+          {
+            "path": "layers.song.visible"
+          }
+        ],
+        "default": true
+      }
+    ]
+  }
+}

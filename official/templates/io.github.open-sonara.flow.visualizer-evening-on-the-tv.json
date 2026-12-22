@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.visualizer-evening-on-the-tv",
+  "name": "Evening on the TV",
+  "description": "When you start music on a television after 22:00, open the Visualizer there as a calm, dark display in the colors of the cover (Sonara 1.16.0 and later).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/visualizer-evening-on-the-tv.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-visualizer-evening-on-the-tv/releases/1.0.0/template.json",
+      "manifest_sha256": "1563e2c580f73029b3e210716f574a05e221c562923156ee1a6cf6bb50b3e7d6",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.16.0",
+      "manifest_signature": "rahyyz07PGR72pB5pGBO2ajKisBuf/AalPcguoxfleYczCAjruGRflVwEjlUBW8sdEkRdilfi3t4DE9s9fYjAQ=="
+    }
+  ],
+  "categories": [
+    "visualizer",
+    "tv",
+    "evening"
+  ],
+  "requires": {
+    "permissions": [
+      "library.stream"
+    ],
+    "modules": []
+  },
+  "official_signature": "3wI60SiTX5v6HyuoFxJrbWPZR5icBZwa75PiGBEzyH4I3969a0LSj1rnmOZGuan2o4FMvrcx0b+WNYn0NDzfAg=="
+}

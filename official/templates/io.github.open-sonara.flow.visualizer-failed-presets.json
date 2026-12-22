@@ -1,0 +1,34 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.visualizer-failed-presets",
+  "name": "Tell Me About Failed Presets",
+  "description": "A notification when a preset can't be drawn on one of your devices and a simpler picture took its place, at most once an hour (Sonara 1.16.0 and later).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/visualizer-failed-presets.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-visualizer-failed-presets/releases/1.0.0/template.json",
+      "manifest_sha256": "dfe935be3757f1f684040019d15ff4491317dca6e2f14202181937f8fdea24a4",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.16.0",
+      "manifest_signature": "rb7v7DQY1Bf8JxxX22mPlsa5qcs7/GUT7UNd02pOyxSsXmXldXSyZ4xSrHNksM9jes2V5LiHYOCgXtqia1BMBA=="
+    }
+  ],
+  "categories": [
+    "visualizer",
+    "notifications"
+  ],
+  "requires": {
+    "permissions": [],
+    "modules": []
+  },
+  "official_signature": "XtqoE5UpLMA09YPj08G4S+zod7Q/7hX8Z41VNgbywT75L8ePcaG/CJvb6N7+ycE30h2Dk8xeAITqz92lyP7YDA=="
+}

@@ -1,0 +1,46 @@
+{
+  "type": "template",
+  "kind": "visualizer_collection",
+  "id": "io.github.open-sonara.visuals.calm-evening",
+  "name": "Calm evening",
+  "description": "Six calm presets that come with Sonara take turns, a new one with every song: Aurora, Ocean, Sakura, Nebula, Ambient and Orrery, in a random order and crossfading slowly. None of them flashes.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/visual-collections/calm-evening.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/visuals-calm-evening/releases/1.0.0/template.json",
+      "manifest_sha256": "0318084b33b86a4e98361bf0afe805a89009417247f6bab5f2ab1d69d7968334",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.16.0",
+      "manifest_signature": "Xo0V/BXk2isee0CE9JtMEYakTdZLG+CutOIDknVYKhTN76L6/ExW1CDmwT3twrwzEUf7W2WCGxWW961L6FS0Dg=="
+    }
+  ],
+  "categories": [
+    "visualizer",
+    "calm",
+    "evening"
+  ],
+  "requires": {
+    "permissions": [
+      "visualizer.use"
+    ],
+    "modules": []
+  },
+  "visualizer": {
+    "flashing": "none",
+    "motion": "low",
+    "backends": [
+      "webgl2",
+      "canvas2d"
+    ],
+    "presets": 6
+  },
+  "official_signature": "QvnvNDLNRDWqgoI1e5W6FPx9jy6v0vVTlVuWqhauvKWROAErBHq6qqnxG3SwfKy7Yv4u3vAW8uJ2q8qs8o/pDw=="
+}

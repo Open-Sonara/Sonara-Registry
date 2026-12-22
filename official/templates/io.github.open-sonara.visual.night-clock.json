@@ -1,0 +1,47 @@
+{
+  "type": "template",
+  "kind": "visualizer_preset",
+  "id": "io.github.open-sonara.visual.night-clock",
+  "name": "Night clock",
+  "description": "The time and the date in large, thin numbers over slowly moving dark clouds, with specks of light rising slowly that glow brighter when the music is louder, and the song in a corner. Made for a television or a screen beside the bed: it is darker between 22 and 6 o'clock and hardly moves.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/visuals/night-clock.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/visual-night-clock/releases/1.0.0/template.json",
+      "manifest_sha256": "a0672f23a8c5a41c84945b5b688ad6bbdbf539c7edb58667b53c141d62bb0948",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.16.0",
+      "manifest_signature": "EFDWCGY96YFAVf/ChCZt9qsQKMtX0pAbrF78n23t35H0J0elARD4r0bTpq4oAiteW0yTntQrDPBexUYLDFwcAQ=="
+    }
+  ],
+  "categories": [
+    "visualizer",
+    "calm",
+    "clock",
+    "tv"
+  ],
+  "requires": {
+    "permissions": [
+      "visualizer.use"
+    ],
+    "modules": []
+  },
+  "visualizer": {
+    "category": "ambient",
+    "flashing": "none",
+    "motion": "low",
+    "backends": [
+      "webgl2",
+      "canvas2d"
+    ]
+  },
+  "official_signature": "2N6CYFQq1NOQyA5xvXfKI+w0t2kX+lO+IruJxR35LRfcIVJXgHb4UNuhsb4alH25bqEk/TR1hMq6XnnC73auDQ=="
+}

@@ -1,0 +1,307 @@
+{
+  "id": "io.github.open-sonara.visual.night-clock",
+  "type": "template",
+  "kind": "visualizer_preset",
+  "name": "Night clock",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "The time and the date in large, thin numbers over slowly moving dark clouds, with specks of light rising slowly that glow brighter when the music is louder, and the song in a corner. Made for a television or a screen beside the bed: it is darker between 22 and 6 o'clock and hardly moves.",
+  "sonara_api_version": "1",
+  "minimum_sonara_version": "1.16.0",
+  "tags": [
+    "visualizer",
+    "calm",
+    "clock",
+    "tv"
+  ],
+  "content": {
+    "format": "sonara.visualizer.preset",
+    "version": 1,
+    "meta": {
+      "name": "Night clock",
+      "description": "The time and the date in large, thin numbers over slowly moving dark clouds, with specks of light rising slowly that glow brighter when the music is louder, and the song in a corner. Made for a television or a screen beside the bed: it is darker between 22 and 6 o'clock and hardly moves.",
+      "author": "Zoey Hart",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-or-later",
+      "category": "ambient",
+      "tags": [
+        "calm",
+        "clock",
+        "night",
+        "tv"
+      ]
+    },
+    "accessibility": {
+      "flashing": "none",
+      "motion": "low"
+    },
+    "scene": {
+      "background": {
+        "color": "palette:bg"
+      },
+      "layers": [
+        {
+          "id": "sky",
+          "type": "gradient",
+          "visible": true,
+          "opacity": 1,
+          "blend": "normal",
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "stretch": 1,
+            "rotation": 0
+          },
+          "params": {
+            "shape": "clouds",
+            "colors": [
+              {
+                "at": 0,
+                "color": "palette:bg"
+              },
+              {
+                "at": 0.6,
+                "color": "palette:3"
+              },
+              {
+                "at": 1,
+                "color": "palette:0"
+              }
+            ],
+            "brightness": 0.45,
+            "angle": 90,
+            "scale": 1.4,
+            "spread": 0.45,
+            "speed": 0.05
+          }
+        },
+        {
+          "id": "motes",
+          "type": "particles",
+          "visible": true,
+          "opacity": 1,
+          "blend": "normal",
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "stretch": 1,
+            "rotation": 0
+          },
+          "params": {
+            "count": 90,
+            "rate": 0.6,
+            "life": 22,
+            "life_varies": 0.5,
+            "emitter": "edge",
+            "side": "bottom",
+            "extent": 1.1,
+            "speed": 0.018,
+            "direction": 0,
+            "spread": 50,
+            "gravity": 0,
+            "drag": 1,
+            "turbulence": 0.15,
+            "eddies": 1.5,
+            "shape": "dot",
+            "size": 1.3,
+            "variety": 0.6,
+            "colors": [
+              {
+                "at": 0,
+                "color": "palette:1"
+              },
+              {
+                "at": 1,
+                "color": "palette:2"
+              }
+            ],
+            "color_by": "each",
+            "brightness": 0.3,
+            "glow": 0.7,
+            "mix": "light"
+          }
+        },
+        {
+          "id": "clock",
+          "type": "clock",
+          "visible": true,
+          "opacity": 1,
+          "blend": "normal",
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "stretch": 1,
+            "rotation": 0
+          },
+          "params": {
+            "format": "auto",
+            "seconds": false,
+            "date": true,
+            "size": 0.24,
+            "place": "center",
+            "font": "heading",
+            "weight": 200,
+            "color": "palette:text",
+            "night": 0.45,
+            "shadow": 0.35
+          }
+        },
+        {
+          "id": "song",
+          "type": "track-info",
+          "visible": true,
+          "opacity": 0.75,
+          "blend": "normal",
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "stretch": 1,
+            "rotation": 0
+          },
+          "params": {
+            "place": "top_left",
+            "size": 0.042,
+            "when": "always",
+            "cover": false,
+            "album": false,
+            "progress": false,
+            "font": "body",
+            "color": "palette:text",
+            "shadow": 0.4
+          }
+        }
+      ],
+      "effects": [
+        {
+          "type": "vignette",
+          "enabled": true,
+          "params": {
+            "amount": 0.45,
+            "size": 0.55,
+            "round": 0.6,
+            "color": "#000000"
+          }
+        }
+      ],
+      "palette": {
+        "source": "preset",
+        "behavior": "fixed",
+        "shift": 0,
+        "speed": 0.3,
+        "monochrome": false,
+        "contrast": "normal",
+        "colors": [
+          "#3d5f94",
+          "#6f8fc9",
+          "#a9c1e8",
+          "#16233d"
+        ],
+        "background": "#05080f",
+        "text": "#dfe7f5"
+      },
+      "speed": 1,
+      "mappings": [
+        {
+          "id": "glow",
+          "enabled": true,
+          "source": "energy",
+          "target": "layers.sky.params.brightness",
+          "mode": "add",
+          "min": 0,
+          "max": 0.08,
+          "sensitivity": 1,
+          "threshold": 0,
+          "invert": false,
+          "curve": "linear",
+          "attack": 2500,
+          "release": 5000
+        },
+        {
+          "id": "specks",
+          "enabled": true,
+          "source": "energy",
+          "target": "layers.motes.params.brightness",
+          "mode": "add",
+          "min": 0,
+          "max": 0.3,
+          "sensitivity": 1,
+          "threshold": 0,
+          "invert": false,
+          "curve": "linear",
+          "attack": 1500,
+          "release": 4000
+        }
+      ],
+      "transition": {
+        "type": "crossfade",
+        "duration": 2.5
+      }
+    },
+    "controls": [
+      {
+        "id": "size",
+        "label": "Size of the clock",
+        "type": "number",
+        "targets": [
+          {
+            "path": "layers.clock.params.size",
+            "min": 0.12,
+            "max": 0.4
+          }
+        ],
+        "default": 0.428571
+      },
+      {
+        "id": "seconds",
+        "label": "Seconds",
+        "type": "boolean",
+        "targets": [
+          {
+            "path": "layers.clock.params.seconds"
+          }
+        ],
+        "default": false
+      },
+      {
+        "id": "date",
+        "label": "Date",
+        "type": "boolean",
+        "targets": [
+          {
+            "path": "layers.clock.params.date"
+          }
+        ],
+        "default": true
+      },
+      {
+        "id": "specks",
+        "label": "Specks of light",
+        "type": "number",
+        "targets": [
+          {
+            "path": "layers.motes.params.count",
+            "min": 10,
+            "max": 300
+          }
+        ],
+        "default": 0.275862
+      },
+      {
+        "id": "song",
+        "label": "Song",
+        "type": "boolean",
+        "targets": [
+          {
+            "path": "layers.song.visible"
+          }
+        ],
+        "default": true
+      }
+    ]
+  }
+}

@@ -119,7 +119,7 @@
       "type": "module",
       "id": "io.github.open-sonara.spectrum",
       "name": "Spectrum",
-      "description": "A neon, mirrored waveform seek bar and a spectrum visualizer for Now Playing, drawn in your theme's colors. Interface only: no service to run, no network access, nothing leaves your browser.",
+      "description": "A neon, mirrored waveform seek bar and a spectrum visualizer for Now Playing and the Visualizer, drawn in your theme's colors. Interface only: no service to run, no network access, nothing leaves your browser.",
       "author": "Zoey Hart",
       "license": "MIT",
       "categories": [
@@ -132,6 +132,15 @@
       },
       "releases": [
         {
+          "version": "1.1.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Modules/main/spectrum/releases/1.1.0/manifest.json",
+          "manifest_sha256": "2712cdb2c664dfe898ab5298d0ab813a86de2ccb64ec31d2631b5c32a219ea91",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.16.0",
+          "runtime": "static",
+          "manifest_signature": "4g8GsBAqpzquDtFtL/dVpF0Afdg2mE+fwkqhKB8yaAQ/TXVaQYo2KYV1eoEVGZwofEJi2LdTv0I+V6m5UoX/Bw=="
+        },
+        {
           "version": "1.0.0",
           "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Modules/main/spectrum/releases/1.0.0/manifest.json",
           "manifest_sha256": "12748df33a3f0f72f787d2b1d06409ebf99ab32c065da82b738c5c58cf523560",
@@ -141,7 +150,7 @@
           "manifest_signature": "sVj8F4FPQbMqcT+ofDHWgcMEolG+ULQBkSohCFGWkkf5DBslK0rXvhA0Y2iyp/CuMRzAmSmpmovhcxZdEjtVDw=="
         }
       ],
-      "official_signature": "FHBRx5ioTWgGz++id0fN31A7M7EH1vy7q0ZoOWlc+JKO8mCdL0R3zoDGXym4rALPO7/qAOi11bUEScQZF3p/AQ=="
+      "official_signature": "aRZ2FjoeOLvu+EWuHlFVL5AflBzxlRoOeQLUgA/6PKBFjY/sCDo+lWK7f/4/uH0bfF/PIb0dwc3syeVEsxS3CA=="
     },
     {
       "type": "module",
@@ -175,7 +184,7 @@
       "type": "theme",
       "id": "io.github.open-sonara.midnight",
       "name": "Midnight",
-      "description": "Deep blue-black surfaces with a soft violet accent; a calm light mode to match.",
+      "description": "Deep blue-black surfaces with a soft violet accent; a calm light mode to match. Sonara Visualizer begins with Nebula in the theme's colors.",
       "author": "Zoey Hart",
       "license": "MIT",
       "repository": "https://github.com/Open-Sonara/Sonara-Themes",
@@ -186,6 +195,14 @@
       },
       "releases": [
         {
+          "version": "1.1.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Themes/main/themes/midnight/releases/1.1.0/theme.json",
+          "manifest_sha256": "b8bb7acdf9fc2cdbf0100b06dce2656e2069a1fcf85658017c8702d66add10e7",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.16.0",
+          "manifest_signature": "LDltFU5a5Px8XCjwMjFWGcukXHUEld0B/88Q9M4FoXEEcPaz3f4XA9+P2xMsAzx8U+WCFVMzKcQlxR7d71i2Aw=="
+        },
+        {
           "version": "1.0.0",
           "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Themes/main/themes/midnight/releases/1.0.0/theme.json",
           "manifest_sha256": "b1e801e9a1552418d416f12f2829e394360b1684325f740f08c19a03f860c77d",
@@ -194,13 +211,13 @@
           "manifest_signature": "S3yxXXKnPvxMBKnxuVO478f/rQ04g+d4EzCXYCvYg64phtWYZdQUArurvH0x+X1RtbBvvzFdJjIuPAdx6VeyAA=="
         }
       ],
-      "official_signature": "/qz1eAAQyxWEXYfN9x76q8hO6cPN2/u+9svJnyzsWJTHmbt3dgsFgIbuJvoidO+bBmm0XpvR1ljXowBBI270CQ=="
+      "official_signature": "vyo2Uyb3tBrtT+LcmMrUw43L0+Am38PKwhxeWPdlx9A6i92YO33EZqr3xyVQZQT1woUqfaF6kAM8ONMVP6ZCBQ=="
     },
     {
       "type": "theme",
       "id": "io.github.open-sonara.nocturne",
       "name": "Nocturne",
-      "description": "Ink-black with a violet glow over the page and a soft lavender accent: a waveform seek bar, pill-shaped navigation and buttons, soft card shadows and format chips in Now Playing. Pairs with the Nocturne layout template (simple sidebar, Now Playing on the right). Dark only.",
+      "description": "Ink-black with a violet glow over the page and a soft lavender accent: a waveform seek bar, pill-shaped navigation and buttons, soft card shadows and format chips in Now Playing. Pairs with the Nocturne layout template (simple sidebar, Now Playing on the right). Dark only. Sonara Visualizer begins with Stardust in the theme's colors.",
       "author": "Zoey Hart",
       "license": "MIT",
       "repository": "https://github.com/Open-Sonara/Sonara-Themes",
@@ -210,6 +227,14 @@
         "reviewer": "Sonara maintainers"
       },
       "releases": [
+        {
+          "version": "1.2.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Themes/main/themes/nocturne/releases/1.2.0/theme.json",
+          "manifest_sha256": "e08769c8eb7981e92ca68ab68784a88691b3bf9a6f5956e103fef5e9397cd75d",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.16.0",
+          "manifest_signature": "djL/Xj4oTUOJKVXwJjBwOj2Z2JuTOtPc3ekZlpmGLv3oeDWr1ghmMpSagV5Ner35b/b9I9XVvp5ad+JTasDRAA=="
+        },
         {
           "version": "1.1.0",
           "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Themes/main/themes/nocturne/releases/1.1.0/theme.json",
@@ -227,13 +252,13 @@
           "manifest_signature": "LQvONjS5FROJkbQZCP5cgKNkbf17Q4iYnOqUZ7tSjU+dkY67lRyTYl6Y4thyG2cOv8zsPrZaiJ0JFb6YL10GCA=="
         }
       ],
-      "official_signature": "7SNcQRLiE5++QO2Gz78tc7X+Fb2BitTR9EDdeshlDKdXY7yo4mxGy2ulYMvvnO6zqyUspbbQwSQaZUCBgO00BA=="
+      "official_signature": "d4X7Hb2hO0Cb3DgNb+8FZGMhYTLuHCwegi448eYj6LlD2HSS+43wORYPfrVVLseM9bS44czQGBANh3LUAG8aDg=="
     },
     {
       "type": "theme",
       "id": "io.github.open-sonara.paper",
       "name": "Paper",
-      "description": "Warm off-white pages and ink-like text with a terracotta accent, and a sepia night mode.",
+      "description": "Warm off-white pages and ink-like text with a terracotta accent, and a sepia night mode. Sonara Visualizer begins with Sakura in the theme's colors.",
       "author": "Zoey Hart",
       "license": "MIT",
       "repository": "https://github.com/Open-Sonara/Sonara-Themes",
@@ -244,6 +269,14 @@
       },
       "releases": [
         {
+          "version": "1.1.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Themes/main/themes/paper/releases/1.1.0/theme.json",
+          "manifest_sha256": "6c9135581ea396a8f212379f72bc6e1dcdeb649ff69a2063c27ef0a92c1c055e",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.16.0",
+          "manifest_signature": "f65k3FFqOdxgaLVXp30arMreAmPDDM9WPDnxMeXdTEsFbfh3C1owv3+C6Pnx1VAEH7OPTmXjPH6BGpDpy4iMCA=="
+        },
+        {
           "version": "1.0.0",
           "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Themes/main/themes/paper/releases/1.0.0/theme.json",
           "manifest_sha256": "03ec9b51e2c8541e7f7b97ec947fce1a08494a7dd2a209a89529d3db25cb3a86",
@@ -252,13 +285,13 @@
           "manifest_signature": "snbMBLNm6+FtU1/PgXmQeW0veE45A8jFBvFDQ/wWAyw/1onSliuehizAuda/145+RwJQlhExXcZ8Zu5qoAXJAg=="
         }
       ],
-      "official_signature": "qo0b2a5Gm4aNhijGNBdp6hDU4omlAPSBegLG5ZnBOjoZ9SkX8Uq9KlBCYofaGmbXDGAfzJ0A8iFFuWB4xYwJCg=="
+      "official_signature": "Ul+4M1gd2QBXxFsom8RdZrIdDpIwmgq9Xaa6QX1hZOoCT9UDXKex2fYOs1FBWEz8w6UGnvM/cwVaoeiI146yAQ=="
     },
     {
       "type": "theme",
       "id": "io.github.open-sonara.ultraviolet",
       "name": "Ultraviolet",
-      "description": "Near-black with a vivid ultraviolet accent (#ab01e9 in light mode, a brighter shade in dark mode so it stays readable).",
+      "description": "Near-black with a vivid ultraviolet accent (#ab01e9 in light mode, a brighter shade in dark mode so it stays readable). Sonara Visualizer begins with Prism in the theme's colors.",
       "author": "Zoey Hart",
       "license": "MIT",
       "repository": "https://github.com/Open-Sonara/Sonara-Themes",
@@ -269,6 +302,14 @@
       },
       "releases": [
         {
+          "version": "1.1.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Themes/main/themes/ultraviolet/releases/1.1.0/theme.json",
+          "manifest_sha256": "66739d5fb9a237b4f713259434806a2a0978b76ff27a8d61ea844eb088f219db",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.16.0",
+          "manifest_signature": "EwGel8a0sVGP8T/rJFxrrJ5N36/RmutQ/pIcOxcx2NWRODUCP1lr1euhNCoS+QhFKoCnutOORq4B0ZrW7LJIBw=="
+        },
+        {
           "version": "1.0.0",
           "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Themes/main/themes/ultraviolet/releases/1.0.0/theme.json",
           "manifest_sha256": "f289365505a171bbd689d8d61c622ebb1eb7dd915bfe3088a8bda20ecf2fd204",
@@ -277,7 +318,7 @@
           "manifest_signature": "Q4KRcwh3ZDg0LVPo1qOefoamNxOMDwAjCU7LjRSQEKrYACHpxDrrGoC68Jk8CNmdZhBN3WTnmGf6BCz6GvcUAQ=="
         }
       ],
-      "official_signature": "7Wtthwn79DzPkTFS5FfTcjau1wvMpPyd+D8K7Q1sPZDNkI5gcWVz0vIqhMcdoOsHf+XKZoyswMOoLE87b10bBQ=="
+      "official_signature": "rjIXBj6mtj8FjMiqt7tN/yoZIiLEQed47eLFgpKnAvX00MXSD6lVQ2VVlpffI7Xj0/qwmqeyUDa7k/Vtneh0AQ=="
     },
     {
       "type": "template",
@@ -3607,6 +3648,221 @@
     {
       "type": "template",
       "kind": "workflow",
+      "id": "io.github.open-sonara.flow.visualizer-collection-for-a-playlist",
+      "name": "A Collection for a Playlist",
+      "description": "When a song of one of your playlists starts while the Visualizer is open, let the presets of a collection take turns (Sonara 1.16.0 and later).",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/visualizer-collection-for-a-playlist.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-visualizer-collection-for-a-playlist/releases/1.0.0/template.json",
+          "manifest_sha256": "53580bf3f150fb16fd71128b51908e2f54fa1b9a9145ae3b3ad772d999cdfd05",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.16.0",
+          "manifest_signature": "9nUp/M8ePKhUJ6WhO1JZSqaAKvqEnsWwVfXIwZuckYk9B6pMhsPlgRMBNqbTaldp0t1ugB6LoaMU4FZY3lK2Bg=="
+        }
+      ],
+      "categories": [
+        "visualizer",
+        "playlists"
+      ],
+      "requires": {
+        "permissions": [
+          "library.stream"
+        ],
+        "modules": []
+      },
+      "official_signature": "H/4SrBfcwgk0/s3m+YQTpjFWWU8x9o7De6TW/ELepKg6BgCor7ecp76dFduQf8katYBii+GMsUFUTICO7odRCg=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.visualizer-evening-on-the-tv",
+      "name": "Evening on the TV",
+      "description": "When you start music on a television after 22:00, open the Visualizer there as a calm, dark display in the colors of the cover (Sonara 1.16.0 and later).",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/visualizer-evening-on-the-tv.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-visualizer-evening-on-the-tv/releases/1.0.0/template.json",
+          "manifest_sha256": "1563e2c580f73029b3e210716f574a05e221c562923156ee1a6cf6bb50b3e7d6",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.16.0",
+          "manifest_signature": "rahyyz07PGR72pB5pGBO2ajKisBuf/AalPcguoxfleYczCAjruGRflVwEjlUBW8sdEkRdilfi3t4DE9s9fYjAQ=="
+        }
+      ],
+      "categories": [
+        "visualizer",
+        "tv",
+        "evening"
+      ],
+      "requires": {
+        "permissions": [
+          "library.stream"
+        ],
+        "modules": []
+      },
+      "official_signature": "3wI60SiTX5v6HyuoFxJrbWPZR5icBZwa75PiGBEzyH4I3969a0LSj1rnmOZGuan2o4FMvrcx0b+WNYn0NDzfAg=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.visualizer-failed-presets",
+      "name": "Tell Me About Failed Presets",
+      "description": "A notification when a preset can't be drawn on one of your devices and a simpler picture took its place, at most once an hour (Sonara 1.16.0 and later).",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/visualizer-failed-presets.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-visualizer-failed-presets/releases/1.0.0/template.json",
+          "manifest_sha256": "dfe935be3757f1f684040019d15ff4491317dca6e2f14202181937f8fdea24a4",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.16.0",
+          "manifest_signature": "rb7v7DQY1Bf8JxxX22mPlsa5qcs7/GUT7UNd02pOyxSsXmXldXSyZ4xSrHNksM9jes2V5LiHYOCgXtqia1BMBA=="
+        }
+      ],
+      "categories": [
+        "visualizer",
+        "notifications"
+      ],
+      "requires": {
+        "permissions": [],
+        "modules": []
+      },
+      "official_signature": "XtqoE5UpLMA09YPj08G4S+zod7Q/7hX8Z41VNgbywT75L8ePcaG/CJvb6N7+ycE30h2Dk8xeAITqz92lyP7YDA=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.visualizer-lights-with-music",
+      "name": "Lights with the Music",
+      "description": "Lights you may use move with the music while it plays, and go back to how they were when your queue ends (Sonara 1.16.0 and later, with lights an administrator added).",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/visualizer-lights-with-music.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-visualizer-lights-with-music/releases/1.0.0/template.json",
+          "manifest_sha256": "07efd8352377664a86a25cfc37656c0fc11f6a24551c6738eb5956fb36b994e2",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.16.0",
+          "manifest_signature": "3yvHfrXYlj0NYp4pfVNtlV3SEKCgqz3cqfsa2nbr8QinOoXmMFZmNhc9KiuNOLufZy14DN4Uu2eLOOpNBon5DA=="
+        }
+      ],
+      "categories": [
+        "visualizer",
+        "lights"
+      ],
+      "requires": {
+        "permissions": [
+          "visualizer.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "9mdWtiCxsAC1mTklHyQn4KmrxWhRX22x33b12ovtASmKlXXTFYJOeonimy4LGVqtRmHve9SEAVTXwuV3VErxAg=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.visualizer-metal-is-intense",
+      "name": "Metal Is Intense",
+      "description": "When a metal song starts while the Visualizer is open, change to a stronger picture at full intensity (Sonara 1.16.0 and later).",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/visualizer-metal-is-intense.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-visualizer-metal-is-intense/releases/1.0.0/template.json",
+          "manifest_sha256": "9e344068df36556f8ce9e56fbd7e3940ae9df0e615e6271f281dc4ef0f633ecd",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.16.0",
+          "manifest_signature": "cXFeE3gOH2/p0HSxTOPsj3vB+EWSNm4i4QpjNMi1I+YyF/LoJnBZ6vYrrAPIfJaqtBIadzLrnRzEixYzBBZ5AQ=="
+        }
+      ],
+      "categories": [
+        "visualizer",
+        "genres"
+      ],
+      "requires": {
+        "permissions": [
+          "library.stream"
+        ],
+        "modules": []
+      },
+      "official_signature": "UbwEKRpuaj7klLNxYz9t0KNVTMoiJS3HYU9f/djT/6l342gpJR8TrbNQSwDIGzNisowbrbrqa8dlDbVamwq3CA=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
+      "id": "io.github.open-sonara.flow.visualizer-nightcore-particles",
+      "name": "Particles for Nightcore",
+      "description": "When a nightcore version starts while the Visualizer is open, show particles (Sonara 1.16.0 and later).",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/visualizer-nightcore-particles.sonara-flow.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-visualizer-nightcore-particles/releases/1.0.0/template.json",
+          "manifest_sha256": "0b9aad8919e71125f378dde1423c3ec16820be09afa0b3a1c37fb1aa55f54a3f",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.16.0",
+          "manifest_signature": "7m/cqZS3jEhjXOYJUqUson2GoP5FOm6rZYTmldfV6hpx2Azo7NHss5eM5a4zR6oq9JoW101g31Y/K5Pp0JQSBQ=="
+        }
+      ],
+      "categories": [
+        "visualizer",
+        "nightcore"
+      ],
+      "requires": {
+        "permissions": [
+          "library.stream"
+        ],
+        "modules": []
+      },
+      "official_signature": "QEjH8q3FjxJDdQ/rsfTBqefgMicpeTM3AWTJULeUaeQciSyZCwmefRxa6kMAcnwkwMdrrWDgMnlj9mIHbYvTCg=="
+    },
+    {
+      "type": "template",
+      "kind": "workflow",
       "id": "io.github.open-sonara.flow.weekly-collection-report",
       "name": "Weekly collection report",
       "description": "Weekly music digest: every Monday morning, your collections' week (releases discovered, collections completed, recordings acquired and failed, what's missing and closest to complete) and Sonara Watch's (upcoming releases of the artists you follow or monitor, recent discoveries, reminders and monitoring activity).",
@@ -3811,6 +4067,43 @@
         }
       ],
       "official_signature": "HOawt69DPokOj5FF6PMl4KQEHdjFen/SwMHsChvS5bxXvYVbfjolgQp2/zxY7Eie0LqVnqzbMzjce7gTds4ZDQ=="
+    },
+    {
+      "type": "template",
+      "kind": "visualizer_overlay",
+      "id": "io.github.open-sonara.overlay.lower-third",
+      "name": "Lower third",
+      "description": "For streaming software: the cover, the title and the artist of what plays and how far it is, in the lower left corner, with the bars of Sonara's Minimal preset along the bottom edge, on a transparent page of 1920 by 1080. Add it as a browser source; nothing shows while nothing plays.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/overlays/lower-third.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/overlay-lower-third/releases/1.0.0/template.json",
+          "manifest_sha256": "52b67d55d47c6d8fbd47d0fc0b1c6b7e0c4f34cfff9928fe5a93d240db31dc4d",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.16.0",
+          "manifest_signature": "OnJ+H0h8ksjNx6yGua3YHXa1ZYCBGyC5i7mGS3spnzF93E4VhUvXQ4zH3SCr9YWbEnZiFFHPnwnYry+GVtENDQ=="
+        }
+      ],
+      "categories": [
+        "visualizer",
+        "overlay",
+        "streaming"
+      ],
+      "requires": {
+        "permissions": [
+          "visualizer.use"
+        ],
+        "modules": []
+      },
+      "official_signature": "ZYY66iZ5HiJrzmCE7iqwRTq38qRzP2dkLH4jcqGC1jbMcXYuoKxlQa0y9vY4ujVYXwHYML0/MWEvJ4BsXbm3DQ=="
     },
     {
       "type": "template",
@@ -4548,6 +4841,193 @@
         }
       ],
       "official_signature": "XaqiVVlPKTvvKQ9pBQmrjyo75jDMTgdfveyHD/uCfYQx9pxGyYYALIilqcZWlvvuDjWuyKiSylhQkicrjvhSDA=="
+    },
+    {
+      "type": "template",
+      "kind": "visualizer_preset",
+      "id": "io.github.open-sonara.visual.night-clock",
+      "name": "Night clock",
+      "description": "The time and the date in large, thin numbers over slowly moving dark clouds, with specks of light rising slowly that glow brighter when the music is louder, and the song in a corner. Made for a television or a screen beside the bed: it is darker between 22 and 6 o'clock and hardly moves.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/visuals/night-clock.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/visual-night-clock/releases/1.0.0/template.json",
+          "manifest_sha256": "a0672f23a8c5a41c84945b5b688ad6bbdbf539c7edb58667b53c141d62bb0948",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.16.0",
+          "manifest_signature": "EFDWCGY96YFAVf/ChCZt9qsQKMtX0pAbrF78n23t35H0J0elARD4r0bTpq4oAiteW0yTntQrDPBexUYLDFwcAQ=="
+        }
+      ],
+      "categories": [
+        "visualizer",
+        "calm",
+        "clock",
+        "tv"
+      ],
+      "requires": {
+        "permissions": [
+          "visualizer.use"
+        ],
+        "modules": []
+      },
+      "visualizer": {
+        "category": "ambient",
+        "flashing": "none",
+        "motion": "low",
+        "backends": [
+          "webgl2",
+          "canvas2d"
+        ]
+      },
+      "official_signature": "2N6CYFQq1NOQyA5xvXfKI+w0t2kX+lO+IruJxR35LRfcIVJXgHb4UNuhsb4alH25bqEk/TR1hMq6XnnC73auDQ=="
+    },
+    {
+      "type": "template",
+      "kind": "visualizer_preset",
+      "id": "io.github.open-sonara.visual.paper-garden",
+      "name": "Paper garden",
+      "description": "Flowers of thin colored lines on warm paper, turning slowly in rings, with a ripple now and then. The bass lets them grow a little and louder parts turn them faster, always gently. Light, quiet colors for the daytime.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/visuals/paper-garden.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/visual-paper-garden/releases/1.0.0/template.json",
+          "manifest_sha256": "ec3e9aafbc3e2a4f227af1fd1462a431c5a968f93cb3490d9b41d7df1b3d8596",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.16.0",
+          "manifest_signature": "NuELfM5p07XfxlGeZZpqRR+CjyGqg/ZYJrHp/8kgEPm/IJ5vJ4fcwD0XNZpsRWsx3A6W9tPs6j3KRKMO6t5kBQ=="
+        }
+      ],
+      "categories": [
+        "visualizer",
+        "calm",
+        "light",
+        "geometry"
+      ],
+      "requires": {
+        "permissions": [
+          "visualizer.use"
+        ],
+        "modules": []
+      },
+      "visualizer": {
+        "category": "geometry",
+        "flashing": "none",
+        "motion": "low",
+        "backends": [
+          "webgl2",
+          "canvas2d"
+        ]
+      },
+      "official_signature": "rjibsNsK/RECl5MqwR3yJfYCofJZVHcGUGlyHM8XvK0aOPCVpcFf5SDDIQWaLCARLgFsF5XomWl6Y+QCuvW+Aw=="
+    },
+    {
+      "type": "template",
+      "kind": "visualizer_preset",
+      "id": "io.github.open-sonara.visual.rain-on-the-window",
+      "name": "Rain on the window",
+      "description": "The cover, blurred as if seen through a window, with rain running down in front of it and a few drops on the glass. The louder the music, the heavier the rain. The song is shown at the bottom.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/visuals/rain-on-the-window.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/visual-rain-on-the-window/releases/1.0.0/template.json",
+          "manifest_sha256": "1defe550551065e07265704b188e2aad4cd95836fcdbab66bf15c1675ec3cfda",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.16.0",
+          "manifest_signature": "TO2ZuPYK5LQqe0nU1XIkGPsRdygEegoVFQf4t21jeLKjMPZWtZhq/1I2Hu1L9kxZPg0ZPoLEWZvLjh9hQyl/Bg=="
+        }
+      ],
+      "categories": [
+        "visualizer",
+        "calm",
+        "artwork",
+        "rain"
+      ],
+      "requires": {
+        "permissions": [
+          "visualizer.use"
+        ],
+        "modules": []
+      },
+      "visualizer": {
+        "category": "artwork",
+        "flashing": "none",
+        "motion": "low",
+        "backends": [
+          "webgl2",
+          "canvas2d"
+        ]
+      },
+      "official_signature": "5optxvW2kmT87LCGePrtPp0bWzCnvIm1EEa2Z/aQUUCssNNpPp/CNdAGpRh/8m4fXLLN/RRlBQRE29EdcgmaDA=="
+    },
+    {
+      "type": "template",
+      "kind": "visualizer_collection",
+      "id": "io.github.open-sonara.visuals.calm-evening",
+      "name": "Calm evening",
+      "description": "Six calm presets that come with Sonara take turns, a new one with every song: Aurora, Ocean, Sakura, Nebula, Ambient and Orrery, in a random order and crossfading slowly. None of them flashes.",
+      "author": "Zoey Hart",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+      "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/visual-collections/calm-evening.json",
+      "security_review": {
+        "status": "reviewed",
+        "reviewer": "Sonara maintainers"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/visuals-calm-evening/releases/1.0.0/template.json",
+          "manifest_sha256": "0318084b33b86a4e98361bf0afe805a89009417247f6bab5f2ab1d69d7968334",
+          "sonara_api_version": "1",
+          "minimum_sonara_version": "1.16.0",
+          "manifest_signature": "Xo0V/BXk2isee0CE9JtMEYakTdZLG+CutOIDknVYKhTN76L6/ExW1CDmwT3twrwzEUf7W2WCGxWW961L6FS0Dg=="
+        }
+      ],
+      "categories": [
+        "visualizer",
+        "calm",
+        "evening"
+      ],
+      "requires": {
+        "permissions": [
+          "visualizer.use"
+        ],
+        "modules": []
+      },
+      "visualizer": {
+        "flashing": "none",
+        "motion": "low",
+        "backends": [
+          "webgl2",
+          "canvas2d"
+        ],
+        "presets": 6
+      },
+      "official_signature": "QvnvNDLNRDWqgoI1e5W6FPx9jy6v0vVTlVuWqhauvKWROAErBHq6qqnxG3SwfKy7Yv4u3vAW8uJ2q8qs8o/pDw=="
     },
     {
       "type": "template",

@@ -2,7 +2,7 @@
   "type": "theme",
   "id": "io.github.open-sonara.paper",
   "name": "Paper",
-  "description": "Warm off-white pages and ink-like text with a terracotta accent, and a sepia night mode.",
+  "description": "Warm off-white pages and ink-like text with a terracotta accent, and a sepia night mode. Sonara Visualizer begins with Sakura in the theme's colors.",
   "author": "Zoey Hart",
   "license": "MIT",
   "repository": "https://github.com/Open-Sonara/Sonara-Themes",
@@ -13,6 +13,14 @@
   },
   "releases": [
     {
+      "version": "1.1.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Themes/main/themes/paper/releases/1.1.0/theme.json",
+      "manifest_sha256": "6c9135581ea396a8f212379f72bc6e1dcdeb649ff69a2063c27ef0a92c1c055e",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.16.0",
+      "manifest_signature": "f65k3FFqOdxgaLVXp30arMreAmPDDM9WPDnxMeXdTEsFbfh3C1owv3+C6Pnx1VAEH7OPTmXjPH6BGpDpy4iMCA=="
+    },
+    {
       "version": "1.0.0",
       "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Themes/main/themes/paper/releases/1.0.0/theme.json",
       "manifest_sha256": "03ec9b51e2c8541e7f7b97ec947fce1a08494a7dd2a209a89529d3db25cb3a86",
@@ -21,5 +29,5 @@
       "manifest_signature": "snbMBLNm6+FtU1/PgXmQeW0veE45A8jFBvFDQ/wWAyw/1onSliuehizAuda/145+RwJQlhExXcZ8Zu5qoAXJAg=="
     }
   ],
-  "official_signature": "qo0b2a5Gm4aNhijGNBdp6hDU4omlAPSBegLG5ZnBOjoZ9SkX8Uq9KlBCYofaGmbXDGAfzJ0A8iFFuWB4xYwJCg=="
+  "official_signature": "Ul+4M1gd2QBXxFsom8RdZrIdDpIwmgq9Xaa6QX1hZOoCT9UDXKex2fYOs1FBWEz8w6UGnvM/cwVaoeiI146yAQ=="
 }

@@ -1,0 +1,92 @@
+{
+  "id": "io.github.open-sonara.flow.visualizer-failed-presets",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Tell Me About Failed Presets",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "A notification when a preset can't be drawn on one of your devices and a simpler picture took its place, at most once an hour (Sonara 1.16.0 and later).",
+  "minimum_sonara_version": "1.16.0",
+  "tags": [
+    "visualizer",
+    "notifications"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Tell Me About Failed Presets",
+    "description": "A notification when a preset can't be drawn on one of your devices and a simpler picture took its place, at most once an hour (Sonara 1.16.0 and later).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.16.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "failed",
+          "type": "trigger.visualizer.error",
+          "label": "A preset failed",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "tell",
+          "type": "action.notify.in_app",
+          "label": "Tell me",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "title": "A preset couldn't be drawn",
+            "body": "{{trigger.preset_ref | default(\"A preset\")}} on {{trigger.device.name | default(\"one of your devices\")}} ({{trigger.code | default(\"unknown reason\")}}). A simpler picture took its place.",
+            "recipient": "owner"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "failed",
+          "source_port": "out",
+          "target": "tell",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "It also tells you about presets that another workflow chose (\"Start from events of other workflows\" is on).",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 520,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {
+      "cooldown_s": 3600,
+      "chain_events": true
+    },
+    "requires": {
+      "permissions": [],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

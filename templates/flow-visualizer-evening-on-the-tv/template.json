@@ -1,0 +1,154 @@
+{
+  "id": "io.github.open-sonara.flow.visualizer-evening-on-the-tv",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Evening on the TV",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When you start music on a television after 22:00, open the Visualizer there as a calm, dark display in the colors of the cover (Sonara 1.16.0 and later).",
+  "minimum_sonara_version": "1.16.0",
+  "tags": [
+    "visualizer",
+    "tv",
+    "evening"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Evening on the TV",
+    "description": "When you start music on a television after 22:00, open the Visualizer there as a calm, dark display in the colors of the cover (Sonara 1.16.0 and later).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.16.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.playback.started",
+          "label": "Music starts on a TV after 22:00",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "filter": {
+              "all": [
+                {
+                  "field": "device.type",
+                  "op": "eq",
+                  "value": "tv"
+                },
+                {
+                  "field": "system.time_of_day",
+                  "op": "gte",
+                  "value": "22:00"
+                }
+              ]
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "open",
+          "type": "action.visualizer.start",
+          "label": "Open it as a calm display",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "mode": "ambient",
+            "preset": "builtin:aurora",
+            "device_id": "{{trigger.device_id}}"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "dim",
+          "type": "action.visualizer.look",
+          "label": "Little light",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "brightness": 30,
+            "device_id": "{{trigger.device_id}}"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "colors",
+          "type": "action.visualizer.palette",
+          "label": "Colors of the cover",
+          "position": {
+            "x": 900,
+            "y": 0
+          },
+          "config": {
+            "source": "artwork",
+            "behavior": "fixed",
+            "device_id": "{{trigger.device_id}}"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "start",
+          "source_port": "out",
+          "target": "open",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "open",
+          "source_port": "out",
+          "target": "dim",
+          "target_port": "in"
+        },
+        {
+          "id": "e3",
+          "source": "dim",
+          "source_port": "out",
+          "target": "colors",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "It opens once in six hours, so it doesn't come back when you close it. Set another hour in the first step. Sonara has to know that the device is a television: Settings → Devices.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 520,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {
+      "cooldown_s": 21600
+    },
+    "requires": {
+      "permissions": [
+        "library.stream"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

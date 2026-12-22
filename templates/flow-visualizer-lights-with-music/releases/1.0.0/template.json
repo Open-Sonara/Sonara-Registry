@@ -1,0 +1,120 @@
+{
+  "id": "io.github.open-sonara.flow.visualizer-lights-with-music",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Lights with the Music",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Lights you may use move with the music while it plays, and go back to how they were when your queue ends (Sonara 1.16.0 and later, with lights an administrator added).",
+  "minimum_sonara_version": "1.16.0",
+  "tags": [
+    "visualizer",
+    "lights"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Lights with the Music",
+    "description": "Lights you may use move with the music while it plays, and go back to how they were when your queue ends (Sonara 1.16.0 and later, with lights an administrator added).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.16.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.playback.started",
+          "label": "Music starts",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "on",
+          "type": "action.visualizer.lights_on",
+          "label": "Lights on",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "device_id": "{{trigger.device_id}}"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "end",
+          "type": "trigger.playback.queue_finished",
+          "label": "The queue ends",
+          "position": {
+            "x": 0,
+            "y": 160
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "off",
+          "type": "action.visualizer.lights_off",
+          "label": "Lights as they were",
+          "position": {
+            "x": 300,
+            "y": 160
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "start",
+          "source_port": "out",
+          "target": "on",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "end",
+          "source_port": "out",
+          "target": "off",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Empty means all lights you may use: choose one in the steps if you want. When you pause for long, the lights end by themselves.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 520,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "visualizer.use"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

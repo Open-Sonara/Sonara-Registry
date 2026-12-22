@@ -1,0 +1,126 @@
+{
+  "id": "io.github.open-sonara.overlay.lower-third",
+  "type": "template",
+  "kind": "visualizer_overlay",
+  "name": "Lower third",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "For streaming software: the cover, the title and the artist of what plays and how far it is, in the lower left corner, with the bars of Sonara's Minimal preset along the bottom edge, on a transparent page of 1920 by 1080. Add it as a browser source; nothing shows while nothing plays.",
+  "sonara_api_version": "1",
+  "minimum_sonara_version": "1.16.0",
+  "tags": [
+    "visualizer",
+    "overlay",
+    "streaming"
+  ],
+  "content": {
+    "options": {
+      "version": 1,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "quality": "balanced",
+      "transparent": true,
+      "background": "#000000",
+      "preset": "builtin:minimal",
+      "controls": {},
+      "elements": [
+        {
+          "id": "visual",
+          "kind": "visual",
+          "x": 0,
+          "y": 88,
+          "width": 100,
+          "height": 12,
+          "opacity": 0.7,
+          "visible": true,
+          "style": {
+            "align": "left",
+            "size": 1,
+            "color": null,
+            "background": null,
+            "background_opacity": 0,
+            "radius": 0,
+            "animation": "none",
+            "lyrics": "line"
+          }
+        },
+        {
+          "id": "artwork",
+          "kind": "artwork",
+          "x": 2,
+          "y": 70,
+          "width": 7.5,
+          "height": 13.33,
+          "opacity": 1,
+          "visible": true,
+          "style": {
+            "align": "left",
+            "size": 1,
+            "color": null,
+            "background": null,
+            "background_opacity": 0,
+            "radius": 8,
+            "animation": "fade",
+            "lyrics": "line"
+          }
+        },
+        {
+          "id": "track",
+          "kind": "track",
+          "x": 10.5,
+          "y": 70.5,
+          "width": 40,
+          "height": 11.5,
+          "opacity": 1,
+          "visible": true,
+          "style": {
+            "align": "left",
+            "size": 1.1,
+            "color": "#ffffff",
+            "background": "#101418",
+            "background_opacity": 0.55,
+            "radius": 12,
+            "animation": "slide",
+            "lyrics": "line"
+          }
+        },
+        {
+          "id": "progress",
+          "kind": "progress",
+          "x": 10.5,
+          "y": 82.5,
+          "width": 40,
+          "height": 1,
+          "opacity": 0.9,
+          "visible": true,
+          "style": {
+            "align": "left",
+            "size": 1,
+            "color": "#ffffff",
+            "background": "#101418",
+            "background_opacity": 0.4,
+            "radius": 50,
+            "animation": "none",
+            "lyrics": "line"
+          }
+        }
+      ],
+      "show": {
+        "title": true,
+        "artist": true,
+        "album": false,
+        "artwork": true,
+        "progress": true,
+        "lyrics": false
+      },
+      "palette": "player",
+      "colors": [],
+      "font": "system",
+      "player": null,
+      "hide_explicit": false,
+      "when_idle": "hide"
+    }
+  }
+}

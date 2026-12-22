@@ -1,0 +1,331 @@
+{
+  "id": "io.github.open-sonara.visual.paper-garden",
+  "type": "template",
+  "kind": "visualizer_preset",
+  "name": "Paper garden",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "Flowers of thin colored lines on warm paper, turning slowly in rings, with a ripple now and then. The bass lets them grow a little and louder parts turn them faster, always gently. Light, quiet colors for the daytime.",
+  "sonara_api_version": "1",
+  "minimum_sonara_version": "1.16.0",
+  "tags": [
+    "visualizer",
+    "calm",
+    "light",
+    "geometry"
+  ],
+  "content": {
+    "format": "sonara.visualizer.preset",
+    "version": 1,
+    "meta": {
+      "name": "Paper garden",
+      "description": "Flowers of thin colored lines on warm paper, turning slowly in rings, with a ripple now and then. The bass lets them grow a little and louder parts turn them faster, always gently. Light, quiet colors for the daytime.",
+      "author": "Zoey Hart",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-or-later",
+      "category": "geometry",
+      "tags": [
+        "calm",
+        "light",
+        "flowers",
+        "paper"
+      ]
+    },
+    "accessibility": {
+      "flashing": "none",
+      "motion": "low"
+    },
+    "scene": {
+      "background": {
+        "color": "palette:bg"
+      },
+      "layers": [
+        {
+          "id": "paper",
+          "type": "gradient",
+          "visible": true,
+          "opacity": 1,
+          "blend": "normal",
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "stretch": 1,
+            "rotation": 0
+          },
+          "params": {
+            "shape": "linear",
+            "colors": [
+              {
+                "at": 0,
+                "color": "#f6eedf"
+              },
+              {
+                "at": 1,
+                "color": "#eadcc3"
+              }
+            ],
+            "brightness": 0.95,
+            "angle": 120,
+            "scale": 1,
+            "spread": 0.5,
+            "speed": 0.02
+          }
+        },
+        {
+          "id": "ripples",
+          "type": "shapes",
+          "visible": true,
+          "opacity": 0.5,
+          "blend": "normal",
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "stretch": 1,
+            "rotation": 0
+          },
+          "params": {
+            "shape": "circle",
+            "repeat": "ripples",
+            "every": 5,
+            "on_beat": false,
+            "life": 6,
+            "radius": 1.1,
+            "size": 0.2,
+            "line": 1,
+            "fill": 0,
+            "glow": 0,
+            "colors": [
+              {
+                "at": 0,
+                "color": "palette:3"
+              },
+              {
+                "at": 1,
+                "color": "palette:1"
+              }
+            ],
+            "brightness": 0.35,
+            "mix": "paint"
+          }
+        },
+        {
+          "id": "flowers",
+          "type": "shapes",
+          "visible": true,
+          "opacity": 1,
+          "blend": "normal",
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "stretch": 1,
+            "rotation": 0
+          },
+          "params": {
+            "shape": "flower",
+            "sides": 6,
+            "inner": 0.45,
+            "repeat": "rings",
+            "copies": 4,
+            "radius": 0.62,
+            "twist": 12,
+            "turn": 4,
+            "spin": 6,
+            "wave": 0.35,
+            "wave_speed": 0.25,
+            "size": 0.26,
+            "line": 1.6,
+            "fill": 0.18,
+            "glow": 0,
+            "colors": [
+              {
+                "at": 0,
+                "color": "palette:0"
+              },
+              {
+                "at": 0.35,
+                "color": "palette:2"
+              },
+              {
+                "at": 0.7,
+                "color": "palette:1"
+              },
+              {
+                "at": 1,
+                "color": "palette:4"
+              }
+            ],
+            "brightness": 0.9,
+            "mix": "paint"
+          }
+        },
+        {
+          "id": "heart",
+          "type": "shapes",
+          "visible": true,
+          "opacity": 1,
+          "blend": "normal",
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "stretch": 1,
+            "rotation": 0
+          },
+          "params": {
+            "shape": "star",
+            "sides": 8,
+            "inner": 0.6,
+            "repeat": "one",
+            "size": 0.12,
+            "line": 1.4,
+            "fill": 0.5,
+            "turn": -8,
+            "glow": 0,
+            "colors": [
+              {
+                "at": 0,
+                "color": "palette:2"
+              },
+              {
+                "at": 1,
+                "color": "palette:0"
+              }
+            ],
+            "brightness": 0.9,
+            "mix": "paint"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "type": "grain",
+          "enabled": true,
+          "params": {
+            "amount": 0.22,
+            "size": 1.6
+          }
+        },
+        {
+          "type": "vignette",
+          "enabled": true,
+          "params": {
+            "amount": 0.25,
+            "size": 0.6,
+            "round": 0.4,
+            "color": "#6b5a44"
+          }
+        }
+      ],
+      "palette": {
+        "source": "preset",
+        "behavior": "fixed",
+        "shift": 0,
+        "speed": 0.3,
+        "monochrome": false,
+        "contrast": "normal",
+        "colors": [
+          "#c8553d",
+          "#6b8f71",
+          "#d9a441",
+          "#3e5c76",
+          "#8c6a8f"
+        ],
+        "background": "#f2e9d8",
+        "text": "#2d2a26"
+      },
+      "speed": 1,
+      "mappings": [
+        {
+          "id": "grow",
+          "enabled": true,
+          "source": "bass",
+          "target": "layers.flowers.params.size",
+          "mode": "add",
+          "min": 0,
+          "max": 0.05,
+          "sensitivity": 1,
+          "threshold": 0,
+          "invert": false,
+          "curve": "linear",
+          "attack": 250,
+          "release": 900
+        },
+        {
+          "id": "turn",
+          "enabled": true,
+          "source": "energy",
+          "target": "layers.flowers.params.turn",
+          "mode": "add",
+          "min": 0,
+          "max": 6,
+          "sensitivity": 1,
+          "threshold": 0,
+          "invert": false,
+          "curve": "linear",
+          "attack": 2000,
+          "release": 4000
+        }
+      ],
+      "transition": {
+        "type": "dissolve",
+        "duration": 2
+      }
+    },
+    "controls": [
+      {
+        "id": "flowers",
+        "label": "Rings of flowers",
+        "type": "number",
+        "targets": [
+          {
+            "path": "layers.flowers.params.copies",
+            "min": 2,
+            "max": 8
+          }
+        ],
+        "default": 0.333333
+      },
+      {
+        "id": "turning",
+        "label": "Turning",
+        "type": "number",
+        "targets": [
+          {
+            "path": "layers.flowers.params.turn",
+            "min": 0,
+            "max": 12
+          }
+        ],
+        "default": 0.333333
+      },
+      {
+        "id": "grain",
+        "label": "Paper grain",
+        "type": "number",
+        "targets": [
+          {
+            "path": "effects.0.amount",
+            "min": 0,
+            "max": 0.6
+          }
+        ],
+        "default": 0.366667
+      },
+      {
+        "id": "ripples",
+        "label": "Ripples",
+        "type": "boolean",
+        "targets": [
+          {
+            "path": "layers.ripples.visible"
+          }
+        ],
+        "default": true
+      }
+    ]
+  }
+}

@@ -2,7 +2,7 @@
   "type": "module",
   "id": "io.github.open-sonara.spectrum",
   "name": "Spectrum",
-  "description": "A neon, mirrored waveform seek bar and a spectrum visualizer for Now Playing, drawn in your theme's colors. Interface only: no service to run, no network access, nothing leaves your browser.",
+  "description": "A neon, mirrored waveform seek bar and a spectrum visualizer for Now Playing and the Visualizer, drawn in your theme's colors. Interface only: no service to run, no network access, nothing leaves your browser.",
   "author": "Zoey Hart",
   "license": "MIT",
   "categories": [
@@ -15,6 +15,15 @@
   },
   "releases": [
     {
+      "version": "1.1.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Modules/main/spectrum/releases/1.1.0/manifest.json",
+      "manifest_sha256": "2712cdb2c664dfe898ab5298d0ab813a86de2ccb64ec31d2631b5c32a219ea91",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.16.0",
+      "runtime": "static",
+      "manifest_signature": "4g8GsBAqpzquDtFtL/dVpF0Afdg2mE+fwkqhKB8yaAQ/TXVaQYo2KYV1eoEVGZwofEJi2LdTv0I+V6m5UoX/Bw=="
+    },
+    {
       "version": "1.0.0",
       "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Modules/main/spectrum/releases/1.0.0/manifest.json",
       "manifest_sha256": "12748df33a3f0f72f787d2b1d06409ebf99ab32c065da82b738c5c58cf523560",
@@ -24,5 +33,5 @@
       "manifest_signature": "sVj8F4FPQbMqcT+ofDHWgcMEolG+ULQBkSohCFGWkkf5DBslK0rXvhA0Y2iyp/CuMRzAmSmpmovhcxZdEjtVDw=="
     }
   ],
-  "official_signature": "FHBRx5ioTWgGz++id0fN31A7M7EH1vy7q0ZoOWlc+JKO8mCdL0R3zoDGXym4rALPO7/qAOi11bUEScQZF3p/AQ=="
+  "official_signature": "aRZ2FjoeOLvu+EWuHlFVL5AflBzxlRoOeQLUgA/6PKBFjY/sCDo+lWK7f/4/uH0bfF/PIb0dwc3syeVEsxS3CA=="
 }

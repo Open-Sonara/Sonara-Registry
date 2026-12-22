@@ -1,0 +1,47 @@
+{
+  "type": "template",
+  "kind": "visualizer_preset",
+  "id": "io.github.open-sonara.visual.rain-on-the-window",
+  "name": "Rain on the window",
+  "description": "The cover, blurred as if seen through a window, with rain running down in front of it and a few drops on the glass. The louder the music, the heavier the rain. The song is shown at the bottom.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/visuals/rain-on-the-window.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/visual-rain-on-the-window/releases/1.0.0/template.json",
+      "manifest_sha256": "1defe550551065e07265704b188e2aad4cd95836fcdbab66bf15c1675ec3cfda",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.16.0",
+      "manifest_signature": "TO2ZuPYK5LQqe0nU1XIkGPsRdygEegoVFQf4t21jeLKjMPZWtZhq/1I2Hu1L9kxZPg0ZPoLEWZvLjh9hQyl/Bg=="
+    }
+  ],
+  "categories": [
+    "visualizer",
+    "calm",
+    "artwork",
+    "rain"
+  ],
+  "requires": {
+    "permissions": [
+      "visualizer.use"
+    ],
+    "modules": []
+  },
+  "visualizer": {
+    "category": "artwork",
+    "flashing": "none",
+    "motion": "low",
+    "backends": [
+      "webgl2",
+      "canvas2d"
+    ]
+  },
+  "official_signature": "5optxvW2kmT87LCGePrtPp0bWzCnvIm1EEa2Z/aQUUCssNNpPp/CNdAGpRh/8m4fXLLN/RRlBQRE29EdcgmaDA=="
+}

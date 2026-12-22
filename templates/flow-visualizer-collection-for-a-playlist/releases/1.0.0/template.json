@@ -1,0 +1,125 @@
+{
+  "id": "io.github.open-sonara.flow.visualizer-collection-for-a-playlist",
+  "type": "template",
+  "kind": "workflow",
+  "name": "A Collection for a Playlist",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When a song of one of your playlists starts while the Visualizer is open, let the presets of a collection take turns (Sonara 1.16.0 and later).",
+  "minimum_sonara_version": "1.16.0",
+  "tags": [
+    "visualizer",
+    "playlists"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "A Collection for a Playlist",
+    "description": "When a song of one of your playlists starts while the Visualizer is open, let the presets of a collection take turns (Sonara 1.16.0 and later).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.16.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.playback.started",
+          "label": "A song starts",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {},
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "if",
+          "type": "logic.if",
+          "label": "Is it in the playlist?",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "condition": {
+              "field": "track.playlist_ids",
+              "op": "contains",
+              "value": null
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "presets",
+          "type": "action.visualizer.collection",
+          "label": "Presets take turns",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "collection": null,
+            "device_id": "{{trigger.device_id}}",
+            "on_miss": "continue"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "start",
+          "source_port": "out",
+          "target": "if",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "if",
+          "source_port": "true",
+          "target": "presets",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Choose the playlist in the condition and the collection of presets in the last step. For a playlist, a collection or a Blend that always gets the same preset, a rule is simpler: Visualizer → Rules.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 520,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "library.stream"
+      ],
+      "modules": []
+    },
+    "needs_setup": [
+      {
+        "node_id": "if",
+        "field": "condition"
+      },
+      {
+        "node_id": "presets",
+        "field": "collection"
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "type": "template",
+  "kind": "visualizer_overlay",
+  "id": "io.github.open-sonara.overlay.lower-third",
+  "name": "Lower third",
+  "description": "For streaming software: the cover, the title and the artist of what plays and how far it is, in the lower left corner, with the bars of Sonara's Minimal preset along the bottom edge, on a transparent page of 1920 by 1080. Add it as a browser source; nothing shows while nothing plays.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/overlays/lower-third.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/overlay-lower-third/releases/1.0.0/template.json",
+      "manifest_sha256": "52b67d55d47c6d8fbd47d0fc0b1c6b7e0c4f34cfff9928fe5a93d240db31dc4d",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.16.0",
+      "manifest_signature": "OnJ+H0h8ksjNx6yGua3YHXa1ZYCBGyC5i7mGS3spnzF93E4VhUvXQ4zH3SCr9YWbEnZiFFHPnwnYry+GVtENDQ=="
+    }
+  ],
+  "categories": [
+    "visualizer",
+    "overlay",
+    "streaming"
+  ],
+  "requires": {
+    "permissions": [
+      "visualizer.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "ZYY66iZ5HiJrzmCE7iqwRTq38qRzP2dkLH4jcqGC1jbMcXYuoKxlQa0y9vY4ujVYXwHYML0/MWEvJ4BsXbm3DQ=="
+}

@@ -1,0 +1,36 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.visualizer-nightcore-particles",
+  "name": "Particles for Nightcore",
+  "description": "When a nightcore version starts while the Visualizer is open, show particles (Sonara 1.16.0 and later).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/visualizer-nightcore-particles.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-visualizer-nightcore-particles/releases/1.0.0/template.json",
+      "manifest_sha256": "0b9aad8919e71125f378dde1423c3ec16820be09afa0b3a1c37fb1aa55f54a3f",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.16.0",
+      "manifest_signature": "7m/cqZS3jEhjXOYJUqUson2GoP5FOm6rZYTmldfV6hpx2Azo7NHss5eM5a4zR6oq9JoW101g31Y/K5Pp0JQSBQ=="
+    }
+  ],
+  "categories": [
+    "visualizer",
+    "nightcore"
+  ],
+  "requires": {
+    "permissions": [
+      "library.stream"
+    ],
+    "modules": []
+  },
+  "official_signature": "QEjH8q3FjxJDdQ/rsfTBqefgMicpeTM3AWTJULeUaeQciSyZCwmefRxa6kMAcnwkwMdrrWDgMnlj9mIHbYvTCg=="
+}

@@ -1,0 +1,120 @@
+{
+  "id": "io.github.open-sonara.flow.visualizer-metal-is-intense",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Metal Is Intense",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When a metal song starts while the Visualizer is open, change to a stronger picture at full intensity (Sonara 1.16.0 and later).",
+  "minimum_sonara_version": "1.16.0",
+  "tags": [
+    "visualizer",
+    "genres"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Metal Is Intense",
+    "description": "When a metal song starts while the Visualizer is open, change to a stronger picture at full intensity (Sonara 1.16.0 and later).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.16.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.playback.started",
+          "label": "A metal song starts",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "filter": {
+              "field": "track.genre_family",
+              "op": "contains",
+              "value": "Metal"
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "preset",
+          "type": "action.visualizer.preset",
+          "label": "A stronger picture",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "preset": "builtin:pulse",
+            "device_id": "{{trigger.device_id}}",
+            "on_miss": "continue"
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "strong",
+          "type": "action.visualizer.look",
+          "label": "Full intensity",
+          "position": {
+            "x": 600,
+            "y": 0
+          },
+          "config": {
+            "intensity": 100,
+            "device_id": "{{trigger.device_id}}",
+            "on_miss": "continue"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "start",
+          "source_port": "out",
+          "target": "preset",
+          "target_port": "in"
+        },
+        {
+          "id": "e2",
+          "source": "preset",
+          "source_port": "out",
+          "target": "strong",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Nothing happens while the Visualizer is closed. Choose another genre in the first step or another preset in the second. A preset with strong flashing only starts on devices where you allowed it.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 520,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "library.stream"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

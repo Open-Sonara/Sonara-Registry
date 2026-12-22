@@ -1,0 +1,36 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.visualizer-collection-for-a-playlist",
+  "name": "A Collection for a Playlist",
+  "description": "When a song of one of your playlists starts while the Visualizer is open, let the presets of a collection take turns (Sonara 1.16.0 and later).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/visualizer-collection-for-a-playlist.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-visualizer-collection-for-a-playlist/releases/1.0.0/template.json",
+      "manifest_sha256": "53580bf3f150fb16fd71128b51908e2f54fa1b9a9145ae3b3ad772d999cdfd05",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.16.0",
+      "manifest_signature": "9nUp/M8ePKhUJ6WhO1JZSqaAKvqEnsWwVfXIwZuckYk9B6pMhsPlgRMBNqbTaldp0t1ugB6LoaMU4FZY3lK2Bg=="
+    }
+  ],
+  "categories": [
+    "visualizer",
+    "playlists"
+  ],
+  "requires": {
+    "permissions": [
+      "library.stream"
+    ],
+    "modules": []
+  },
+  "official_signature": "H/4SrBfcwgk0/s3m+YQTpjFWWU8x9o7De6TW/ELepKg6BgCor7ecp76dFduQf8katYBii+GMsUFUTICO7odRCg=="
+}

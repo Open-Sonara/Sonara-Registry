@@ -1,0 +1,47 @@
+{
+  "type": "template",
+  "kind": "visualizer_preset",
+  "id": "io.github.open-sonara.visual.paper-garden",
+  "name": "Paper garden",
+  "description": "Flowers of thin colored lines on warm paper, turning slowly in rings, with a ripple now and then. The bass lets them grow a little and louder parts turn them faster, always gently. Light, quiet colors for the daytime.",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/visuals/paper-garden.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/visual-paper-garden/releases/1.0.0/template.json",
+      "manifest_sha256": "ec3e9aafbc3e2a4f227af1fd1462a431c5a968f93cb3490d9b41d7df1b3d8596",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.16.0",
+      "manifest_signature": "NuELfM5p07XfxlGeZZpqRR+CjyGqg/ZYJrHp/8kgEPm/IJ5vJ4fcwD0XNZpsRWsx3A6W9tPs6j3KRKMO6t5kBQ=="
+    }
+  ],
+  "categories": [
+    "visualizer",
+    "calm",
+    "light",
+    "geometry"
+  ],
+  "requires": {
+    "permissions": [
+      "visualizer.use"
+    ],
+    "modules": []
+  },
+  "visualizer": {
+    "category": "geometry",
+    "flashing": "none",
+    "motion": "low",
+    "backends": [
+      "webgl2",
+      "canvas2d"
+    ]
+  },
+  "official_signature": "rjibsNsK/RECl5MqwR3yJfYCofJZVHcGUGlyHM8XvK0aOPCVpcFf5SDDIQWaLCARLgFsF5XomWl6Y+QCuvW+Aw=="
+}

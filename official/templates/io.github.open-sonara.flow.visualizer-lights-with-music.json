@@ -1,0 +1,36 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.visualizer-lights-with-music",
+  "name": "Lights with the Music",
+  "description": "Lights you may use move with the music while it plays, and go back to how they were when your queue ends (Sonara 1.16.0 and later, with lights an administrator added).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/visualizer-lights-with-music.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-visualizer-lights-with-music/releases/1.0.0/template.json",
+      "manifest_sha256": "07efd8352377664a86a25cfc37656c0fc11f6a24551c6738eb5956fb36b994e2",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.16.0",
+      "manifest_signature": "3yvHfrXYlj0NYp4pfVNtlV3SEKCgqz3cqfsa2nbr8QinOoXmMFZmNhc9KiuNOLufZy14DN4Uu2eLOOpNBon5DA=="
+    }
+  ],
+  "categories": [
+    "visualizer",
+    "lights"
+  ],
+  "requires": {
+    "permissions": [
+      "visualizer.use"
+    ],
+    "modules": []
+  },
+  "official_signature": "9mdWtiCxsAC1mTklHyQn4KmrxWhRX22x33b12ovtASmKlXXTFYJOeonimy4LGVqtRmHve9SEAVTXwuV3VErxAg=="
+}

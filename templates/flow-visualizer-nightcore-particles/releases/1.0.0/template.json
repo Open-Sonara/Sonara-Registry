@@ -1,0 +1,97 @@
+{
+  "id": "io.github.open-sonara.flow.visualizer-nightcore-particles",
+  "type": "template",
+  "kind": "workflow",
+  "name": "Particles for Nightcore",
+  "version": "1.0.0",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "description": "When a nightcore version starts while the Visualizer is open, show particles (Sonara 1.16.0 and later).",
+  "minimum_sonara_version": "1.16.0",
+  "tags": [
+    "visualizer",
+    "nightcore"
+  ],
+  "content": {
+    "format": "sonara-flow",
+    "format_version": 1,
+    "name": "Particles for Nightcore",
+    "description": "When a nightcore version starts while the Visualizer is open, show particles (Sonara 1.16.0 and later).",
+    "version": "1.0.0",
+    "author": "Zoey Hart",
+    "min_sonara": "1.16.0",
+    "scope": "personal",
+    "graph": {
+      "schema": 1,
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.playback.started",
+          "label": "A nightcore version starts",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {
+            "filter": {
+              "field": "track.version_types",
+              "op": "contains",
+              "value": "nightcore"
+            }
+          },
+          "group": null,
+          "disabled": false
+        },
+        {
+          "id": "preset",
+          "type": "action.visualizer.preset",
+          "label": "Show particles",
+          "position": {
+            "x": 300,
+            "y": 0
+          },
+          "config": {
+            "preset": "builtin:stardust",
+            "device_id": "{{trigger.device_id}}",
+            "on_miss": "continue"
+          },
+          "group": null,
+          "disabled": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "start",
+          "source_port": "out",
+          "target": "preset",
+          "target_port": "in"
+        }
+      ],
+      "groups": [],
+      "notes": [
+        {
+          "id": "note1",
+          "text": "Sonara knows a nightcore version from its title or its relationship to the original. Nothing happens while the Visualizer is closed.",
+          "position": {
+            "x": 0,
+            "y": -220
+          },
+          "size": {
+            "w": 520,
+            "h": 140
+          }
+        }
+      ],
+      "variables": []
+    },
+    "options": {},
+    "requires": {
+      "permissions": [
+        "library.stream"
+      ],
+      "modules": []
+    },
+    "needs_setup": []
+  }
+}

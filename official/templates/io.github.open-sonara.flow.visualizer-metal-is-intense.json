@@ -1,0 +1,36 @@
+{
+  "type": "template",
+  "kind": "workflow",
+  "id": "io.github.open-sonara.flow.visualizer-metal-is-intense",
+  "name": "Metal Is Intense",
+  "description": "When a metal song starts while the Visualizer is open, change to a stronger picture at full intensity (Sonara 1.16.0 and later).",
+  "author": "Zoey Hart",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/Open-Sonara/Sonara-Templates",
+  "documentation": "https://github.com/Open-Sonara/Sonara-Templates/blob/main/workflows/visualizer-metal-is-intense.sonara-flow.json",
+  "security_review": {
+    "status": "reviewed",
+    "reviewer": "Sonara maintainers"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Open-Sonara/Sonara-Registry/main/templates/flow-visualizer-metal-is-intense/releases/1.0.0/template.json",
+      "manifest_sha256": "9e344068df36556f8ce9e56fbd7e3940ae9df0e615e6271f281dc4ef0f633ecd",
+      "sonara_api_version": "1",
+      "minimum_sonara_version": "1.16.0",
+      "manifest_signature": "cXFeE3gOH2/p0HSxTOPsj3vB+EWSNm4i4QpjNMi1I+YyF/LoJnBZ6vYrrAPIfJaqtBIadzLrnRzEixYzBBZ5AQ=="
+    }
+  ],
+  "categories": [
+    "visualizer",
+    "genres"
+  ],
+  "requires": {
+    "permissions": [
+      "library.stream"
+    ],
+    "modules": []
+  },
+  "official_signature": "UbwEKRpuaj7klLNxYz9t0KNVTMoiJS3HYU9f/djT/6l342gpJR8TrbNQSwDIGzNisowbrbrqa8dlDbVamwq3CA=="
+}
