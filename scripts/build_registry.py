@@ -5,7 +5,9 @@
     python scripts/build_registry.py --key PATH                 # also sign official templates and the index
     python scripts/build_registry.py --check                    # fail when out of date or badly signed
     python scripts/build_registry.py --workflows ../Sonara-Templates   # copy in the official workflows, profiles, plans,
-                                                                       # cover designs, dashboards, reports and cards
+                                                                       # cover designs, dashboards, reports, cards and
+                                                                       # the Visualizer's presets, collections,
+                                                                       # timelines and overlays
 
 Where entries come from:
 
@@ -24,7 +26,12 @@ Where entries come from:
   ``content`` is the design): they come into ``templates/cover-<name>/`` as they are. So do Sonara Insights'
   dashboards, reports and card designs, listed under ``dashboards``, ``reports`` and ``cards`` (``kind:
   insights_dashboard``, ``insights_report`` and ``insights_card``), into ``templates/dashboard-<name>/``,
-  ``templates/report-<name>/`` and ``templates/card-<name>/``.
+  ``templates/report-<name>/`` and ``templates/card-<name>/``. Sonara Visualizer's presets, collections, timelines and
+  overlays, listed under ``visuals``, ``visual_collections``, ``timelines`` and ``overlays`` (``kind:
+  visualizer_preset``, ``visualizer_collection``, ``visualizer_timeline`` and ``visualizer_overlay``), come in as they
+  are too, into ``templates/visual-<name>/``, ``templates/visuals-<name>/``, ``templates/timeline-<name>/`` and
+  ``templates/overlay-<name>/``; the entry of a preset or a collection says how much it flashes and moves, its category,
+  what draws it and how many presets take turns (``visualizer``), worked out from the file.
 * ``entries/<id>.json`` — community submissions, one file per entry (``type``: module, theme or template). They are
   never official.
 
@@ -54,7 +61,9 @@ TEMPLATE_KINDS = {"layout", "smart_playlist", "widget", "organization", "inbox_r
                   "migration_plan",  # Sonara Migration (Phase 38)
                   "backup_policy",  # Sonara Vault (Phase 40)
                   "blend_artwork",  # Sonara Blend (Phase 42)
-                  "insights_dashboard", "insights_report", "insights_card"}  # Sonara Insights (Phase 43)
+                  "insights_dashboard", "insights_report", "insights_card",  # Sonara Insights (Phase 43)
+                  "visualizer_preset", "visualizer_collection", "visualizer_timeline",  # Sonara Visualizer (Phase 44)
+                  "visualizer_overlay"}
 WORKFLOWS_REPO = "https://github.com/Open-Sonara/Sonara-Templates"
 WORKFLOW_LICENSE = "AGPL-3.0-or-later"
 # Sonara-Templates' templates.json lists: the kind they become, the folder prefix here, their folder and file suffix
@@ -67,14 +76,21 @@ OFFICIAL_LISTS = {
     "dashboards": ("insights_dashboard", "dashboard-", "dashboards", ".json"),  # Sonara Insights (Phase 43), also whole
     "reports": ("insights_report", "report-", "reports", ".json"),
     "cards": ("insights_card", "card-", "cards", ".json"),
+    "visuals": ("visualizer_preset", "visual-", "visuals", ".json"),  # Sonara Visualizer (Phase 44), whole as well
+    "visual_collections": ("visualizer_collection", "visuals-", "visual-collections", ".json"),
+    "timelines": ("visualizer_timeline", "timeline-", "timelines", ".json"),
+    "overlays": ("visualizer_overlay", "overlay-", "overlays", ".json"),
 }
 # kinds whose files in Sonara-Templates are whole templates already
-WHOLE_KINDS = {"blend_artwork", "insights_dashboard", "insights_report", "insights_card"}
+WHOLE_KINDS = {"blend_artwork", "insights_dashboard", "insights_report", "insights_card", "visualizer_preset",
+               "visualizer_collection", "visualizer_timeline", "visualizer_overlay"}  # fmt: skip
 # what using each kind needs in Sonara (workflow templates list their own ``requires``)
 KIND_PERMISSIONS = {"collection_profile": ["collections.use"], "migration_plan": ["migration.use"],
                     "backup_policy": ["vault.manage"], "blend_artwork": ["blend.use"],
                     "insights_dashboard": ["insights.use"], "insights_report": ["insights.use"],
-                    "insights_card": ["insights.use"]}  # fmt: skip
+                    "insights_card": ["insights.use"], "visualizer_preset": ["visualizer.use"],
+                    "visualizer_collection": ["visualizer.use"], "visualizer_timeline": ["visualizer.use"],
+                    "visualizer_overlay": ["visualizer.use"]}  # fmt: skip
 
 
 def canonical(entry: dict[str, Any]) -> bytes:
@@ -141,15 +157,17 @@ def release_template(name: str) -> Path:
 
 def import_workflows(source: Path) -> list[str]:
     """Copy the official workflow templates (``templates``), monitoring profiles (``profiles``), migration plan
-    presets (``plans``), Blend cover designs (``covers``) and Insights dashboards, reports and card designs
-    (``dashboards``, ``reports``, ``cards``) of a Sonara-Templates checkout into templates/flow-<name>/,
-    templates/profile-<name>/ and so on (:data:`OFFICIAL_LISTS`), freezing a release for each new version. Returns the
-    releases written."""
+    presets (``plans``), Blend cover designs (``covers``), Insights dashboards, reports and card designs
+    (``dashboards``, ``reports``, ``cards``) and the Visualizer's presets, collections, timelines and overlays
+    (``visuals``, ``visual_collections``, ``timelines``, ``overlays``) of a Sonara-Templates checkout into
+    templates/flow-<name>/, templates/profile-<name>/ and so on (:data:`OFFICIAL_LISTS`), freezing a release for each
+    new version. Returns the releases written."""
     from check_registry import (
         check_cover,
         check_insights_template,
         check_migration_plan,
         check_profile,
+        check_visualizer_template,
         check_workflow,
     )
 
@@ -165,6 +183,8 @@ def import_workflows(source: Path) -> list[str]:
             if kind in WHOLE_KINDS:  # the file is the whole template, listed with its own id and tags
                 if kind == "blend_artwork":
                     problems = check_cover(file, content, str(item.get("id", "")))
+                elif kind.startswith("visualizer_"):
+                    problems = check_visualizer_template(file, content, str(item.get("id", "")), kind)
                 else:
                     problems = check_insights_template(file, content, str(item.get("id", "")), kind)
                 if isinstance(content, dict) and content.get("tags", []) != list(item.get("tags") or []):
@@ -252,8 +272,15 @@ def template_entries(key: Any) -> None:
                 entry["requires"] = {"permissions": list(requires.get("permissions") or []),
                                      "modules": list(requires.get("modules") or [])}  # fmt: skip
             else:  # a monitoring profile is created with Sonara Collections, a plan preset with Sonara Migration,
-                # a cover design kept with Sonara Blend, a dashboard, report or card design made with Sonara Insights
+                # a cover design kept with Sonara Blend, a dashboard, report or card design made with Sonara Insights,
+                # a preset, collection, timeline or overlay used with Sonara Visualizer
                 entry["requires"] = {"permissions": list(KIND_PERMISSIONS.get(latest["kind"], [])), "modules": []}
+            if latest["kind"] in ("visualizer_preset", "visualizer_collection"):  # for lists, before anybody downloads
+                from check_registry import visualizer_facts
+
+                facts = visualizer_facts(latest["kind"], latest["content"])
+                if facts is not None:
+                    entry["visualizer"] = facts
         target = ROOT / "official" / "templates" / f"{latest['id']}.json"
         old = json.loads(target.read_text(encoding="utf-8")) if target.exists() else {}
         if old and canonical(old) == canonical(entry) and old.get("official_signature"):

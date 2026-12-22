@@ -937,8 +937,301 @@ def test_insights_files_on_the_command_line(tmp_path: Path, capsys: pytest.Captu
     for name, body in (("dashboard", dashboard()), ("report", report()), ("card", card())):
         good += ["--insights", str(tmp_path / f"{name}.json")]
         (tmp_path / f"{name}.json").write_text(json.dumps(body), encoding="utf-8")
-    assert main(good) == 0 and "3 Insights files, 0 problems" in capsys.readouterr().out
+    assert main(good) == 0 and "3 Insights files, 0 Visualizer files, 0 problems" in capsys.readouterr().out
     bad = tmp_path / "bad.json"
     bad.write_text(json.dumps(report(config={"widgets": []})), encoding="utf-8")
     assert main([*good, "--insights", str(bad)]) == 1
     assert "bad.json.config: 1 to 40 widgets" in capsys.readouterr().err
+
+
+# --- Sonara Visualizer (Phase 44) ------------------------------------------------------------------------------------
+
+
+def preset(**extra: object) -> dict:
+    """A small preset file of the Visualizer made of layers Sonara has."""
+    return {"format": "sonara.visualizer.preset", "version": 1,
+            "meta": {"name": "Embers", "description": "Sparks rising over a dark glow.", "author": "Zoey Hart",
+                     "version": "1.0.0", "license": "AGPL-3.0-or-later", "category": "particles", "tags": ["calm"]},
+            "accessibility": {"flashing": "none", "motion": "low"},
+            "scene": {"layers": [{"id": "glow", "type": "gradient", "params": {"shape": "radial", "brightness": 0.5}},
+                                 {"id": "sparks", "type": "particles", "params": {"count": 400, "shape": "spark"}}],
+                      "mappings": [{"id": "lift", "source": "energy", "target": "layers.sparks.params.speed",
+                                    "mode": "add", "min": 0, "max": 0.2, "attack": 400, "release": 1200}]},
+            "controls": [{"id": "sparks", "label": "Sparks", "type": "number",
+                          "targets": [{"path": "layers.sparks.params.count", "min": 100, "max": 2000}]}],
+            **extra}  # fmt: skip
+
+
+def collection(**extra: object) -> dict:
+    return {"format": "sonara.visualizer.collection", "version": 1, "name": "Evenings", "description": "Calm ones.",
+            "items": [{"preset": "builtin:aurora", "weight": 1}, {"preset": "embers", "weight": 2}],
+            "order": "weighted", "switch": {"on": "time", "seconds": 300},
+            "transition": {"type": "crossfade", "duration": 2}, "device_types": ["tv"], "presets": {"embers": preset()},
+            **extra}  # fmt: skip
+
+
+def timeline(**extra: object) -> dict:
+    return {"format": "sonara.visualizer.timeline", "version": 1,
+            "meta": {"name": "The drop", "description": "Brighter at the drop.", "author": "Zoey Hart", "license": "AGPL-3.0-or-later"},
+            "recording": {"title": "A song", "artist": "Somebody", "duration": 200.5},
+            "markers": [{"id": "drop", "time": 61.5, "kind": "drop", "label": "Drop", "basis": "person"}],
+            "tracks": [{"id": "looks", "target": "preset", "keys": [{"time": 0, "value": "builtin:aurora"},
+                                                                    {"time": 61.5, "value": "builtin:pulse"}]}],
+            **extra}  # fmt: skip
+
+
+def overlay(**options: object) -> dict:
+    return {"options": {"preset": "builtin:minimal", "elements": [{"id": "visual", "kind": "visual"},
+                                                                 {"id": "track", "kind": "track", "x": 4, "y": 80,
+                                                                  "width": 60, "height": 14}], **options}}  # fmt: skip
+
+
+VISUAL_PREFIXES = {"visualizer_preset": "visual", "visualizer_collection": "visuals", "visualizer_timeline": "timeline",
+                   "visualizer_overlay": "overlay"}  # fmt: skip
+
+
+def visual_template(content: dict, kind: str, name: str, **extra: object) -> dict:
+    """An official Visualizer template as Sonara-Templates keeps it: the whole template."""
+    about = content.get("meta") if kind in ("visualizer_preset", "visualizer_timeline") else content
+    return {"id": f"io.github.open-sonara.{VISUAL_PREFIXES[kind]}.{name}", "type": "template", "kind": kind,
+            "name": (about or {}).get("name") or "Lower third", "version": "1.0.0", "author": "Zoey Hart",
+            "license": "AGPL-3.0-or-later", "description": (about or {}).get("description") or "For streaming software.",
+            "sonara_api_version": "1", "minimum_sonara_version": "1.16.0", "tags": ["visualizer"], "content": content,
+            **extra}  # fmt: skip
+
+
+def _picture(data: bytes) -> str:
+    return base64.b64encode(data).decode()
+
+
+def test_visualizer_rules_are_the_same_as_sonara_templates() -> None:
+    """The Visualizer's rules are one block, the same in Sonara-Templates' check (when it is checked out next to this
+    repository), and the catalog they read is the same copy of Sonara's."""
+    here = Path(__file__).resolve().parent
+    there = next((p / "scripts" for p in (here.parents[1] / "Sonara-Templates", here.parents[1] / "sonara-templates")
+                  if (p / "scripts" / "check_templates.py").exists()), None)  # fmt: skip
+    if there is None:
+        pytest.skip("Sonara-Templates isn't checked out next to this repository")
+
+    def block(text: str, end: str) -> str:
+        start = text.index("# Sonara Visualizer (Sonara 1.16.0, Phase 44)")
+        return text[start : text.index(end, start)]
+
+    ours = block((here / "check_registry.py").read_text(encoding="utf-8"), "def check_template_manifest(")
+    theirs = block((there / "check_templates.py").read_text(encoding="utf-8"), "# the lists of templates.json")
+    assert ours == theirs
+    catalog = json.loads((here / "visualizer_catalog.json").read_text(encoding="utf-8"))
+    assert catalog == json.loads((there / "visualizer_catalog.json").read_text(encoding="utf-8"))
+
+
+def test_visualizer_presets_are_checked() -> None:
+    """Presets with Sonara's rules, read strictly: what Sonara would leave out or change is a problem, and a preset
+    says at least as much flashing and motion as Sonara works out."""
+    from check_registry import check_visualizer, read_visualizer_preset, viz_floor, viz_requirements
+
+    assert check_visualizer("p", preset(), "preset") == []
+    problems, document = read_visualizer_preset("p", preset())
+    assert problems == [] and document is not None
+    assert document["controls"][0]["default"] == 0.157895  # (400 - 100) / (2000 - 100), as Sonara works it out
+    assert viz_floor(document) == ("none", "low")
+    assert viz_requirements(document)["backends"] == ["webgl2", "canvas2d"]
+    flashing = copy.deepcopy(preset())
+    flashing["scene"]["mappings"].append({"id": "hit", "source": "beat", "target": "layers.glow.params.brightness",
+                                          "min": 0, "max": 1})  # fmt: skip
+    drawn = copy.deepcopy(preset())
+    drawn["scene"]["layers"][1]["params"]["image"] = "asset:spark"
+    drawn["scene"]["layers"][1]["params"]["shape"] = "image"
+    pictured = {**drawn, "assets": [{"id": "spark", "name": "Spark", "mime": "image/png", "data": _picture(b"GIF89a")}]}
+    named = copy.deepcopy(preset())
+    named["meta"]["name"] = "<b>Embers</b>"
+    cases = (
+        ({**preset(), "version": 2}, "p.version: was made with a newer version"),
+        ({**preset(), "scene": {**preset()["scene"], "glitter": True}}, "p.scene.glitter: unknown field"),
+        (
+            {**preset(), "scene": {"layers": [{"id": "x", "type": "laser"}]}},
+            "p.scene.layers.0.type: Sonara has no layer",
+        ),
+        (flashing, "p.accessibility.flashing: It flashes more than it says: at least 'strong'"),
+        (named, "p.meta.name: has to be plain text"),
+        (
+            {**preset(), "controls": [{**preset()["controls"][0], "default": 0.9}]},
+            "p.controls.0.default: is worked out",
+        ),
+        (drawn, "p.scene.layers.1.params.image: there is no picture 'spark' in this file"),
+        (pictured, "p.assets.0.data: isn't a picture of the kind image/png"),
+        (
+            {**preset(), "meta": {**preset()["meta"], "category": "lasers"}},
+            "p.meta.category: 'lasers' isn't a category",
+        ),
+    )
+    for body, problem in cases:
+        found = check_visualizer("p", body, "preset")
+        assert any(problem in p for p in found), (problem, found)
+    unused = {**preset(), "assets": [{"id": "spark", "name": "Spark", "mime": "image/png",
+                                      "data": _picture(b"\x89PNG\r\n\x1a\n")}]}  # fmt: skip
+    assert check_visualizer("p", unused, "preset") == ["p.assets.spark: isn't used by any layer"]
+
+
+def test_visualizer_collections_timelines_and_overlays_are_checked() -> None:
+    from check_registry import check_visualizer, check_visualizer_file, visualizer_facts
+
+    assert check_visualizer("c", collection(), "collection") == []
+    assert check_visualizer("t", timeline(), "timeline") == []
+    assert check_visualizer("o", overlay(), "overlay") == []
+    assert [check_visualizer_file("f", f) for f in (preset(), collection(), timeline(), overlay())] == [[], [], [], []]
+    facts = visualizer_facts("visualizer_collection", collection())
+    assert facts is not None and (facts["flashing"], facts["motion"], facts["presets"]) == ("none", "low", 2)
+    assert visualizer_facts("visualizer_preset", preset()) == {
+        "category": "particles", "flashing": "none", "motion": "low", "backends": ["webgl2", "canvas2d"]}  # fmt: skip
+    assert visualizer_facts("visualizer_overlay", overlay()) is None
+    spare = collection(presets={"embers": preset(), "spare": preset()})
+    broken = collection(presets={"embers": {**preset(), "scene": {"layers": [{"id": "x", "type": "laser"}]}}})
+    uuid = "2f1c7c3e-55b8-4a52-9d64-1f1e8c1a0b2c"
+    cases = (
+        (collection(items=[{"preset": "builtin:nothing"}]), "collection", "Sonara has no built-in preset 'nothing'"),
+        (collection(items=[{"preset": "builtin:aurora"}, {"preset": "builtin:aurora"}]), "collection", "is there twice"),
+        (spare, "collection", "c.presets.spare: isn't one of the items"),
+        (broken, "collection", "c.presets.embers.scene.layers.0.type: Sonara has no layer"),
+        (collection(transition={"type": "wipe"}), "collection", "c.transition.type: one of"),
+        (collection(switch={"on": "time", "seconds": 5}), "collection", "c.switch.seconds: a whole number from 10"),
+        (collection(device_types=["car"]), "collection", "c.device_types: each once"),
+        (timeline(recording={}), "timeline", "t.recording: has to say which recording"),
+        (timeline(lyrics=["la"]), "timeline", "t.lyrics: unknown field"),
+        (timeline(tracks=[{"id": "x", "target": "layers.x.foo", "keys": []}]), "timeline", "nothing can be moved"),
+        (timeline(tracks=[{"id": "x", "target": "preset", "keys": [{"time": 0, "value": f"preset:{uuid}"}]}]),
+         "timeline", "a preset that comes with Sonara"),
+        (timeline(markers=[{"id": "m", "time": 9, "end": 3}]), "timeline", "t.markers.0.end: is before its beginning"),
+        (overlay(player=uuid), "overlay", "o.options.player: a template can't name a device"),
+        (overlay(preset=f"preset:{uuid}"), "overlay", "o.options.preset: a preset that comes with Sonara"),
+        (overlay(elements=[{"id": "a", "kind": "visual"}, {"id": "a", "kind": "track"}]), "overlay", "an id of its own"),
+        (overlay(width=100), "overlay", "o.options.width: a whole number from 160 to 3840"),
+        (overlay(token="abc"), "overlay", "o.options.token: unknown field"),
+        (overlay(preset=None, controls={"speed": 1}), "overlay", "o.options.controls: choose a preset first"),
+    )  # fmt: skip
+    for body, kind, problem in cases:
+        found = check_visualizer(kind[0], body, kind)
+        assert any(problem in p for p in found), (problem, found)
+
+
+def test_official_visualizer_templates_are_checked() -> None:
+    """The official ones are whole templates for Sonara 1.16.0 or later: original presets under the official license
+    that say how much they flash and move, at most 400 KB, naming nothing of one server."""
+    from check_registry import check_visualizer_template
+
+    page = visual_template(preset(), "visualizer_preset", "embers")
+    assert check_visualizer_template("t", page, "io.github.open-sonara.visual.embers", "visualizer_preset") == []
+    for content, kind in ((collection(), "visualizer_collection"), (timeline(), "visualizer_timeline"),
+                          (overlay(), "visualizer_overlay")):  # fmt: skip
+        assert check_visualizer_template("t", visual_template(content, kind, "mine")) == []
+    borrowed = copy.deepcopy(preset())
+    borrowed["meta"]["based_on"] = {"name": "Aurora", "author": "Sonara"}
+    linked = copy.deepcopy(preset())
+    linked["meta"]["homepage"] = "https://example.org"
+    silent = {k: v for k, v in preset().items() if k != "accessibility"}
+    big = copy.deepcopy(preset())
+    big["scene"]["layers"][1]["params"].update({"shape": "image", "image": "asset:p"})
+    big["assets"] = [
+        {"id": "p", "name": "P", "mime": "image/png", "data": _picture(b"\x89PNG\r\n\x1a\n" + bytes(420_000))}
+    ]
+    cases = (
+        ({**page, "minimum_sonara_version": "1.15.0"}, "1.16.0 or later (Sonara Visualizer came with 1.16.0)"),
+        ({**page, "license": "MIT"}, "t.license: AGPL-3.0-or-later"),
+        ({**page, "content": {**preset(), "meta": {**preset()["meta"], "license": "MIT"}}}, "t.content.meta.license"),
+        ({**page, "name": "Other"}, "t.content.meta.name: the same as the template's name"),
+        ({**page, "content": borrowed}, "official presets are originals"),
+        ({**page, "content": linked}, "t.content: holds an address"),
+        ({**page, "content": silent}, "t.content.accessibility: say how much it flashes and moves"),
+        ({**page, "content": big}, "t: at most 400 KB with its pictures"),
+        ({**page, "kind": "visualizer_overlay"}, "t.kind: visualizer_preset"),
+    )
+    for body, problem in cases:
+        found = check_visualizer_template("t", body, None, "visualizer_preset" if "kind:" in problem else None)
+        assert any(problem in p for p in found), (problem, found)
+
+
+def test_visualizer_template_manifests_and_entries() -> None:
+    from check_registry import check_entry, check_template_manifest
+
+    manifest = {"id": "community.example.embers", "type": "template", "kind": "visualizer_preset", "version": "1.0.0",
+                "name": "Embers", "content": preset()}  # fmt: skip
+    assert check_template_manifest("m", manifest) == []
+    found = check_template_manifest("m", {**manifest, "content": {**preset(), "scene": {"layers": "no"}}})
+    assert found == ["m.content.scene.layers: has to be a list"]
+    shown = {**GOOD["entries"][1], "kind": "visualizer_collection",
+             "visualizer": {"category": "ambient", "flashing": "none", "motion": "low", "backends": ["webgl2"],
+                            "presets": 6}}  # fmt: skip
+    assert check_entry("e", shown) == []
+    assert check_entry("e", {**shown, "kind": "layout"}) == [
+        "e.visualizer: only entries of presets and collections of the Visualizer have it"]  # fmt: skip
+    wrong = {**shown, "visualizer": {"flashing": "lots", "presets": -1, "colour": "red"}}
+    assert check_entry("e", wrong) == ["e.visualizer.colour: unknown field", "e.visualizer.flashing: one of none, mild, strong",
+                                       "e.visualizer.presets: how many presets take turns, 0 to 1000"]  # fmt: skip
+
+
+def test_visualizer_templates_are_copied_in_from_sonara_templates(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The official presets, collections, timelines and overlays are whole templates (using one needs visualizer.use),
+    copied as they are into folders of their own; the entry of a preset or a collection says how much it flashes and
+    moves, worked out from the file."""
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+    source, root = tmp_path / "Sonara-Templates", tmp_path / "registry"
+    (root / "templates").mkdir(parents=True)
+    (root / "entries").mkdir()
+    listing: dict[str, list] = {"templates": []}
+    made = {}
+    lists = (("visuals", "visuals", "visualizer_preset", preset()),
+             ("visual_collections", "visual-collections", "visualizer_collection", collection()),
+             ("timelines", "timelines", "visualizer_timeline", timeline()),
+             ("overlays", "overlays", "visualizer_overlay", overlay()))  # fmt: skip
+    for key, folder, kind, content in lists:
+        (source / folder).mkdir(parents=True)
+        made[key] = visual_template(content, kind, "mine")
+        (source / folder / "mine.json").write_text(json.dumps(made[key]), encoding="utf-8")
+        listing[key] = [{"id": made[key]["id"], "file": f"{folder}/mine.json", "tags": ["visualizer"]}]
+    (source / "templates.json").write_text(json.dumps(listing), encoding="utf-8")
+    monkeypatch.setattr(build_registry, "ROOT", root)
+    assert build_registry.import_workflows(source) == [
+        f"templates/{one}-mine/releases/1.0.0/template.json" for one in ("visual", "visuals", "timeline", "overlay")
+    ]
+    assert json.loads((root / "templates/visuals-mine/template.json").read_text(encoding="utf-8")) == made[
+        "visual_collections"]  # fmt: skip
+    assert build_registry.import_workflows(source) == []  # nothing new
+    changed = copy.deepcopy(made["visuals"])
+    changed["content"]["accessibility"]["motion"] = "still"
+    (source / "visuals" / "mine.json").write_text(json.dumps(changed), encoding="utf-8")
+    with pytest.raises(SystemExit, match=r"visuals/mine.json.content.accessibility.motion: It moves more"):
+        build_registry.import_workflows(source)
+    (source / "visuals" / "mine.json").write_text(json.dumps(made["visuals"]), encoding="utf-8")
+
+    key = Ed25519PrivateKey.generate()  # a throwaway key: the official one signs only at the integrator's build
+    pub = key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+    (root / "registry.pub").write_text(base64.b64encode(pub).decode() + "\n", encoding="ascii")
+    build_registry.template_entries(key)
+    built, _, problems = build_registry.build()
+    entries = {e["kind"]: e for e in json.loads(built)["entries"]}
+    assert problems == [] and set(entries) == set(VISUAL_PREFIXES)
+    for _, folder, kind, _ in lists:
+        assert entries[kind]["requires"] == {"permissions": ["visualizer.use"], "modules": []}
+        assert entries[kind]["documentation"].endswith(f"/{folder}/mine.json")
+        assert entries[kind]["releases"][0]["minimum_sonara_version"] == "1.16.0"
+    assert entries["visualizer_preset"]["visualizer"] == {"category": "particles", "flashing": "none", "motion": "low",
+                                                          "backends": ["webgl2", "canvas2d"]}  # fmt: skip
+    assert entries["visualizer_collection"]["visualizer"]["presets"] == 2
+    assert "visualizer" not in entries["visualizer_timeline"] and "visualizer" not in entries["visualizer_overlay"]
+    assert check_index(json.loads(built)) == [] and check_local_templates(root) == []
+
+
+def test_visualizer_files_on_the_command_line(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    good = []
+    for name, body in (("preset", preset()), ("collection", collection()), ("timeline", timeline()),
+                       ("overlay", overlay())):  # fmt: skip
+        good += ["--visualizer", str(tmp_path / f"{name}.json")]
+        (tmp_path / f"{name}.json").write_text(json.dumps(body), encoding="utf-8")
+    assert main(good) == 0 and "4 Visualizer files, 0 problems" in capsys.readouterr().out
+    bad = tmp_path / "bad.json"
+    bad.write_text(json.dumps(overlay(fps=120)), encoding="utf-8")
+    assert main([*good, "--visualizer", str(bad)]) == 1
+    assert "bad.json.options.fps: a whole number from 10 to 60" in capsys.readouterr().err
